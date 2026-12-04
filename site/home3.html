@@ -14,6 +14,7 @@
 <style>
 /* Home 3: the green-and-brown board. Green hero with a collage on the right, a feature panel, six tactile tiles. */
 :root{
+  --glass-tint:rgba(255,255,255,.08); --glass-edge:rgba(255,255,255,.25);
   --g1:#16362C; --g2:#16362C; --g3:#16362C; --g4:#16362C; --sage:#16362C;
   --b1:#232323; --b2:#000000; --b3:#000000; --tan:#EB9922; --tan2:#F4F4F4;
   --cream:#F4F4F4; --peach1:#F4F4F4; --peach2:#EB9922;
@@ -30,7 +31,7 @@ img,video{display:block;max-width:100%}
 .nav{position:fixed;z-index:30;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;height:52px;padding:0 7px 0 18px;border-radius:99px;white-space:nowrap;max-width:calc(100vw - 20px);
   background:rgba(22,54,44,.55);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 34px -14px rgba(0,0,0,.5)}
 .logo{flex:none;display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}
-.logo img{width:26px;height:26px}
+.logo img{width:auto;height:36px}
 .links{display:flex;gap:16px;font-size:13.5px} .links a{opacity:.62;display:inline-flex;align-items:center;gap:6px;transition:opacity .2s} .links a:hover{opacity:1}
 .links a[aria-current="page"]{opacity:1;font-weight:600} .links a[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:#EB9922}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:99px;font-weight:600;font-size:13.5px;color:#000000;
@@ -188,10 +189,12 @@ img,video{display:block;max-width:100%}
 /* no italics anywhere: every word stands upright */
 em,i,cite,blockquote,.swap,.num,[class*="swap"]{font-style:normal!important}
 </style>
+<link rel="stylesheet" href="assets/glass-nav.css">
+<script src="assets/glass-nav.js" defer></script>
 </head>
 <body>
 <header class="nav">
-  <a class="logo" href="index.html"><img src="assets/logo-mark-light.svg" alt="" width="26" height="26"><span class="name">Geo Media Solutions</span></a>
+  <a class="logo" href="index.html"><img src="assets/brand/logo-compact-white.svg" alt="Geo Media Solutions" height="36"></a>
   <nav class="links" aria-label="Homepage designs"><a href="index.html"><span class="hl">Home&nbsp;</span>1</a><a href="home2.html"><span class="hl">Home&nbsp;</span>2</a><a href="home3.html" aria-current="page"><span class="hl">Home&nbsp;</span>3</a><a href="home4.html"><span class="hl">Home&nbsp;</span>4</a></nav>
   <a class="btn" href="studio.html#start">Book a shoot</a>
 </header>

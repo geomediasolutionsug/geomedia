@@ -16,7 +16,7 @@
 *{box-sizing:border-box} body{margin:0;min-height:100svh;display:grid;place-items:center;padding:96px 16px 24px;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Questrial", system-ui, sans-serif}
 a{color:inherit;text-decoration:none}
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;height:50px;padding:0 18px;border-radius:99px;background:color-mix(in oklab,var(--bg) 70%,transparent);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.5);box-shadow:0 14px 34px -16px rgba(22,54,44,.35);white-space:nowrap}
-.nav img{width:24px;height:24px}
+.nav img{width:auto;height:34px}
 .links{display:flex;gap:16px;font-size:13.5px} .links a{opacity:.6;display:inline-flex;align-items:center;gap:6px} .links a:hover{opacity:1}
 .links a[aria-current="page"]{opacity:1;font-weight:600} .links a[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
 .card{width:min(760px,100%);padding:clamp(40px,8vw,96px) clamp(24px,6vw,72px);border-radius:36px;background:var(--panel);text-align:center}
@@ -31,9 +31,11 @@ h1 em{font-style:italic}
 /* no italics anywhere: every word stands upright */
 em,i,cite,blockquote,.swap,.num,[class*="swap"]{font-style:normal!important}
 </style>
+<link rel="stylesheet" href="assets/glass-nav.css">
+<script src="assets/glass-nav.js" defer></script>
 </head>
 <body>
-<header class="nav"><img src="assets/logo-mark.svg" alt="Geo Media Solutions" width="24" height="24"><nav class="links" aria-label="Homepage designs"><a href="index.html"><span class="hl">Home&nbsp;</span>1</a><a href="home2.html"><span class="hl">Home&nbsp;</span>2</a><a href="home3.html"><span class="hl">Home&nbsp;</span>3</a><a href="home4.html" aria-current="page"><span class="hl">Home&nbsp;</span>4</a></nav></header>
+<header class="nav"><img src="assets/brand/logo-compact-green.svg" alt="Geo Media Solutions" height="34"><nav class="links" aria-label="Homepage designs"><a href="index.html"><span class="hl">Home&nbsp;</span>1</a><a href="home2.html"><span class="hl">Home&nbsp;</span>2</a><a href="home3.html"><span class="hl">Home&nbsp;</span>3</a><a href="home4.html" aria-current="page"><span class="hl">Home&nbsp;</span>4</a></nav></header>
 <main class="card">
   <p class="k">Homepage concept 4 of 4</p>
   <h1>Home <em>4</em></h1>

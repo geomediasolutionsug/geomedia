@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :root.room-dark .nav{background:color-mix(in oklab,var(--green) 70%,transparent);border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 34px -14px rgba(0,0,0,.6)}
 .nav.away{transform:translate(-50%,-90px)}
 .logo{flex:none;display:flex;align-items:center;gap:9px;margin-right:4px;font-weight:600;font-size:15px;letter-spacing:-.01em}
-.logo img{width:26px;height:26px} .logo .lm-dark{display:none} :root.room-dark .logo .lm-light{display:none} :root.room-dark .logo .lm-dark{display:block}
+.logo img{width:auto;height:36px} .logo .lm-dark{display:none} :root.room-dark .logo .lm-light{display:none} :root.room-dark .logo .lm-dark{display:block}
 .links{display:flex;gap:18px;font-size:13.5px} .links a{opacity:.6;transition:opacity .2s;display:inline-flex;align-items:center;gap:6px} .links a:hover{opacity:1}
 .links a[aria-current="page"]{opacity:1;font-weight:600} .links a[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
 .right{display:flex;align-items:center;gap:10px}
@@ -247,10 +247,12 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(
 /* no italics anywhere: every word stands upright */
 em,i,cite,blockquote,.swap,.num,[class*="swap"]{font-style:normal!important}
 </style>
+<link rel="stylesheet" href="assets/glass-nav.css">
+<script src="assets/glass-nav.js" defer></script>
 </head>
 <body>
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="Geo Media Solutions, home"><img class="lm-light" src="assets/logo-mark.svg" alt="" width="26" height="26"><img class="lm-dark" src="assets/logo-mark-light.svg" alt="" width="26" height="26"><span class="name">Geo Media Solutions</span></a>
+  <a class="logo" href="#top" aria-label="Geo Media Solutions, home"><img class="lm-light" src="assets/brand/logo-compact-green.svg" alt="Geo Media Solutions" height="36"><img class="lm-dark" src="assets/brand/logo-compact-white.svg" alt="" height="36"></a>
   <nav class="links" aria-label="Homepage designs"><a href="index.html" aria-current="page"><span class="hl">Home&nbsp;</span>1</a><a href="home2.html"><span class="hl">Home&nbsp;</span>2</a><a href="home3.html"><span class="hl">Home&nbsp;</span>3</a><a href="home4.html"><span class="hl">Home&nbsp;</span>4</a></nav>
   <div class="right">
     <button class="lights" id="lightsBtn" type="button" role="switch" aria-checked="true" aria-label="Lights: light or dark theme"><span class="track"><span class="knob"></span></span><span class="lbl mono" style="font-size:10.5px">Lights</span></button>

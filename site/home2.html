@@ -98,7 +98,7 @@ body:not(.covered) .gui{transition:opacity .3s}
 .toggle{display:flex;gap:2px;padding:3px;border-radius:99px;border:1px solid var(--ink-15)}
 .toggle button{flex:1;font:400 max(10.5px,calc(9.5*var(--u))) var(--mono);letter-spacing:.12em;height:max(24px,calc(22*var(--u)));padding:0 calc(14*var(--u));border-radius:99px}
 .toggle button.on{background:var(--ink);color:var(--wall)}
-.logo{display:flex;align-items:center;gap:.5em}.logo img{width:1.35em;height:1.35em;display:block}
+.logo{display:flex;align-items:center;gap:.5em}.logo img{width:auto;height:max(30px,calc(36*var(--u)));display:block}
 .gbtn{display:inline-flex;align-items:center;gap:.65em;height:max(44px,calc(50*var(--u)));padding:0 calc(22*var(--u));border-radius:99px;font:500 max(13px,calc(14*var(--u)))/1 var(--sans);letter-spacing:.01em;white-space:nowrap;color:var(--ink);
   background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 60%),var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow);
   transition:transform .25s var(--spring),box-shadow .25s,background .25s}
@@ -385,10 +385,12 @@ body:not(.reading) #content{transition:transform .7s cubic-bezier(.7,0,.2,1),vis
 /* no italics anywhere: every word stands upright */
 em,i,cite,blockquote,.swap,.num,[class*="swap"]{font-style:normal!important}
 </style>
+<link rel="stylesheet" href="assets/glass-nav.css">
+<script src="assets/glass-nav.js" defer></script>
 </head>
 <body>
 <header class="nav">
-  <a class="logo" href="#" data-go="gallery"><img class="lm-light" src="assets/logo-mark.svg" alt="" width="27" height="27"><img class="lm-dark" src="assets/logo-mark-light.svg" alt="" width="27" height="27"><span class="name fold">Geo Media Solutions</span></a>
+  <a class="logo" href="#" data-go="gallery"><img class="lm-light" src="assets/brand/logo-compact-green.svg" alt="Geo Media Solutions" height="36"><img class="lm-dark" src="assets/brand/logo-compact-white.svg" alt="" height="36"></a>
   <span class="status" aria-hidden="true"><i></i><span id="navNow">Photography · 1/6</span></span>
   <nav class="links fold" aria-label="Homepage designs"><a href="index.html"><span class="hl">Home&nbsp;</span>1</a><a href="home2.html" aria-current="page"><span class="hl">Home&nbsp;</span>2</a><a href="home3.html"><span class="hl">Home&nbsp;</span>3</a><a href="home4.html"><span class="hl">Home&nbsp;</span>4</a></nav>
   <div class="right">

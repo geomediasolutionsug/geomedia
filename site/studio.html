@@ -18,7 +18,7 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Outfit:wght@300..700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&family=Questrial&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -27,15 +27,15 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  /* the logo's two colours: deep green #13372C carries the text and dark grounds, orange #EC9921 the actions */
+  /* the logo's two colours: deep green #16362C carries the text and dark grounds, orange #EB9922 the actions */
   /* the palette card: deep green, warm cream, soft gold (the logo orange stays in the logo) */
-  --p-bg: #efe9de; --p-surface: #e3dac9; --p-ink: #183630; --p-muted: #4d5f58;
-  --p-accent: #183630; --p-accent-ink: #efe9de; --p-action: #183630; --p-action-ink: #efe9de;
-  --p-inv-bg: #183630; --p-inv-surface: #21463e; --p-inv-ink: #e3dac9; --p-inv-muted: #b5b8a8;
-  --p-inv-accent: #e5c690; --p-inv-accent-ink: #183630; --p-inv-action: #e3dac9; --p-inv-action-ink: #183630;
-  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --p-bg: #efe9de; --p-surface: #e3dac9; --p-ink: #16362C; --p-muted: #4d5f58;
+  --p-accent: #16362C; --p-accent-ink: #efe9de; --p-action: #16362C; --p-action-ink: #efe9de;
+  --p-inv-bg: #16362C; --p-inv-surface: #21463e; --p-inv-ink: #e3dac9; --p-inv-muted: #b5b8a8;
+  --p-inv-accent: #e5c690; --p-inv-accent-ink: #16362C; --p-inv-action: #e3dac9; --p-inv-action-ink: #16362C;
+  --font-display: "Readex Pro", system-ui, sans-serif;
   --display-weight: 700;
-  --font-text: "Outfit", system-ui, sans-serif;
+  --font-text: "Questrial", system-ui, sans-serif;
     --display-tracking: -0.025em;
   --display-tracking-xl: -0.035em;
 }
@@ -44,9 +44,9 @@
 :root { --t-h1: clamp(32px, 2.2vw + 20px, 54px); --t-h2: clamp(24px, 1.1vw + 19px, 36px); }
 .hero--photo h1 { font-size: clamp(34px, 3vw + 18px, 60px); }
 :root.room-dark {
-  --p-bg: #12291f; --p-surface: #183630; --p-ink: #e3dac9; --p-muted: #b5b8a8;
-  --p-accent: #e5c690; --p-accent-ink: #183630; --p-action: #e3dac9; --p-action-ink: #183630;
-  --p-inv-bg: #183630; --p-inv-surface: #21463e; color-scheme: dark;
+  --p-bg: #12291f; --p-surface: #16362C; --p-ink: #e3dac9; --p-muted: #b5b8a8;
+  --p-accent: #e5c690; --p-accent-ink: #16362C; --p-action: #e3dac9; --p-action-ink: #16362C;
+  --p-inv-bg: #16362C; --p-inv-surface: #21463e; color-scheme: dark;
 }
 .lights{display:inline-flex;align-items:center;gap:9px;font:400 11px var(--font-text);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:none;border:0;cursor:pointer;min-height:40px;padding:0 4px}
 .lights .track{width:32px;height:18px;border-radius:99px;border:1.5px solid currentColor;position:relative;transition:background .3s,border-color .3s}
@@ -56,6 +56,7 @@
 .nav__logo .lm-dark{display:none}
 :root.room-dark .nav__logo .lm-light{display:none}
 :root.room-dark .nav__logo .lm-dark{display:block}
+html{font-synthesis:none}
 body{transition:background-color .5s,color .5s}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>

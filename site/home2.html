@@ -10,13 +10,13 @@
 <script>/* the theme follows the Lights switch and is remembered across pages */try{if(localStorage.getItem('gm-theme')==='dark')document.documentElement.classList.add('room-dark')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Outfit:wght@300..700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&family=Questrial&display=swap" rel="stylesheet">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 <!-- Structure adapted from the MotionSites "curved gallery" pattern; all content, colours and pictures are Geo Media's
      (the photographs are licensed stand-ins until the team's own work replaces them, see credits.html). -->
 <style>
 :root{
-  --wall:#F4F3EE; --ink:#13372C; --ink-60:rgba(19,55,44,.66); --ink-35:rgba(19,55,44,.35); --ink-15:rgba(19,55,44,.15); --orange:#EC9921; --ink-2:#1F4D3F;
+  --wall:#F4F3EE; --ink:#16362C; --ink-60:rgba(19,55,44,.66); --ink-35:rgba(19,55,44,.35); --ink-15:rgba(19,55,44,.15); --orange:#EB9922; --ink-2:#1F4D3F;
   --accent:#2C6A54; --chip-on:#FBE6C4; --drawer:#EAEDE6; --page:#F7F6F2; --band:#ECEEE7;
   --u:min(calc(100vw / 1440), calc(100vh / 900)); --w:calc(100vw / 1440);
   /* glass: a frosted, slightly milky surface with a bright top edge */
@@ -24,11 +24,11 @@
   --glass-shadow:0 12px 32px -10px rgba(19,55,44,.28),0 2px 6px rgba(19,55,44,.06);
   --glass-blur:blur(22px) saturate(170%);
   --spring:cubic-bezier(.22,1,.36,1);
-  --sans:"Outfit", system-ui, sans-serif; --mono:"DM Mono", ui-monospace, monospace;
+  --sans:"Questrial", system-ui, sans-serif; --mono:"Questrial", system-ui, sans-serif;
 }
 @media (max-width:819px), (orientation:portrait) and (max-width:1100px), (orientation:landscape) and (max-height:500px){ :root{ --u:1px; --w:1px; } }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--wall);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html,body{font-synthesis:none;margin:0;height:100%;overflow:hidden;background:var(--wall);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -71,7 +71,7 @@ a{color:inherit;text-decoration:none}
   --glass-bg:rgba(16,26,22,.46);--glass-line:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.16);--glass-shadow:0 14px 36px -12px rgba(0,0,0,.6);color-scheme:dark}
 :root.room-dark .nav.solid{--glass-bg:rgba(15,22,19,.84)}
 :root.room-dark .svc-card .num{color:#ECE8DF;background:rgba(15,22,19,.42);border-color:rgba(255,255,255,.18)}
-:root.room-dark .gbtn--warm{color:#13372C}
+:root.room-dark .gbtn--warm{color:#16362C}
 #content,#page,#list,.drawer,.quote,.svc-card{transition:background-color .5s,color .5s,border-color .5s}
 .gui, .nav{transition:color .5s}
 :root.room-dark .logo .lm-light{display:none}
@@ -105,7 +105,7 @@ body:not(.covered) .gui{transition:opacity .3s}
 .gbtn svg{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .25s var(--spring)}
 .gbtn:hover{transform:translateY(-2px)} .gbtn:hover svg{transform:translateX(3px)}
 .gbtn:active{transform:translateY(0) scale(.97);transition-duration:.1s}
-.gbtn--warm{color:#13372C;border-color:rgba(255,226,180,.85);background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),rgba(236,153,33,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 34px -10px rgba(236,153,33,.65),0 2px 6px rgba(19,55,44,.08)}
+.gbtn--warm{color:#16362C;border-color:rgba(255,226,180,.85);background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),rgba(236,153,33,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 34px -10px rgba(236,153,33,.65),0 2px 6px rgba(19,55,44,.08)}
 .gbtn--warm:hover{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),rgba(240,163,48,.86)}
 @media (prefers-reduced-motion:reduce){ .gbtn:hover{transform:none} }
 /* ---------- hero: the gallery seen through a Geo Media camera ---------- */
@@ -274,7 +274,7 @@ body:not(.reading) #content{transition:transform .7s cubic-bezier(.7,0,.2,1),vis
 .svc-card .media{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:18px 18px 0 0;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.4) 66%,transparent 90%);mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.4) 66%,transparent 90%)}
 .svc-card .media :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--spring)}
-.svc-card .num{position:absolute;left:14px;top:14px;font:400 11px var(--mono);letter-spacing:.14em;padding:6px 11px;border-radius:99px;color:#13372C;
+.svc-card .num{position:absolute;left:14px;top:14px;font:400 11px var(--mono);letter-spacing:.14em;padding:6px 11px;border-radius:99px;color:#16362C;
   background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.1)),rgba(255,255,255,.45);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.7)}
 .svc-card .body{position:relative;display:grid;gap:calc(8*var(--w));margin-top:calc(-34*var(--w));padding:0 calc(6*var(--w)) calc(6*var(--w))}
 .svc-card h3{margin:0;font-weight:500;font-size:max(19px,calc(22*var(--w)));letter-spacing:-.02em;line-height:1.05}
@@ -354,11 +354,11 @@ body:not(.reading) #content{transition:transform .7s cubic-bezier(.7,0,.2,1),vis
   background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 60%),var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
 .page-close svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none}
 #page:not(.show) .page-close{display:none}
-.end-sec{min-height:80vh;padding:calc(140*var(--w)) calc(80*var(--w));display:flex;flex-direction:column;justify-content:center;gap:calc(28*var(--w));background:#13372C;color:#F4F3EE}
+.end-sec{min-height:80vh;padding:calc(140*var(--w)) calc(80*var(--w));display:flex;flex-direction:column;justify-content:center;gap:calc(28*var(--w));background:#16362C;color:#F4F3EE}
 .end-sec h2{margin:0;font-weight:500;font-size:max(30px,calc(72*var(--w)));max-width:20ch;line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
 .end-sec p{margin:0;font-size:max(15px,calc(16.5*var(--w)));max-width:40ch;color:rgba(244,243,238,.72)}
 .end-sec .btn-dark{background:var(--orange);color:var(--ink)} .end-sec .btn-dark:hover{background:#F3B04F} .end-sec .btn-line{border-color:var(--wall)}
-.end-sec .btn-line:hover{background:#F4F3EE;color:#13372C}
+.end-sec .btn-line:hover{background:#F4F3EE;color:#16362C}
 .back-up{font:400 max(11px,calc(11*var(--w))) var(--mono);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;align-self:flex-start;min-height:24px}
 @media (max-width:819px), (orientation:portrait) and (max-width:1100px){
   .end-sec{padding:84px 20px}
@@ -380,7 +380,7 @@ body:not(.reading) #content{transition:transform .7s cubic-bezier(.7,0,.2,1),vis
 }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
 /* type in the manner of the reference agency: bold geometric display over a round text face */
-.statement,.sec-head h2,.svc-intro h2,.end-sec h2,.svc-card h3,.work-tile .cap b,.ptitle,.band h2,#list h2{font-family:"Plus Jakarta Sans", system-ui, sans-serif;font-weight:700;letter-spacing:-.035em}
+.statement,.sec-head h2,.svc-intro h2,.end-sec h2,.svc-card h3,.work-tile .cap b,.ptitle,.band h2,#list h2{font-family:"Readex Pro", system-ui, sans-serif;font-weight:700;letter-spacing:-.035em}
 .statement .swap{font-weight:600}
 /* no italics anywhere: every word stands upright */
 em,i,cite,blockquote,.swap,.num,[class*="swap"]{font-style:normal!important}
@@ -725,8 +725,8 @@ const paintNames = () => SERVICES.forEach(s => {
   const fs = 220, pad = 70;   // room round the letters for the glow
   const paint = (style, blur) => {
     const c = document.createElement('canvas'), g = c.getContext('2d');
-    g.font = `500 ${fs}px "Outfit", Arial, sans-serif`; c.width = Math.ceil(g.measureText(word).width) + 2*pad; c.height = Math.round(fs * 1.05) + 2*pad;
-    g.font = `500 ${fs}px "Outfit", Arial, sans-serif`; g.textBaseline = 'middle'; g.fillStyle = style;
+    g.font = `500 ${fs}px "Questrial", Arial, sans-serif`; c.width = Math.ceil(g.measureText(word).width) + 2*pad; c.height = Math.round(fs * 1.05) + 2*pad;
+    g.font = `500 ${fs}px "Questrial", Arial, sans-serif`; g.textBaseline = 'middle'; g.fillStyle = style;
     if (blur){ g.shadowColor = 'rgba(236,153,33,.95)'; g.shadowBlur = blur; g.fillText(word, pad, c.height/2 + fs*.04); g.shadowBlur = blur/3; }
     g.fillText(word, pad, c.height/2 + fs*.04);
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = maxAniso;
@@ -744,7 +744,7 @@ const paintNames = () => SERVICES.forEach(s => {
   glowName.position.y = m.position.y; scene.add(glowName);
   darkShown = -1;
 });
-document.fonts.load('500 220px "Outfit"').catch(() => {}).finally(paintNames);   // wait for the face, then paint
+document.fonts.load('500 220px "Questrial"').catch(() => {}).finally(paintNames);   // wait for the face, then paint
 
 // 3. a deep green skirting round the outer wall, and one orange line under the frames
 const skirt = new THREE.Mesh(new THREE.CylinderGeometry(R - .02, R - .02, .24, 160, 1, true), new THREE.MeshBasicMaterial({ color:0x13372C, side:THREE.BackSide }));
@@ -853,18 +853,18 @@ function updateFlashes(now){
 const panels = [];
 function panelTex(s, n, glow = false){
   const c = document.createElement('canvas'); c.width = 1024; c.height = 640; const g = c.getContext('2d');
-  g.fillStyle = glow ? '#FFF0D2' : '#13372C';
+  g.fillStyle = glow ? '#FFF0D2' : '#16362C';
   if (glow){ g.shadowColor = 'rgba(236,153,33,.95)'; g.shadowBlur = 30; }
-  g.font = '400 34px "DM Mono"'; g.globalAlpha = .75; g.fillText(`${String(n+1).padStart(2,'0')} / ${String(SERVICES.length).padStart(2,'0')}`, 40, 70); g.globalAlpha = 1;
-  g.font = '500 112px "Outfit"';
+  g.font = '400 34px "Questrial"'; g.globalAlpha = .75; g.fillText(`${String(n+1).padStart(2,'0')} / ${String(SERVICES.length).padStart(2,'0')}`, 40, 70); g.globalAlpha = 1;
+  g.font = '500 112px "Questrial"';
   const words = s.name.toUpperCase().split(' '); let line = '', y = 200;
   for (const w of words){ const t = line ? line + ' ' + w : w; if (g.measureText(t).width > 940 && line){ g.fillText(line, 36, y); y += 112; line = w; } else line = t; }
   g.fillText(line, 36, y);
-  g.font = '400 38px "Outfit"'; g.globalAlpha = .8;
+  g.font = '400 38px "Questrial"'; g.globalAlpha = .8;
   const lw = s.lede.split(' '); line = ''; y += 90;
   for (const w of lw){ const t = line ? line + ' ' + w : w; if (g.measureText(t).width > 900 && line){ g.fillText(line, 40, y); y += 52; line = w; } else line = t; }
   g.fillText(line, 40, y);
-  g.globalAlpha = 1; g.font = '400 30px "DM Mono"'; g.fillStyle = glow ? '#FFB04A' : '#B4700F'; g.fillText('CLICK TO READ MORE  →', 40, 600);
+  g.globalAlpha = 1; g.font = '400 30px "Questrial"'; g.fillStyle = glow ? '#FFB04A' : '#B4700F'; g.fillText('CLICK TO READ MORE  →', 40, 600);
   if (glow){ g.shadowBlur = 0; g.globalCompositeOperation = 'lighter'; g.drawImage(c, 0, 0); }   // twice over, so it reads from across the corridor
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t;
 }
@@ -872,9 +872,9 @@ function panelTex(s, n, glow = false){
 function labelTex(it){
   const c = document.createElement('canvas'); c.width = 640; c.height = 260; const g = c.getContext('2d');
   g.fillStyle = '#ffffff';   // tinted by the material: green with the lights on, pale with them off
-  g.font = '500 56px "Outfit"'; g.fillText(it.svc, 30, 82);
-  g.font = '400 50px "Outfit"'; g.fillText(it.title, 30, 150);
-  g.globalAlpha = .7; g.font = '400 30px "DM Mono"'; g.fillText(it.place.toUpperCase(), 30, 215);
+  g.font = '500 56px "Questrial"'; g.fillText(it.svc, 30, 82);
+  g.font = '400 50px "Questrial"'; g.fillText(it.title, 30, 150);
+  g.globalAlpha = .7; g.font = '400 30px "Questrial"'; g.fillText(it.place.toUpperCase(), 30, 215);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t;
 }
 const fontsReady = document.fonts.ready.then(() => {

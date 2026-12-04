@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#2B6650">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Outfit:wght@300..700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&family=Questrial&display=swap" rel="stylesheet">
 <style>
 /* Home 3: the green-and-brown board. Green hero with a collage on the right, a feature panel, six tactile tiles. */
 :root{
@@ -20,7 +20,8 @@
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--g3);color:var(--cream);font:400 15px/1.6 "Outfit", system-ui, sans-serif;-webkit-font-smoothing:antialiased}
+html{font-synthesis:none}
+body{margin:0;background:var(--g3);color:var(--cream);font:400 15px/1.6 "Questrial", system-ui, sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--peach1);outline-offset:3px;border-radius:8px}
@@ -31,7 +32,7 @@ img,video{display:block;max-width:100%}
 .logo{flex:none;display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}
 .logo img{width:26px;height:26px}
 .links{display:flex;gap:16px;font-size:13.5px} .links a{opacity:.62;display:inline-flex;align-items:center;gap:6px;transition:opacity .2s} .links a:hover{opacity:1}
-.links a[aria-current="page"]{opacity:1;font-weight:600} .links a[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:#EC9921}
+.links a[aria-current="page"]{opacity:1;font-weight:600} .links a[aria-current="page"]::before{content:"";width:6px;height:6px;border-radius:50%;background:#EB9922}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:99px;font-weight:600;font-size:13.5px;color:#3B2416;
   background:linear-gradient(180deg,var(--peach1),var(--peach2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 22px -10px rgba(91,52,36,.7);transition:transform .25s var(--ease),box-shadow .25s}
 @media (hover:hover){ .btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 28px -10px rgba(91,52,36,.8)} }
@@ -41,13 +42,13 @@ img,video{display:block;max-width:100%}
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;min-height:min(100svh,860px);display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:40px;padding:110px max(24px,6vw) 70px;
   /* the logo's colours only: deep green, a little white, and one orange wedge */
-  background:radial-gradient(110% 90% at 18% 25%,#1E4A3C,#13372C 55%,#0E2A21)}
-.hero::before{content:"";position:absolute;z-index:1;right:5%;bottom:9%;width:clamp(120px,13vw,190px);aspect-ratio:4/3;background:#EC9921;clip-path:polygon(0 0,100% 0,97% 34%,90% 62%,76% 86%,62% 100%);opacity:.95}   /* the logo's orange wedge */
+  background:radial-gradient(110% 90% at 18% 25%,#1E4A3C,#16362C 55%,#0E2A21)}
+.hero::before{content:"";position:absolute;z-index:1;right:5%;bottom:9%;width:clamp(120px,13vw,190px);aspect-ratio:4/3;background:#EB9922;clip-path:polygon(0 0,100% 0,97% 34%,90% 62%,76% 86%,62% 100%);opacity:.95}   /* the logo's orange wedge */
 .hero::after{content:"";position:absolute;right:-8%;top:-10%;width:52%;height:130%;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));clip-path:polygon(32% 0,100% 0,100% 100%,0 100%,18% 62%)}
 .copy{position:relative;z-index:2;max-width:520px}
 .copy h1{margin:0;font-weight:600;font-size:clamp(44px,5.6vw,84px);line-height:1.02;letter-spacing:-.025em;color:#F7F4EE;text-shadow:0 2px 24px rgba(0,0,0,.18)}
 .copy p{margin:26px 0 0;max-width:38ch;font-size:15.5px;line-height:1.7;color:rgba(247,244,238,.74)}
-.hero .btn{background:linear-gradient(180deg,#F3AE48,#EC9921);color:#13372C}
+.hero .btn{background:linear-gradient(180deg,#F3AE48,#EB9922);color:#16362C}
 .copy .btn{margin-top:36px}
 /* the collage: photographs layered and tilted like the leaves on the board */
 .collage{position:relative;z-index:2;height:min(66vh,600px);min-height:380px}
@@ -180,7 +181,7 @@ img,video{display:block;max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 /* type in the manner of the reference agency: bold geometric display over a round text face */
-.copy h1,.shead h2,.about h2,.cta h2,.feat h3,.tile h3,.pcard b,.logo{font-family:"Plus Jakarta Sans", system-ui, sans-serif;letter-spacing:-.03em}
+.copy h1,.shead h2,.about h2,.cta h2,.feat h3,.tile h3,.pcard b,.logo{font-family:"Readex Pro", system-ui, sans-serif;letter-spacing:-.03em}
 .copy h1{font-weight:800;letter-spacing:-.045em}
 .shead h2,.about h2,.cta h2{font-weight:800}
 .feat h3,.tile h3,.pcard b{font-weight:700;letter-spacing:-.01em}

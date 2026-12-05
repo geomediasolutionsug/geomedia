@@ -49,12 +49,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ---------- the hero ---------- */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;border-bottom:1px solid rgba(0,0,0,.14)}
 .stagewrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:118px var(--pad) 28px;text-align:center}
-h1{margin:0;font:700 max(28px,min(9.4vw,calc((100svh - 300px)/2.9),190px))/.92 var(--display);letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap}
+h1{margin:0;font:700 max(28px,min(7.6vw,calc((100svh - 300px)/3.4),160px))/.92 var(--display);letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap}
 h1 .mb{display:none}
-@media (max-width:720px){h1{font-size:max(26px,min(14.5vw,calc((100svh - 320px)/3.8)));white-space:normal} h1 .mb{display:inline}}
+@media (max-width:720px){h1{font-size:max(26px,min(12vw,calc((100svh - 320px)/4.4)));white-space:normal} h1 .mb{display:inline}}
 h1 .ln{display:block;overflow:hidden;padding:.04em 0 .06em;margin:-.04em 0 -.06em}
 h1 .ln>span{display:block;transform:translateY(108%);animation:rise 1.1s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.12s)}
 @keyframes rise{to{transform:none}}
+/* every line drifts through the brand colours; the last word takes the orange */
+h1 .ln>span:not(.hot){background:linear-gradient(90deg,var(--black) 0%,var(--green) 33%,var(--black) 66%,var(--green) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rise 1.1s var(--ease) forwards,drift 7s linear infinite;animation-delay:calc(.15s + var(--i)*.12s),calc(var(--i)*-1.6s)}
 /* the highlight word: brand green and orange, drifting */
 .hot{background:linear-gradient(90deg,var(--orange) 0%,var(--green) 33%,var(--orange) 66%,var(--green) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rise 1.1s var(--ease) forwards,drift 7s linear infinite;animation-delay:calc(.15s + var(--i)*.12s),0s}
 @keyframes drift{to{background-position:-300% 0}}
@@ -87,7 +89,7 @@ footer a:hover{color:var(--white)}
 .menu .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:400 12px/1.4 var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 
 @media (prefers-reduced-motion:reduce){
-  h1 .ln>span,.hot{animation:none;transform:none}
+  h1 .ln>span,.hot{animation:none!important;transform:none}
   .motto,.foot{animation:none;opacity:1}
   .menu,.menu.open{transition:none}
 }

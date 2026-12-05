@@ -237,7 +237,7 @@ body:not(.covered) .gui{transition:opacity .3s}
   .chapters{top:66px;left:16px;right:16px;width:auto;transform:none} .chapters .ch-l{display:none} .chapters button{padding:10px 0}
   .hero-copy{left:16px;right:16px;width:auto;bottom:108px}
   .eyebrow{margin-bottom:12px;font-size:9.5px;letter-spacing:.08em;gap:8px} .eyebrow::before{width:14px}
-  .statement{font-size:min(9.4vw,40px)}
+  .statement{font-size:min(8.2vw,34px)}
   .hero-sub{font-size:14px;margin-top:12px}
   .hero-copy .ctas{margin-top:16px;gap:10px} .gbtn{height:46px;padding:0 18px;font-size:14px}
   .now{left:12px;right:12px;bottom:14px;width:auto;grid-template-columns:auto 1fr auto;grid-template-areas:"m t n";padding:8px 10px 8px 8px}
@@ -381,7 +381,11 @@ body:not(.reading) #content{transition:transform .7s cubic-bezier(.7,0,.2,1),vis
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
 /* type in the manner of the reference agency: bold geometric display over a round text face */
 .statement,.sec-head h2,.svc-intro h2,.end-sec h2,.svc-card h3,.work-tile .cap b,.ptitle,.band h2,#list h2{font-family:"Readex Pro", system-ui, sans-serif;font-weight:700;letter-spacing:-.035em}
-.statement .swap{font-weight:600}
+.statement{text-transform:uppercase;font-size:max(32px,calc(64*var(--u)));line-height:.92;letter-spacing:-.045em}
+:root{--hot2:#16362C} :root.room-dark{--hot2:#F4F4F4}
+.statement .hot{background:linear-gradient(90deg,var(--orange) 0%,var(--hot2) 33%,var(--orange) 66%,var(--hot2) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:drift 7s linear infinite}
+@keyframes drift{to{background-position:-300% 0}}
+@media (prefers-reduced-motion:reduce){.statement .hot{animation:none}}
 /* no italics anywhere: every word stands upright */
 em,i,cite,blockquote,.swap,.num,[class*="swap"]{font-style:normal!important}
 </style>
@@ -419,8 +423,8 @@ em,i,cite,blockquote,.swap,.num,[class*="swap"]{font-style:normal!important}
   <div class="vf-hint" aria-live="polite"><span id="h1">Scroll. The work explains itself better than we do</span><span id="h2">Click any frame. Curiosity is free</span></div>
 
   <div class="hero-copy">
-    <h1 class="statement"><span class="m"><span>We make work</span></span><span class="m"><span>people <em class="swap" id="swap">remember</em></span></span></h1>
-    <p class="hero-sub" data-in="520">One crew in Kampala. Walk the gallery: every frame is a job someone trusted us with.</p>
+    <h1 class="statement"><span class="m"><span>Logic explains.</span></span><span class="m"><span>Pictures</span></span><span class="m"><span class="hot">persuade.</span></span><span id="swap" hidden></span></h1>
+    <p class="hero-sub" data-in="520">People rarely pay for the thing itself. They pay for the picture of it. Walk the gallery: every frame is a job someone trusted us with.</p>
     <div class="ctas" data-in="600">
       <a class="gbtn gbtn--warm" href="studio.html#start">Start a project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="gbtn" href="#" data-go="list">See the proof</a>

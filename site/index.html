@@ -76,7 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .live{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;background:var(--pill);color:var(--green);font:400 10px/1 var(--mono);letter-spacing:.16em}
 .live i{width:6px;height:6px;border-radius:50%;background:#EB9922;animation:blink 1.4s steps(1) infinite}
 @keyframes blink{50%{opacity:.2}}
-.hero h1{position:absolute;z-index:3;left:calc(.62fr);margin:0;left:30%;right:6%;bottom:7%;color:#F4F4F4;font:300 clamp(56px,9.6vw,156px)/.92 var(--serif);letter-spacing:-.035em;font-variation-settings:"opsz" 144;text-shadow:0 2px 30px rgba(22,54,44,.25);pointer-events:none}
+.hero h1{position:absolute;z-index:3;left:calc(.62fr);margin:0;left:30%;right:6%;bottom:7%;color:#F4F4F4;font:300 clamp(56px,9.6vw,96px)/.92 var(--serif);letter-spacing:-.035em;font-variation-settings:"opsz" 144;text-shadow:0 2px 30px rgba(22,54,44,.25);pointer-events:none}
 .hero h1 em{font-style:italic;font-weight:300}
 .hero .book{position:absolute;z-index:3;right:calc(16% + 52px);top:40px}
 /* the frame: the logo's orange, as four viewfinder corners around the photo */
@@ -239,7 +239,7 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(
 /* type in the manner of the reference agency: a bold geometric display (Gilroy-like) over a round, friendly text face (Lufga-like) */
 .hero h1,.sec-head h2,.close h2,.svc h3,.tile b,.quote blockquote,.viewer h3,.note h3{font-weight:700!important;letter-spacing:-.035em!important;font-variation-settings:normal!important}
 .hero h1{font-weight:800!important;letter-spacing:-.045em!important;line-height:.95!important}
-.hero h1{font-size:clamp(46px,7vw,108px)!important;white-space:nowrap}
+.hero h1{font-size:clamp(46px,7vw,96px)!important;white-space:nowrap}
 @media (max-width:900px){ .hero h1{font-size:min(10.6vw,72px)!important} }
 .note .num{font-weight:800!important;font-style:normal!important;font-variation-settings:normal!important}
 .quote blockquote{font-weight:600!important;letter-spacing:-.02em!important}
@@ -247,6 +247,7 @@ dialog.viewer::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(
 /* no italics anywhere: every word stands upright */
 em,i,cite,blockquote,.swap,.num,[class*="swap"]{font-style:normal!important}
 </style>
+<link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/glass-nav.css">
 <script src="assets/glass-nav.js" defer></script>
 </head>
@@ -280,21 +281,21 @@ em,i,cite,blockquote,.swap,.num,[class*="swap"]{font-style:normal!important}
 
   <section class="sec" id="services" aria-labelledby="svc-h">
     <div class="wrap">
-      <div class="sec-head rise"><div><p class="mono">What we do</p><h2 id="svc-h">What people <em>actually</em> buy</h2></div></div>
+      <div class="sec-head rise"><div><h2 id="svc-h">What people <em>actually</em> buy</h2></div></div>
       <div class="svc-board rise"><div class="svc-grid" id="svcGrid"></div></div>
     </div>
   </section>
 
   <section class="sec" id="work" aria-labelledby="work-h" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head rise"><div><p class="mono">Selected work</p><h2 id="work-h">Proof, not <em>promises</em></h2></div><a class="link" href="studio.html#work">See the studio &rarr;</a></div>
+      <div class="sec-head rise"><div><h2 id="work-h">Proof, not <em>promises</em></h2></div><a class="link" href="studio.html#work">See the studio &rarr;</a></div>
       <div class="work-grid" id="workGrid"></div>
     </div>
   </section>
 
   <section class="sec process" id="process" aria-labelledby="proc-h" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head rise"><div><p class="mono">How it works</p><h2 id="proc-h">From first call to <em>final cut</em></h2></div></div>
+      <div class="sec-head rise"><div><h2 id="proc-h">From first call to <em>final cut</em></h2></div></div>
       <div class="board" style="--board-h:1130px">
         <svg class="route" viewBox="0 0 1000 1130" preserveAspectRatio="none" aria-hidden="true"><path d="M 290 150 C 500 150, 550 270, 710 270 C 850 270, 500 350, 290 450 C 290 600, 550 720, 750 720 C 950 720, 500 800, 290 850"/></svg>
         <ol class="notes">
@@ -311,7 +312,7 @@ em,i,cite,blockquote,.swap,.num,[class*="swap"]{font-style:normal!important}
   <!-- TESTIMONIALS: placeholders. Replace them with real clients' words, used with their permission. -->
   <section class="sec" id="voices" aria-labelledby="voices-h" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head rise"><div><p class="mono">Testimonials</p><h2 id="voices-h">Don&rsquo;t take <em>our</em> word for it</h2></div></div>
+      <div class="sec-head rise"><div><h2 id="voices-h">Don&rsquo;t take <em>our</em> word for it</h2></div></div>
       <div class="quotes">
         <figure class="quote rise"><blockquote>The stream ran for two days without a single drop.</blockquote><figcaption>Client name &middot; Livestream</figcaption></figure>
         <figure class="quote rise" style="--d:80ms"><blockquote>They listened to our people first and filmed second.</blockquote><figcaption>Client name &middot; Filmmaking</figcaption></figure>

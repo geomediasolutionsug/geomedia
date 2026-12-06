@@ -91,27 +91,6 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .sw-br{right:calc(40*var(--n)*1px);bottom:calc(46*var(--n)*1px);color:var(--black);text-align:right} .sw-br .g{color:rgba(0,0,0,.5)}
 .blackout{position:absolute;inset:0;z-index:8;background:var(--black);opacity:0;pointer-events:none}
 
-/* ---------- the manifesto ---------- */
-#manifesto{position:relative;height:950vh;background:var(--black);color:var(--white)}
-.mstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.track{position:absolute;left:0;top:50%;display:flex;flex-direction:row;align-items:center;gap:calc(var(--mfs)*.32);white-space:nowrap;font:560 var(--mfs)/1 var(--display);letter-spacing:-.03em;will-change:transform}
-.mi{display:inline-block;position:relative;flex:none}
-.word .c{display:inline-block;opacity:0;transform:translateY(.55em) rotate(14deg);transform-origin:0 100%}
-.word.in .c{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.215,.61,.355,1),transform .5s cubic-bezier(.215,.61,.355,1);transition-delay:calc(var(--i)*35ms)}
-.word.g{color:rgba(255,255,255,.42)}
-.stk{transform:scale(0) rotate(calc(var(--rot,0deg) - 14deg))}
-.stk.in{transform:scale(1) rotate(var(--rot,0deg));transition:transform .5s cubic-bezier(.34,1.56,.64,1) .12s}
-.lab{font:400 .42em/1 var(--display);padding:.28em .62em .3em;border-radius:.16em;color:var(--black);box-shadow:0 .12em .3em rgba(0,0,0,.35)}
-.lab.s{font-size:.24em;padding:.3em .6em}
-.lab.o{background:var(--orange)} .lab.w{background:var(--white)} .lab.l{background:var(--bg)} .lab.gr{background:var(--green);color:var(--white)}
-.intro{display:flex;flex-direction:column;gap:.26em;font-size:.72em;position:relative;padding:.7em 0}
-.intro .row{display:flex;gap:.28em}
-.intro .lab{position:absolute;white-space:nowrap}
-.stack{display:flex;flex-direction:column;align-items:flex-start;gap:.14em}
-.obj{width:1em;height:1em}
-.dot{position:absolute;right:-.12em;top:-.12em;width:.18em;height:.18em;border-radius:50%;background:var(--black)}
-.spacer{width:30vw}
-
 footer{background:var(--black);color:rgba(255,255,255,.7);padding:28px clamp(20px,4vw,64px);display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;font-size:14px}
 footer a:hover{color:var(--white)}
 .cta{background:var(--orange);color:var(--black);padding:clamp(72px,12vh,140px) clamp(20px,4vw,64px);display:grid;gap:24px}
@@ -130,10 +109,6 @@ body.rm .stage{position:relative;height:auto;min-height:100svh;padding:20px 0 60
 body.rm .process{position:relative;top:auto;opacity:1;padding-top:40px}
 body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 body.rm .sky,body.rm .blackout{display:none}
-body.rm #manifesto{height:auto;padding:90px 0}
-body.rm .mstage{position:relative;height:auto;overflow:visible}
-body.rm .track{position:relative;top:auto;flex-wrap:wrap;white-space:normal;padding:0 clamp(20px,4vw,64px);font-size:clamp(36px,6vw,64px);justify-content:flex-start}
-body.rm .word .c,body.rm .stk{opacity:1;transform:none}
 /* ---------- feature band ---------- */
 .band{position:relative;padding:72px max(20px,6vw) 64px;
   background:radial-gradient(80% 120% at 50% 0%,#16362C,#16362C 45%,#16362C);
@@ -366,11 +341,6 @@ body.rm .word .c,body.rm .stk{opacity:1;transform:none}
   </div>
 </section>
 
-<section id="manifesto" aria-label="What we believe">
-  <p class="sr">Logic explains, pictures persuade. A good photograph is cheaper than a discount, and it never expires. People don&rsquo;t buy the thing, they buy the story of the thing. We make that story visible, in Kampala and beyond: photography, film, livestreams and design. Seen is believed.</p>
-  <div class="mstage"><div class="track" id="track" aria-hidden="true"></div></div>
-</section>
-
   <section class="band" aria-label="How we work">
     <div class="panel">
       <div class="feat">
@@ -531,7 +501,7 @@ Structure</span></span></button>
 
   /* ---------- measure ---------- */
   var W, H, mobile, cw;
-  var story = $('story'), man = $('manifesto'), stage = $('stage');
+  var story = $('story'), stage = $('stage');
   function measure() {
     W = innerWidth; H = innerHeight;
     mobile = W < 820 && W < H * 1.1;
@@ -794,15 +764,13 @@ Structure</span></span></button>
       blackout.style.opacity = seg(qz, .45, .85);
     }
 
-    // ---- nav colour, manifesto ----
-    var mTop = man.getBoundingClientRect().top + scrollY;
-    var dark = rm ? false : (p > .985 || skyP > .5 || sy > mTop - H * .35);
+    // ---- nav colour: dark once the story has finished, and for the rest of the page ----
+    var dark = rm ? false : (p > .985 || skyP > .5);
     if (dark !== B.classList.contains('dark-nav')) {
       B.classList.toggle('dark-nav', dark);
       R.style.setProperty('--glass-tint', dark ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.3)');
       R.style.setProperty('--glass-edge', dark ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.6)');
     }
-    if (!rm) runManifesto(sy, mTop);
     requestAnimationFrame(frame);
   }
 
@@ -810,69 +778,8 @@ Structure</span></span></button>
     [].slice.call(root.querySelectorAll('.w')).forEach(function (w, i) { w.style.transitionDelay = (delays[i] || 0) + 's'; });
   }
 
-  /* ---------- manifesto: one huge line, scrolled sideways ---------- */
-  var track = $('track'), items = [], trackW = 0;
-  var SPARK = '<svg class="obj" viewBox="0 0 20 20" style="width:.34em;height:.34em"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z" fill="#EB9922"/></svg>';
-  var LENS = '<svg class="obj" viewBox="0 0 9 9" style="shape-rendering:crispEdges">' + iconSVG(ICONS[2]) + '</svg>';
-  var WEDGE = '<svg class="obj" viewBox="0 0 9 9" style="shape-rendering:crispEdges">' + iconSVG(ICONS[0]) + '</svg>';
-  var GMARK = '<img class="obj" src="assets/brand/logo-mark-white.svg" alt="" width="64" height="64">';
-  function mkWord(txt, grey) {
-    var s = D.createElement('span'); s.className = 'mi word' + (grey ? ' g' : '');
-    txt.split('').forEach(function (ch, i) { var c = D.createElement('span'); c.className = 'c'; c.style.setProperty('--i', i); c.textContent = ch; s.appendChild(c); });
-    return s;
-  }
-  function mkStk(html, rot, size, cls) {
-    var s = D.createElement('span'); s.className = 'mi stk ' + (cls || ''); s.style.setProperty('--rot', rot + 'deg'); if (size) s.style.width = size + 'em'; s.innerHTML = html; return s;
-  }
-  function buildManifesto() {
-    var add = function (el) { track.appendChild(el); };
-    var W_ = function (t, g) { t.split(' ').forEach(function (w) { add(mkWord(w, g)); }); };
-    // intro block
-    var intro = D.createElement('div'); intro.className = 'mi intro';
-    intro.innerHTML = '<div class="row"><span class="g-w"></span></div>';
-    var r1 = intro.firstChild, r2 = D.createElement('div'); r2.className = 'row'; intro.appendChild(r2);
-    r1.innerHTML = ''; r1.appendChild(mkWord('Logic', true)); r1.appendChild(mkWord('explains'));
-    r2.appendChild(mkWord('pictures')); r2.appendChild(mkWord('persuade.', true));
-    var l1 = mkStk('photography', -6, 0, 'lab s o'); l1.style.cssText += ';top:-.5em;left:0;position:absolute';
-    var l2 = mkStk('film', -4, 0, 'lab s w'); l2.style.cssText += ';top:-.6em;left:3.2em;position:absolute';
-    var l3 = mkStk('live', 4, 0, 'lab s gr'); l3.style.cssText += ';bottom:-.4em;left:.6em;position:absolute';
-    [l1, l2, l3].forEach(function (l) { l.classList.add('lab'); intro.appendChild(l); });
-    add(intro);
-    add(mkStk(LENS, -12, 1.25));
-    W_('A'); add(mkWord('good', true)); W_('photograph');
-    var st = D.createElement('div'); st.className = 'mi stack';
-    var s1 = mkStk('cheaper', -8, 0, 'lab o'), s2 = mkStk('than a discount', 6, 0, 'lab s w');
-    var dot = D.createElement('i'); dot.className = 'dot'; s1.appendChild(dot);
-    st.appendChild(s1); st.appendChild(s2); st.classList.remove('mi'); st.classList.add('mi'); add(st);
-    W_('and it'); add(mkWord('never', true)); W_('expires.');
-    add(mkStk(SPARK, 0, .34)); add(mkStk(WEDGE, 8, .8));
-    W_('People'); add(mkWord("don't", true)); W_('buy the thing.'); W_('They buy the'); add(mkWord('story', true)); W_('of the thing.');
-    add(mkStk('believed', -8, 0, 'lab o')); add(mkStk(GMARK, 10, 1.05)); add(mkStk(WEDGE, 0, .5)); add(mkStk(SPARK, 0, .34)); add(mkStk('Kampala', 3, 0, 'lab w'));
-    add(mkWord('and', true)); add(mkWord('we', true)); W_('make it visible,'); add(mkStk('lens', -10, 0, 'lab s l')); add(mkStk(LENS, -8, 1.05));
-    ['Photography,', 'film,', 'livestreams,'].forEach(function (w) { W_(w); }); add(mkWord('and', true)); W_('design.');
-    add(mkWord('Seen', true)); add(mkWord('is', true)); W_('believed.');
-    var sp = D.createElement('div'); sp.className = 'spacer'; add(sp);
-    items = [].slice.call(track.querySelectorAll('.mi'));
-    items = items.filter(function (el) { return !el.parentNode.classList.contains('stack') && !(el.parentNode.classList.contains('intro')); });
-    // children of the intro block and the stack reveal with their parent
-    items = items.concat([].slice.call(track.querySelectorAll('.intro .mi, .stack .mi')));
-    if (rm) items.forEach(function (el) { el.classList.add('in'); });
-  }
-  function runManifesto(s, mTop) {
-    var h = man.offsetHeight, mp = clamp((s - mTop) / (h - H), 0, 1);
-    trackW = track.scrollWidth;
-    var x0 = W * (mobile ? .08 : .06), x1 = -(trackW - W * .9);
-    track.style.transform = 'translate3d(' + lerp(x0, x1, mp).toFixed(1) + 'px,-50%,0)';
-    if (mTop - s > H * 1.2) return; // far from view
-    var thresh = W * (mobile ? .92 : .86);
-    for (var i = 0; i < items.length; i++) {
-      var el = items[i]; if (el.classList.contains('in')) continue;
-      if (el.getBoundingClientRect().left < thresh && (mTop - s) < H * .2) el.classList.add('in');
-    }
-  }
-
   /* ---------- boot ---------- */
-  measure(); buildManifesto();
+  measure();
   if (rm) { finishHeadline(); icons.forEach(function (i) { i.style.display = 'none'; }); }
   addEventListener('resize', function () { measure(); plane = null; });
   if (fine && !rm) {

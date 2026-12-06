@@ -1,0 +1,6 @@
+# Geo Media Solutions: custom 404 page and redirects from the old homepage designs
+ErrorDocument 404 /404.html
+
+Redirect 301 /home5.html /
+RedirectMatch 301 ^/home[1-4]\.html$ /
+Redirect 301 /studio.html /services.html

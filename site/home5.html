@@ -252,6 +252,24 @@ body.rm .word .c,body.rm .stk{opacity:1;transform:none}
 .pr-note.sage{--bg:rgba(22,54,44,.1);--line:rgba(22,54,44,.22);--ink:#F4F4F4}
 @media (max-width:900px){.pr-board{height:auto}.pr-notes{display:flex;flex-direction:column;gap:32px}.pr-route{display:none}.pr-note{position:static;width:100%;transform:none}}
 @media (prefers-reduced-motion:reduce){.pr-route path{animation:none}}
+
+/* ---------- testimonials and the close, from Home 1 ---------- */
+.voices5{background:#000;color:#F4F4F4;padding:0 clamp(20px,4vw,64px) clamp(72px,11vw,150px)}
+.voices5 .vin{max-width:1280px;margin:0 auto}
+.voices5 h2{margin:0 0 clamp(32px,4vw,56px);font:700 clamp(38px,5.4vw,80px)/1 var(--display);letter-spacing:-.035em}
+.quotes5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.quote5{margin:0;display:flex;flex-direction:column;gap:28px;padding:30px;border-radius:24px;background:#16362C}
+.quote5 blockquote{margin:0;font:500 clamp(19px,1.6vw,23px)/1.4 var(--display);letter-spacing:-.02em}
+.quote5 figcaption{margin-top:auto;padding-top:18px;border-top:1px solid #EB9922;font:400 10.5px/1.5 var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,244,244,.74)}
+.close5wrap{background:#000;padding:0 clamp(20px,4vw,64px) clamp(20px,4vw,64px)}
+.close5{padding:clamp(64px,10vw,140px) clamp(20px,4vw,64px);border-radius:32px;background:#16362C;color:#F4F4F4;text-align:center}
+.close5 h2{margin:0 auto;max-width:14ch;font:700 clamp(40px,6vw,92px)/1 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.close5 h2 em{font-style:normal;color:#EB9922}
+.close5 .acts{display:flex;justify-content:center;gap:12px;margin-top:40px;flex-wrap:wrap}
+.close5 .b5{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:99px;background:#F4F4F4;color:#16362C;font:400 16px var(--text);transition:transform .25s var(--ease)}
+.close5 .b5:hover{transform:translateY(-2px)} .close5 .b5 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.close5 .b5.g{background:transparent;color:#F4F4F4;border:1px solid rgba(244,244,244,.3)}
+@media (max-width:900px){.quotes5{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/glass-nav.css">
@@ -422,11 +440,24 @@ Structure</span></span></button>
   </div>
 </section>
 
-<section class="cta" aria-labelledby="cta-h">
-  <h2 id="cta-h">Let&rsquo;s make it worth a second look.</h2>
-  <p>Tell us what you are selling. We reply within a day with a plan and a price.</p>
-  <div class="row"><a class="btn" href="studio.html#start">Book a shoot</a><a class="btn btn--g" href="studio.html#work">See the work</a></div>
+<!-- TESTIMONIALS: placeholders. Replace with real clients' words, used with their permission. -->
+<section class="voices5" aria-labelledby="v5-h">
+  <div class="vin">
+    <h2 id="v5-h">Don&rsquo;t take our word for it</h2>
+    <div class="quotes5">
+      <figure class="quote5"><blockquote>The stream ran for two days without a single drop.</blockquote><figcaption>Client name &middot; Livestream</figcaption></figure>
+      <figure class="quote5"><blockquote>They listened to our people first and filmed second.</blockquote><figcaption>Client name &middot; Filmmaking</figcaption></figure>
+      <figure class="quote5"><blockquote>Every piece looked like it belonged to the same campaign.</blockquote><figcaption>Client name &middot; Content</figcaption></figure>
+    </div>
+  </div>
 </section>
+
+<div class="close5wrap">
+  <section class="close5" aria-labelledby="close5-h">
+    <h2 id="close5-h">The best ideas turn up in the <em>first</em> conversation</h2>
+    <div class="acts"><a class="b5" href="studio.html#start">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b5 g" href="studio.html">See the studio</a></div>
+  </section>
+</div>
 </main>
 
 <footer>

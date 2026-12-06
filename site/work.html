@@ -22,6 +22,9 @@
 <script src="assets/glass-nav.js" defer></script>
 <script src="assets/nav-menu.js" defer></script>
 <script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="assets/depot.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">import('./assets/depot.js').catch(function(){var d=document.getElementById('depot');if(d)d.classList.add('nogl')})</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,8 +37,20 @@
 <div class="mpanel" id="mpanel"><a href="index.html">Home</a><a href="about.html">About</a><a href="work.html" aria-current="page">Work</a><a href="services.html">Services</a><a href="contact.html">Contact</a><div class="mp-sub"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
 <main id="main">
 
-<section class="phero"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a><span>/</span><span>Work</span></p><h1>Proof from across <em>East Africa.</em></h1><p class="lead">Events in the city, stories on location, and the print that carries a campaign home.</p></div></section>
-<section class="sec white"><div class="wrap">
+<section class="depot" id="depot" data-tone="dark" aria-label="Geo's Depot: pick a container to open a project">
+  <h1 class="sr">Projects</h1>
+  <div class="word" aria-hidden="true"><span id="word">PROJECTS</span></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="d-pill" id="dpill" aria-hidden="true">Pick a container &darr;</div>
+  <div class="d-eye" id="deye" aria-hidden="true">Geo&rsquo;s Depot &middot; 7 containers &middot; 2026</div>
+  <div class="d-fallback"><a href="#projects">See all projects &darr;</a></div>
+  <div class="dcard" id="dcard" aria-live="polite"></div>
+  <div class="d-menu" id="dmenu" role="group" aria-label="Open a container"></div>
+  <noscript><style>.depot .d-fallback{display:flex}</style></noscript>
+</section>
+<section class="sec white" id="projects"><div class="wrap">
+  <p class="eyebrow">All projects</p><h2 class="big">Proof from across East Africa.</h2>
+  <p class="lead">Events in the city, stories on location, and the print that carries a campaign home.</p>
   <div class="wgrid">
     <a class="work wide rv" href="contact.html" style="--d:0s"><div class="im"><img src="assets/img/photo-f182219186-960.webp" width="1280" height="848" alt="Children in orange bark-cloth dresses perform on an outdoor stage" loading="lazy" decoding="async"><span class="tag">Film</span></div><div class="tx"><h3>A cultural day, filmed</h3><p>Three minutes for the people who were there, and a short for those who wish they had been.</p></div></a>
     <a class="work  rv" href="contact.html" style="--d:0.07s"><div class="im"><img src="assets/img/photo-f107307775-960.webp" width="1280" height="853" alt="Fishing boats pulled up on a sandy shore of Lake Victoria under grey cloud" loading="lazy" decoding="async"><span class="tag">Film</span></div><div class="tx"><h3>Field stories on Lake Victoria</h3><p>Crew, kit and power go by boat. The hard-to-reach stories are the ones donors remember.</p></div></a>

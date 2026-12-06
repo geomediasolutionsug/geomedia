@@ -46,7 +46,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 @media (max-width:820px){.links{display:none}}
 
 /* ---------- the story ---------- */
-#story{position:relative;height:1600vh}
+#story{position:relative;height:1000vh}
 .hero{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
 .hl{position:absolute;left:0;right:0;top:41%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--ink)}
 .hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;white-space:nowrap}
@@ -77,19 +77,6 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .card img{width:100%;height:100%;object-fit:cover}
 .card{position:absolute;left:0;top:0;width:calc(var(--cw)*1px);height:calc(var(--cw)*1.32px);margin:calc(var(--cw)*-.66px) 0 0 calc(var(--cw)*-.5px);border-radius:calc(var(--cw)*.075px);background:var(--ink);overflow:hidden;box-shadow:0 calc(var(--cw)*.03px) calc(var(--cw)*.09px) rgba(35,35,35,.16),inset 0 0 0 1px rgba(255,255,255,.35);will-change:transform,opacity;opacity:0}
 
-/* the golden-hour panel */
-.sky{position:absolute;inset:0;z-index:6;visibility:hidden;will-change:clip-path;overflow:hidden}
-.sky .plate{position:absolute;inset:-4%;background:radial-gradient(60% 50% at 50% 118%,rgba(235,153,34,.95),rgba(235,153,34,0) 70%),linear-gradient(180deg,#16362C 0%,#16362C 46%,#EB9922 190%);will-change:transform}
-.sky video{position:absolute;left:-4%;top:-4%;width:108%;height:108%;object-fit:cover;opacity:0;mix-blend-mode:soft-light;transition:opacity 1.2s;will-change:transform}
-.sky video.on{opacity:.8}
-.cam{position:absolute;left:50%;top:51%;width:var(--camw);aspect-ratio:328/300;will-change:transform;filter:drop-shadow(0 calc(var(--camw)*.12) calc(var(--camw)*.08) rgba(0,0,0,.28))}
-.cam svg,.cam img{width:100%;height:100%;object-fit:contain}
-.sw{position:absolute;z-index:2;margin:0;font:500 var(--sfs)/1.05 var(--display);letter-spacing:-.03em}
-.sw .w{display:inline-block;opacity:0;transform:translateY(.3em);filter:blur(6px);transition:opacity .6s cubic-bezier(.215,.61,.355,1),transform .6s cubic-bezier(.215,.61,.355,1),filter .6s cubic-bezier(.215,.61,.355,1)}
-.sky.show .sw .w{opacity:1;transform:none;filter:none}
-.sw-tl{left:calc(40*var(--n)*1px);top:calc(104*var(--n)*1px);color:var(--white)} .sw-tl .g{color:rgba(255,255,255,.55)}
-.sw-br{right:calc(40*var(--n)*1px);bottom:calc(46*var(--n)*1px);color:var(--black);text-align:right} .sw-br .g{color:rgba(0,0,0,.5)}
-.blackout{position:absolute;inset:0;z-index:8;background:var(--black);opacity:0;pointer-events:none}
 
 footer{background:var(--black);color:rgba(255,255,255,.7);padding:28px clamp(20px,4vw,64px);display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;font-size:14px}
 footer a:hover{color:var(--white)}
@@ -108,7 +95,6 @@ body.rm .hrow{position:relative;transform:none;white-space:normal;flex-wrap:wrap
 body.rm .stage{position:relative;height:auto;min-height:100svh;padding:20px 0 60px}
 body.rm .process{position:relative;top:auto;opacity:1;padding-top:40px}
 body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
-body.rm .sky,body.rm .blackout{display:none}
 /* ---------- feature band ---------- */
 .band{position:relative;padding:72px max(20px,6vw) 64px;
   background:radial-gradient(80% 120% at 50% 0%,#16362C,#16362C 45%,#16362C);
@@ -339,16 +325,6 @@ body.rm .sky,body.rm .blackout{display:none}
       <div class="card"><img src="assets/img/photo-f63286416-500.webp" alt="A stage event in a marquee" decoding="async"></div>
     </div>
 
-    <div class="sky" id="sky">
-      <div class="plate" id="plate"></div>
-      <video id="skyvid" src="assets/video/v-lens.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <p class="sw sw-tl" id="swtl"><span class="w g">Not</span> <span class="w g">just</span> <span class="w">pretty</span></p>
-      <p class="sw sw-br" id="swbr"><span class="w g">Real</span> <span class="w">pictures</span> <span class="w g">that</span> <span class="w">persuade</span></p>
-      <div class="cam" id="cam" aria-hidden="true">
-        <img src="assets/brand/logo-stacked-white.svg" alt="" width="182" height="124" decoding="async">
-      </div>
-    </div>
-    <div class="blackout" id="blackout"></div>
   </div>
 </section>
 
@@ -528,9 +504,6 @@ Structure</span></span></button>
     s.setProperty('--camw', (mobile ? Math.min(W * .62, H * .34) : Math.min(W * .19, H * .36)) + 'px');
     s.setProperty('--cw', cw);
     $('process').style.top = mobile ? '17%' : '20%';
-    var tl = $('swtl'), br = $('swbr');
-    tl.style.left = mobile ? '16px' : ''; tl.style.top = mobile ? '84px' : '';
-    br.style.right = mobile ? '16px' : ''; br.style.bottom = mobile ? '28px' : '';
   }
 
   /* ---------- pixel icons (9 x 9). k ink, g green, o orange, w white ---------- */
@@ -651,9 +624,9 @@ Structure</span></span></button>
 
   /* ---------- state ---------- */
   var T0 = performance.now(), last = T0, sy = scrollY, ty = scrollY, lastWheel = -1e9;
-  var skyP = 0, skyShown = false, processIn = false, wheelRest = false;
+  var processIn = false, wheelRest = false;
   var plane = null, planeDone = false, popped = [], nextStep = 0, headlineDone = false;
-  var skyvid = $('skyvid'), sky = $('sky'), plate = $('plate'), cam = $('cam'), blackout = $('blackout'), processEl = $('process');
+  var processEl = $('process');
   var introEnd = 1.9 + 0.22 * N + .6;
 
   // the wedge's flight: (t, x% of W, y% of H), landing on the first icon slot
@@ -711,7 +684,7 @@ Structure</span></span></button>
     }
 
     // ---- progress ----
-    var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1);
+    var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1) * .6;   // the story now ends once the card wheel has settled
     if (rm) p = 0;
 
     // hero headline fades out before it reaches the nav
@@ -742,40 +715,8 @@ Structure</span></span></button>
       if (p < .05 && processIn) { processIn = false; processEl.classList.remove('in'); }
     } else processEl.classList.add('in');
 
-    // ---- the golden-hour panel: waits for the card wheel to settle ----
-    if (!rm) {
-      var wheelDone = p >= .57 && settled;
-      var want2 = p > .62 ? clamp((p - .62) / .12, 0, 1) : 0;
-      if (want2 > 0 && !wheelDone && skyP === 0) want2 = 0;
-      skyP += (want2 - skyP) * (1 - Math.pow(1 - .09, dt / 16.67)); if (Math.abs(want2 - skyP) < .0005) skyP = want2;
-      var e = eInOut(skyP);
-      var vis = skyP > .001;
-      sky.style.visibility = vis ? 'visible' : 'hidden';
-      if (vis) {
-        var wd = mobile ? [.42, .16, .06] : [.17, .20, .12];
-        var inX = (1 - wd[0]) / 2 * 100, inTop = (.5 - wd[2] - wd[1] / 2) * 100, inBot = 100 - (inTop + wd[1] * 100);
-        var rad = lerp(14, 0, e);
-        sky.style.clipPath = 'inset(' + lerp(inTop, 0, e) + '% ' + lerp(inX, 0, e) + '% ' + lerp(inBot, 0, e) + '% ' + lerp(inX, 0, e) + '% round ' + rad + 'px)';
-        var sc2 = lerp(1.18, 1, e);
-        plate.style.transform = 'scale(' + sc2 + ')'; skyvid.style.transform = 'scale(' + sc2 + ')';
-        if (skyvid.paused) { var pr = skyvid.play(); if (pr && pr.catch) pr.catch(function () {}); skyvid.playbackRate = .6; skyvid.classList.add('on'); }
-      } else if (!skyvid.paused) skyvid.pause();
-      // sky words once the panel is full
-      var full = skyP > .999;
-      if (full && !skyShown) { skyShown = true; sky.classList.add('show'); stagger($('swtl'), [0, .12, .24]); stagger($('swbr'), [.45, .57, .69, .81]); }
-      if (!full && skyP < .9 && skyShown) { skyShown = false; sky.classList.remove('show'); }
-
-      // camera: grow with the panel, yaw, bob, then fall into its own lens
-      var yaw = lerp(-10, 10, eInOut(seg(p, .74, .88))), bob = Math.sin(t * 1.6) * 6 * parseFloat(getComputedStyle(R).getPropertyValue('--n'));
-      var qz = Math.pow(seg(p, .88, .97), 1.6) * clamp((skyP - .9) / .1, 0, 1);
-      var camScale = lerp(.5, 1, e) * (1 + qz * qz * 28);
-      cam.style.transformOrigin = '50% 57%';
-      cam.style.transform = 'translate(-50%,-50%) perspective(900px) rotateY(' + yaw.toFixed(2) + 'deg) translateY(' + bob.toFixed(1) + 'px) scale(' + camScale.toFixed(4) + ')';
-      blackout.style.opacity = seg(qz, .45, .85);
-    }
-
     // ---- nav colour: dark once the story has finished, and for the rest of the page ----
-    var dark = rm ? false : (p > .985 || skyP > .5);
+    var dark = rm ? false : (story.getBoundingClientRect().bottom < 90);
     if (dark !== B.classList.contains('dark-nav')) {
       B.classList.toggle('dark-nav', dark);
       R.style.setProperty('--glass-tint', dark ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.3)');

@@ -224,6 +224,34 @@ body.rm .word .c,body.rm .stk{opacity:1;transform:none}
 .about .btn--dark{background:#16362C;color:#F4F4F4;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 22px -10px rgba(22,54,44,.7)}
 @media (max-width:980px){.about .in{grid-template-columns:1fr}}
 @media (max-width:620px){.ab-stack{height:360px}.ab-stack .seal{width:92px;height:92px;font-size:10px}}
+
+/* ---------- from first call to final cut: five pinned notes on a ruled board ---------- */
+.proc{position:relative;overflow:hidden;background:#000;color:#F4F4F4;padding:clamp(72px,11vw,150px) clamp(20px,4vw,64px)}
+.proc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.09;background-image:linear-gradient(#F4F4F4 1px,transparent 1px);background-size:100% 32px;background-position:0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
+.proc-in{position:relative;max-width:1280px;margin:0 auto}
+.proc h2{margin:0 0 clamp(32px,4vw,56px);font:700 clamp(38px,5.4vw,80px)/1 var(--display);letter-spacing:-.035em}
+.pr-board{position:relative;max-width:1000px;height:1130px;margin:0 auto}
+.pr-notes{margin:0;padding:0;list-style:none}
+.pr-route{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.pr-route path{fill:none;stroke:rgba(244,244,244,.28);stroke-width:2;stroke-dasharray:8 6;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:prroute 3s linear infinite}
+@keyframes prroute{to{stroke-dashoffset:-140}}
+.pr-note{position:absolute;z-index:1;width:280px;transform:rotate(var(--rot,0deg)) scale(var(--s,1));transition:transform .3s ease-out}
+.pr-note:nth-of-type(1){left:15%;top:0;--rot:8deg}
+.pr-note:nth-of-type(2){right:15%;top:120px;--rot:-8deg}
+.pr-note:nth-of-type(3){left:15%;top:450px;--rot:8deg}
+.pr-note:nth-of-type(4){right:10%;top:570px;--rot:-8deg}
+.pr-note:nth-of-type(5){left:15%;top:850px;--rot:8deg}
+@media (hover:hover){.pr-note:hover{--s:1.05;z-index:3}}
+.pr-card{padding:8px;border-radius:25px;background:#16362C;border:1px solid rgba(244,244,244,.14)}
+.pr-pin{display:block;width:32px;height:32px;margin:6px auto 24px;color:var(--ink)}
+.pr-panel{border-radius:15px;padding:15px;background:var(--bg);border:1px solid var(--line)}
+.pr-num{display:block;margin:0 0 20px;font:800 40px/1 var(--display);color:var(--ink)}
+.pr-note h3{margin:0 0 10px;font:700 24px/1.05 var(--display);letter-spacing:-.035em}
+.pr-note p{margin:0;font-size:14px;line-height:20px;color:rgba(244,244,244,.74)}
+.pr-note.gold,.pr-note.clay{--bg:rgba(235,153,34,.1);--line:rgba(235,153,34,.24);--ink:#EB9922}
+.pr-note.sage{--bg:rgba(22,54,44,.1);--line:rgba(22,54,44,.22);--ink:#F4F4F4}
+@media (max-width:900px){.pr-board{height:auto}.pr-notes{display:flex;flex-direction:column;gap:32px}.pr-route{display:none}.pr-note{position:static;width:100%;transform:none}}
+@media (prefers-reduced-motion:reduce){.pr-route path{animation:none}}
 </style>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/glass-nav.css">
@@ -378,6 +406,21 @@ Structure</span></span></button>
       </div>
     </div>
   </section>
+
+<section class="proc" id="how" aria-labelledby="proc-h">
+  <div class="proc-in">
+    <h2 id="proc-h">From first call to final cut</h2>
+    <div class="pr-board">
+        <svg class="pr-route" viewBox="0 0 1000 1130" preserveAspectRatio="none" aria-hidden="true"><path d="M 290 150 C 500 150, 550 270, 710 270 C 850 270, 500 350, 290 450 C 290 600, 550 720, 750 720 C 950 720, 500 800, 290 850"/></svg>
+        <ol class="pr-notes">
+        <li class="pr-note gold"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">01</span><h3>Tell us the feeling</h3><p>Five lines: what it is, where, when, and how people should feel afterwards.</p></div></article></li>
+        <li class="pr-note sage"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">02</span><h3>We plan the shot</h3><p>A call, a plan and a quote within one working day, so nothing is left to chance.</p></div></article></li>
+        <li class="pr-note clay"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">03</span><h3>We arrive ready</h3><p>Crew, kit and the backup kit, early. Your audience only ever sees the calm.</p></div></article></li>
+        <li class="pr-note gold"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">04</span><h3>You shape the cut</h3><p>Photo selects in 48 hours and two review rounds on every film, while it matters.</p></div></article></li>
+        <li class="pr-note sage"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">05</span><h3>It goes everywhere</h3><p>Files sized for social, web, print and broadcast, and the stream recording that week.</p></div></article></li>
+        </ol>
+  </div>
+</section>
 
 <section class="cta" aria-labelledby="cta-h">
   <h2 id="cta-h">Let&rsquo;s make it worth a second look.</h2>

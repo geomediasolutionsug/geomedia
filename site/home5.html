@@ -281,6 +281,17 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 .tiles .tile .badge svg{width:30px;height:30px;stroke-width:1.6;transform:none}
 @media (max-width:980px){.tiles .grid{grid-template-columns:1fr 1fr}.tiles .tile,.tiles .tile:nth-child(4),.tiles .tile:nth-child(5){grid-column:auto}.tiles .tile:nth-child(5){grid-column:1/-1}}
 @media (max-width:620px){.tiles .grid{grid-template-columns:1fr}.tiles .tile:nth-child(5){grid-column:auto}}
+/* three white tiles on the green band; the how-it-works section goes light */
+.tiles .grid{grid-template-columns:repeat(3,1fr)}
+.tiles .tile,.tiles .tile:nth-child(4),.tiles .tile:nth-child(5){grid-column:auto;background:#FFFFFF;color:#232323;border:1px solid rgba(22,54,44,.1);box-shadow:0 24px 44px -24px rgba(0,0,0,.45)}
+.tiles .tile .badge{background:#16362C;color:#EB9922;box-shadow:none}
+@media (hover:hover){.tiles .tile:hover{box-shadow:0 34px 50px -26px rgba(0,0,0,.55)}}
+@media (max-width:980px){.tiles .grid{grid-template-columns:1fr}}
+.proc{background:linear-gradient(180deg,#FFFFFF,#F4F4F4);color:#232323}
+.proc::before{background-image:linear-gradient(#16362C 1px,transparent 1px);opacity:.07}
+.proc h2{color:#16362C}
+.pr-route path{stroke:rgba(22,54,44,.35)}
+.pr-card{box-shadow:0 22px 40px -22px rgba(22,54,44,.55)}
 </style>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/glass-nav.css">
@@ -358,8 +369,6 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
       <a class="tile t-green" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.8 2.8M15.2 15.2L18 18M6 18l2.8-2.8M15.2 8.8L18 6"/></svg></span><h3>Photography</h3><p>The only part of the event that outlives the catering.</p></a>
       <a class="tile t-brown" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg></span><h3>Filmmaking</h3><p>A report gets skimmed. A three-minute film gets forwarded.</p></a>
       <a class="tile t-clay" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-3-6-6-6-9a6 6 0 0 1 12 0c0 3-2 6-6 9z"/><path d="M12 21V9M12 13l-3-3M12 15l3-3"/></svg></span><h3>Content creation</h3><p>Posting once is a whisper. Every week is a reputation.</p></a>
-      <a class="tile t-dark" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg></span><h3>Livestreaming</h3><p>An audience forgives a slow speaker, never a frozen screen.</p></a>
-      <a class="tile t-tan" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h9"/></svg></span><h3>Web &amp; graphic design</h3><p>Consistency looks expensive. One look across page, poster and film.</p></a>
     </div>
   </section>
 

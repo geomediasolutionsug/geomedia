@@ -270,6 +270,27 @@ body.rm .word .c,body.rm .stk{opacity:1;transform:none}
 .close5 .b5:hover{transform:translateY(-2px)} .close5 .b5 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .close5 .b5.g{background:transparent;color:#F4F4F4;border:1px solid rgba(244,244,244,.3)}
 @media (max-width:900px){.quotes5{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+.sf{background:#000;color:#F4F4F4;padding:clamp(56px,8vw,110px) clamp(20px,4vw,64px) 28px;border-top:1px solid rgba(244,244,244,.12)}
+.sf-in{max-width:1280px;margin:0 auto}
+.sf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(40px,6vw,80px);border-bottom:1px solid rgba(244,244,244,.12)}
+.sf-top h2{margin:0;max-width:12ch;font:700 clamp(40px,6.4vw,96px)/.95 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.sf-top h2 span{color:#EB9922}
+.sf-cta{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:99px;background:#EB9922;color:#000;font:400 16px var(--text);transition:transform .25s var(--ease)}
+.sf-cta:hover{transform:translateY(-2px)} .sf-cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sf-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:clamp(28px,4vw,64px);padding:clamp(36px,5vw,64px) 0}
+.sf-brand img{height:84px;width:auto}
+.sf-brand p{margin:18px 0 0;max-width:30ch;font-size:14px;line-height:1.6;color:rgba(244,244,244,.66)}
+.sf h3{margin:0 0 18px;font:400 11px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:rgba(244,244,244,.5)}
+.sf ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.sf li a,.sf address a{font-size:15px;color:rgba(244,244,244,.86);transition:color .2s}
+.sf li a:hover,.sf address a:hover{color:#EB9922}
+.sf address{font-style:normal;display:grid;gap:12px;font-size:15px;color:rgba(244,244,244,.86)}
+.sf-base{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;padding-top:24px;border-top:1px solid rgba(244,244,244,.12);font-size:13px;color:rgba(244,244,244,.55)}
+.sf-base a{color:rgba(244,244,244,.8)} .sf-base a:hover{color:#EB9922}
+@media (max-width:900px){.sf-cols{grid-template-columns:1fr 1fr}.sf-brand{grid-column:1/-1}}
+@media (max-width:520px){.sf-cols{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/glass-nav.css">
@@ -460,9 +481,23 @@ Structure</span></span></button>
 </div>
 </main>
 
-<footer>
-  <span>&copy; 2026 Geo Media Solutions, Kampala</span>
-  <nav aria-label="Footer" style="display:flex;gap:22px"><a href="studio.html#start">Contact</a><a href="studio.html#on-air">On air</a><a href="credits.html">Credits</a></nav>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-top">
+      <h2>Seen is <span>believed.</span></h2>
+      <a class="sf-cta" href="studio.html#start">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="sf-cols">
+      <div class="sf-brand">
+        <img src="assets/brand/logo-stacked-white.svg" alt="Geo Media Solutions" width="84" height="84">
+        <p>Photography, film, livestreams and design from one crew in Kampala.</p>
+      </div>
+      <nav aria-label="Studio"><h3>Studio</h3><ul><li><a href="studio.html">About the studio</a></li><li><a href="studio.html#work">Work</a></li><li><a href="studio.html#on-air">On air</a></li><li><a href="credits.html">Credits</a></li></ul></nav>
+      <nav aria-label="Services"><h3>Services</h3><ul><li><a href="studio.html#services">Photography</a></li><li><a href="studio.html#services">Filmmaking</a></li><li><a href="studio.html#services">Content creation</a></li><li><a href="studio.html#services">Livestreaming</a></li><li><a href="studio.html#services">Web &amp; graphic design</a></li></ul></nav>
+      <div><h3>Contact</h3><address><a href="mailto:hello@geomedia.example">hello@geomedia.example</a><span>Kampala, Uganda</span><a href="studio.html#start">Start a project</a></address></div>
+    </div>
+    <div class="sf-base"><span>&copy; 2026 Geo Media Solutions, Kampala</span><a href="#top">Back to top</a></div>
+  </div>
 </footer>
 
 <script>

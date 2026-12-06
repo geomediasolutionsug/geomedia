@@ -1,0 +1,17 @@
+/* Mobile menu for the glass nav: shared by every page. Below 820px the link row hides and this takes over. */
+.mbtn{display:none;position:relative;width:40px;height:40px;margin-left:-4px;border:0;border-radius:99px;background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mbtn span{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.22,1,.36,1),top .35s cubic-bezier(.22,1,.36,1)}
+.mbtn span:first-child{top:16px} .mbtn span:last-child{top:22px}
+.mbtn[aria-expanded="true"] span:first-child{top:19px;transform:rotate(45deg)}
+.mbtn[aria-expanded="true"] span:last-child{top:19px;transform:rotate(-45deg)}
+.mpanel{position:fixed;z-index:49;top:76px;left:50%;width:min(360px,calc(100vw - 20px));padding:10px;border-radius:26px;background:rgba(22,54,44,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+  display:grid;gap:2px;opacity:0;visibility:hidden;transform:translate(-50%,-10px) scale(.98);transform-origin:50% 0;transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1),visibility 0s .35s}
+.mpanel.open{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:opacity .25s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+.mpanel a{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-radius:18px;color:#F4F4F4;font:500 19px/1 "Readex Pro",system-ui,sans-serif;letter-spacing:-.01em}
+.mpanel a:hover,.mpanel a[aria-current]{background:rgba(255,255,255,.1)}
+.mpanel a[aria-current]{color:#EB9922}
+.mpanel .mp-sub{display:flex;gap:18px;padding:14px 18px 8px;font:400 13px "Questrial",system-ui,sans-serif;color:rgba(244,244,244,.6)}
+.mpanel .mp-sub a{display:inline;padding:0;border-radius:0;background:none;font:inherit;color:inherit}
+@media (max-width:820px){.mbtn{display:block}}
+@media (min-width:821px){.mpanel{display:none}}
+@media (prefers-reduced-motion:reduce){.mpanel,.mbtn span{transition-duration:.01ms}}

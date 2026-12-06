@@ -253,21 +253,9 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 @media (max-width:900px){.sf-cols{grid-template-columns:1fr 1fr}.sf-brand{grid-column:1/-1}}
 @media (max-width:520px){.sf-cols{grid-template-columns:1fr}}
 
-/* ---------- the hero cards: liquid glass ---------- */
-.cards .card{box-sizing:border-box;padding:calc(var(--cw)*.04px);
-  background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 45%,rgba(255,255,255,.34));
-  -webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);
-  border:1px solid rgba(255,255,255,.7);
-  box-shadow:0 calc(var(--cw)*.05px) calc(var(--cw)*.14px) rgba(22,54,44,.22),0 calc(var(--cw)*.012px) calc(var(--cw)*.03px) rgba(22,54,44,.18),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(255,255,255,.5),inset 0 0 calc(var(--cw)*.06px) rgba(255,255,255,.35)}
-.cards .card img{border-radius:calc(var(--cw)*.05px);filter:saturate(1.08) contrast(1.03)}
-/* the glass over the photo: a bent highlight, a soft lower glow and a slow liquid sheen */
-.cards .card::before{content:"";position:absolute;inset:calc(var(--cw)*.04px);border-radius:calc(var(--cw)*.05px);pointer-events:none;z-index:2;
-  background:radial-gradient(120% 70% at 18% -8%,rgba(255,255,255,.55),rgba(255,255,255,0) 52%),linear-gradient(180deg,rgba(255,255,255,0) 62%,rgba(255,255,255,.2));mix-blend-mode:screen}
-.cards .card::after{content:"";position:absolute;inset:calc(var(--cw)*.04px);border-radius:calc(var(--cw)*.05px);pointer-events:none;z-index:3;
-  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.38) 48%,transparent 60%);background-size:260% 100%;background-position:130% 0;mix-blend-mode:soft-light;animation:glassSheen 7s ease-in-out infinite;animation-delay:calc(var(--gi,0)*-.9s);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
-@keyframes glassSheen{0%,35%{background-position:130% 0}70%,100%{background-position:-30% 0}}
-@media (prefers-reduced-motion:reduce){.cards .card::after{animation:none}}
+/* ---------- the hero cards: bare photos, no frame ---------- */
+.cards .card{padding:0;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cards .card img{border-radius:0}
 
 
 /* service tiles: one colour, five tiles centred in a three-column grid */

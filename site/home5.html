@@ -83,7 +83,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .sky video{position:absolute;left:-4%;top:-4%;width:108%;height:108%;object-fit:cover;opacity:0;mix-blend-mode:soft-light;transition:opacity 1.2s;will-change:transform}
 .sky video.on{opacity:.8}
 .cam{position:absolute;left:50%;top:51%;width:var(--camw);aspect-ratio:328/300;will-change:transform;filter:drop-shadow(0 calc(var(--camw)*.12) calc(var(--camw)*.08) rgba(0,0,0,.28))}
-.cam svg{width:100%;height:100%}
+.cam svg,.cam img{width:100%;height:100%;object-fit:contain}
 .sw{position:absolute;z-index:2;margin:0;font:500 var(--sfs)/1.05 var(--display);letter-spacing:-.03em}
 .sw .w{display:inline-block;opacity:0;transform:translateY(.3em);filter:blur(6px);transition:opacity .6s cubic-bezier(.215,.61,.355,1),transform .6s cubic-bezier(.215,.61,.355,1),filter .6s cubic-bezier(.215,.61,.355,1)}
 .sky.show .sw .w{opacity:1;transform:none;filter:none}
@@ -352,22 +352,7 @@ body.rm .sky,body.rm .blackout{display:none}
       <p class="sw sw-tl" id="swtl"><span class="w g">Not</span> <span class="w g">just</span> <span class="w">pretty</span></p>
       <p class="sw sw-br" id="swbr"><span class="w g">Real</span> <span class="w">pictures</span> <span class="w g">that</span> <span class="w">persuade</span></p>
       <div class="cam" id="cam" aria-hidden="true">
-        <svg viewBox="0 0 328 300">
-          <rect x="30" y="40" width="128" height="52" rx="14" fill="#232323"/>
-          <circle cx="266" cy="54" r="17" fill="#EB9922"/>
-          <rect x="10" y="68" width="308" height="226" rx="38" fill="#FFFFFF"/>
-          <path d="M10 214h308v18a62 62 0 0 1-62 62H72a62 62 0 0 1-62-62z" fill="#232323"/>
-          <rect x="236" y="92" width="58" height="30" rx="7" fill="#F4F4F4" stroke="#232323" stroke-width="3"/>
-          <circle cx="164" cy="172" r="92" fill="#232323"/>
-          <circle cx="164" cy="172" r="76" fill="#000000"/>
-          <circle cx="164" cy="172" r="58" fill="#16362C"/>
-          <circle cx="164" cy="172" r="40" fill="#000000"/>
-          <circle cx="164" cy="172" r="26" fill="#16362C"/>
-          <circle cx="164" cy="172" r="12" fill="#000000"/>
-          <path d="M176 172h26a38 38 0 0 1-12 27z" fill="#EB9922"/>
-          <ellipse cx="136" cy="140" rx="16" ry="9" transform="rotate(-38 136 140)" fill="#FFFFFF" opacity=".85"/>
-          <circle cx="36" cy="236" r="5" fill="#EB9922"/>
-        </svg>
+        <img src="assets/brand/logo-stacked-white.svg" alt="" width="182" height="124" decoding="async">
       </div>
     </div>
     <div class="blackout" id="blackout"></div>

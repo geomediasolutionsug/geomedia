@@ -182,6 +182,8 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 .cf-count{color:rgba(22,54,44,.7)}
 .cf-line{background:rgba(22,54,44,.18)}
 .cf-line i{background:#EB9922}
+/* phones and tablets: a snug stage instead of a full screen of empty space around the cards */
+@media (hover:none) and (pointer:coarse) and (max-width:1100px){.cflow{height:clamp(340px,62vw,450px);min-height:0;max-height:none}.cflow::after{bottom:34px}}
 .about{padding:96px max(20px,6vw);background:linear-gradient(180deg,#F4F4F4,#F4F4F4);color:#000000}
 .about .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,90px);align-items:center}
 .ab-stack{position:relative;height:clamp(380px,42vw,540px)}

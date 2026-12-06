@@ -22,7 +22,8 @@
 <script src="assets/glass-nav.js" defer></script>
 <script src="assets/nav-menu.js" defer></script>
 <script src="assets/site.js" defer></script>
-
+<link rel="stylesheet" href="assets/wipe.css">
+<script src="assets/wipe.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +36,17 @@
 <div class="mpanel" id="mpanel"><a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="contact.html">Contact</a><div class="mp-sub"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
 <main id="main">
 
-<section class="phero"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a><span>/</span><span>About</span></p><h1>One crew. <em>Every frame.</em></h1><p class="lead">Most good organisations are badly photographed. We plan, shoot, stream and design under one roof, so nothing is lost between suppliers.</p></div></section>
+<section class="wipe" id="wipe" data-tone="dark" aria-label="About Geo Media Solutions">
+  <div class="wipe-front"><h1>About <span>us</span></h1></div>
+  <div class="wipe-back"><h2>One crew. <em>Every frame.</em> We plan, shoot, stream and design under one roof, so nothing is lost between suppliers.</h2></div>
+  <p class="wipe-hint" aria-hidden="true">Move to reveal</p>
+  <svg class="wipe-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <filter id="wipe-filter"><feGaussianBlur in="SourceGraphic" stdDeviation="25"/><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 60 -14"/></filter>
+      <mask id="wipe-mask"><g class="wipe-ink" filter="url(#wipe-filter)"></g></mask>
+    </defs>
+  </svg>
+</section>
 <section class="sec white"><div class="wrap split">
   <div class="rv"><p class="eyebrow">Who we are</p><h2 class="big">A Kampala studio for people with something to show.</h2>
     <p class="lead" style="margin-bottom:18px">Geo Media Solutions makes photographs, films, livestreams and design for NGOs, institutions and brands across East Africa.</p>

@@ -1,0 +1,19 @@
+/* About hero: a cursor wipe. A green slab with a giant ABOUT US; moving the pointer melts it away to reveal the statement beneath. */
+.wipe{position:relative;width:100%;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#16362C;touch-action:pan-y;isolation:isolate}
+.wipe-front,.wipe-back{position:absolute;inset:0;display:flex;width:100%;height:100%;padding:clamp(1rem,2vw,2rem);text-align:center;user-select:none;-webkit-user-select:none}
+.wipe-front{align-items:flex-end;justify-content:center;background:#16362C;color:#F4F4F4}
+.wipe-back{align-items:center;justify-content:center;background:#F4F4F4;color:#16362C;mask:url(#wipe-mask);-webkit-mask:url(#wipe-mask)}
+.wipe-front h1,.wipe-back h2{margin:0;font-family:var(--display);font-weight:700;line-height:.9;text-transform:uppercase;letter-spacing:-.04em}
+.wipe-front h1{font-size:clamp(3.4rem,15.4vw,24rem);white-space:nowrap;padding-bottom:.02em}
+.wipe-front h1 span{color:#EB9922}
+.wipe-back h2{width:min(95%,1300px);font-size:clamp(1.9rem,4.6vw,5.4rem);letter-spacing:-.035em}
+.wipe-back h2 em{font-style:normal;color:#EB9922}
+.wipe-hint{position:absolute;z-index:3;left:0;right:0;top:calc(14px + 54px + 28px);text-align:center;color:rgba(244,244,244,.7);font:400 12px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;pointer-events:none;transition:opacity .6s}
+.wipe.moved .wipe-hint{opacity:0}
+.wipe-svg{position:absolute;inset:0;pointer-events:none}
+.wipe-cta{position:absolute;z-index:3;right:clamp(16px,3vw,40px);top:calc(14px + 54px + 22px);display:none}
+@media (max-width:600px){.wipe-back h2{font-size:clamp(1.7rem,8vw,3.2rem);line-height:.95}.wipe-hint{font-size:11px}}
+
+/* reduced motion: no wipe; the statement sits plainly above the word */
+.wipe.static .wipe-back{mask:none;-webkit-mask:none;background:transparent;color:#F4F4F4;align-items:flex-start;padding-top:calc(14px + 54px + 40px)}
+.wipe.static .wipe-hint{display:none}

@@ -59,7 +59,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .ghost{position:absolute;pointer-events:none;shape-rendering:crispEdges}
 .flier{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform;shape-rendering:crispEdges;z-index:2}
 
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg);z-index:1}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;z-index:1}
 .process{position:absolute;z-index:4;left:0;right:0;top:20%;padding:0 16px;text-align:center;opacity:0;pointer-events:none}
 .process.on{pointer-events:auto}
 .ph{margin:0;font:500 var(--pfs)/1.12 var(--display);letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
@@ -283,21 +283,15 @@ body.rm .sky,body.rm .blackout{display:none}
 @keyframes glassSheen{0%,35%{background-position:130% 0}70%,100%{background-position:-30% 0}}
 @media (prefers-reduced-motion:reduce){.cards .card::after{animation:none}}
 
-/* ---------- the hero surface: a dark slab, soft window light and a palm shadow ---------- */
-#story .stage{background:radial-gradient(70% 60% at 74% 6%,rgba(96,128,118,.62),transparent 66%),radial-gradient(90% 80% at 6% 100%,rgba(22,54,44,.5),transparent 62%),linear-gradient(155deg,#13201c 0%,#0a0f0d 55%,#000 100%)}
-.bgfx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bgfx .slab{position:absolute;left:50%;top:48%;width:min(68vw,760px);height:min(54vh,420px);transform:translate(-50%,-50%);border-radius:30px;
-  background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.085) 62%,rgba(255,255,255,.03));
-  box-shadow:0 46px 90px -24px rgba(0,0,0,.85),0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.05)}
-.bgfx .slab::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 70% at 80% 10%,rgba(255,255,255,.16),transparent 65%)}
-.bgfx .frond{position:absolute;right:-4%;top:-4%;width:min(78vw,1000px);height:auto;opacity:.55;filter:blur(6px);transform-origin:100% 0;animation:sway 9s ease-in-out infinite alternate}
-@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.6deg)}}
-@media (prefers-reduced-motion:reduce){.bgfx .frond{animation:none}}
-/* type and buttons turn light on the dark surface */
-#story .hl{color:#F4F4F4;text-shadow:0 2px 30px rgba(0,0,0,.45)}
-#story .ph{color:#F4F4F4} #story .ph .g{color:rgba(244,244,244,.5)}
-#story .psub{color:rgba(244,244,244,.74)}
-#story .pbtn{background:#F4F4F4;color:#000} #story .pbtn:hover{background:#EB9922;color:#000}
+
+/* service tiles: one colour, five tiles centred in a three-column grid */
+.tiles .grid{grid-template-columns:repeat(6,1fr)}
+.tiles .tile{grid-column:span 2;background:linear-gradient(160deg,#232323,#000000);color:#F4F4F4;border:1px solid rgba(244,244,244,.08)}
+.tiles .tile:nth-child(4){grid-column:2/span 2} .tiles .tile:nth-child(5){grid-column:4/span 2}
+.tiles .tile .badge{background:#000000;color:#EB9922;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 18px -8px rgba(0,0,0,.6);border-radius:50%;transform:none}
+.tiles .tile .badge svg{width:30px;height:30px;stroke-width:1.6;transform:none}
+@media (max-width:980px){.tiles .grid{grid-template-columns:1fr 1fr}.tiles .tile,.tiles .tile:nth-child(4),.tiles .tile:nth-child(5){grid-column:auto}.tiles .tile:nth-child(5){grid-column:1/-1}}
+@media (max-width:620px){.tiles .grid{grid-template-columns:1fr}.tiles .tile:nth-child(5){grid-column:auto}}
 </style>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/glass-nav.css">
@@ -321,7 +315,6 @@ body.rm .sky,body.rm .blackout{display:none}
   </header>
 
   <div class="stage" id="stage">
-    <div class="bgfx" aria-hidden="true"><div class="slab"></div><svg class="frond" viewBox="0 0 1000 700" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="M969.3 17.7Q1024.0 114.7 1109.1 186.5Q1054.4 89.5 969.3 17.7ZM969.3 17.7Q858.2 25.9 757.0 72.4Q868.1 64.2 969.3 17.7ZM961.9 39.6Q1010.4 136.2 1089.5 209.8Q1041.0 113.2 961.9 39.6ZM961.9 39.6Q853.9 44.4 754.3 86.5Q862.3 81.7 961.9 39.6ZM953.7 61.0Q996.1 156.9 1069.2 231.9Q1026.8 136.0 953.7 61.0ZM953.7 61.0Q848.8 62.4 751.1 100.2Q855.9 98.8 953.7 61.0ZM944.7 81.9Q981.1 176.7 1048.3 252.8Q1011.8 158.0 944.7 81.9ZM944.7 81.9Q843.1 80.0 747.3 113.7Q848.9 115.5 944.7 81.9ZM934.9 102.2Q965.5 195.6 1026.8 272.4Q996.1 179.1 934.9 102.2ZM934.9 102.2Q836.7 97.3 743.1 126.9Q841.2 131.8 934.9 102.2ZM924.3 122.1Q949.3 213.7 1004.7 290.8Q979.7 199.2 924.3 122.1ZM924.3 122.1Q829.7 114.2 738.2 139.9Q832.9 147.7 924.3 122.1ZM913.0 141.4Q932.6 231.0 982.3 308.1Q962.6 218.5 913.0 141.4ZM913.0 141.4Q821.9 130.9 732.9 152.7Q823.9 163.3 913.0 141.4ZM900.9 160.2Q915.4 247.4 959.4 324.1Q944.9 236.9 900.9 160.2ZM900.9 160.2Q813.4 147.2 726.9 165.4Q814.4 178.5 900.9 160.2ZM888.0 178.5Q897.7 263.1 936.3 339.0Q926.6 254.4 888.0 178.5ZM888.0 178.5Q804.2 163.2 720.4 178.0Q804.2 193.4 888.0 178.5ZM874.3 196.3Q879.5 278.0 912.9 352.7Q907.7 271.0 874.3 196.3ZM874.3 196.3Q794.3 178.9 713.3 190.6Q793.3 207.9 874.3 196.3ZM859.9 213.5Q860.9 292.1 889.3 365.3Q888.3 286.8 859.9 213.5ZM859.9 213.5Q783.7 194.4 705.6 203.1Q781.8 222.2 859.9 213.5ZM844.7 230.3Q841.9 305.5 865.6 377.0Q868.3 301.7 844.7 230.3ZM844.7 230.3Q772.2 209.6 697.2 215.6Q769.6 236.2 844.7 230.3ZM828.7 246.5Q822.5 318.2 841.8 387.6Q847.9 315.8 828.7 246.5ZM828.7 246.5Q760.1 224.6 688.1 228.0Q756.7 249.9 828.7 246.5ZM811.9 262.2Q802.7 330.3 817.9 397.3Q827.0 329.2 811.9 262.2ZM811.9 262.2Q747.1 239.3 678.4 240.5Q743.2 263.3 811.9 262.2ZM794.3 277.3Q782.5 341.7 793.9 406.2Q805.7 341.8 794.3 277.3ZM794.3 277.3Q733.3 253.7 667.8 252.9Q728.9 276.5 794.3 277.3ZM776.0 292.0Q761.9 352.5 769.8 414.2Q783.9 353.7 776.0 292.0ZM776.0 292.0Q718.7 267.9 656.6 265.4Q713.9 289.4 776.0 292.0ZM756.9 306.1Q740.9 362.8 745.8 421.5Q761.7 364.8 756.9 306.1ZM756.9 306.1Q703.3 281.8 644.5 277.8Q698.2 302.1 756.9 306.1ZM737.0 319.8Q719.6 372.6 721.6 428.1Q739.1 375.3 737.0 319.8ZM737.0 319.8Q687.0 295.5 631.6 290.1Q681.7 314.4 737.0 319.8ZM716.3 332.9Q697.8 381.8 697.4 434.1Q716.0 385.2 716.3 332.9ZM716.3 332.9Q669.9 308.8 618.0 302.4Q664.4 326.5 716.3 332.9ZM694.9 345.5Q675.6 390.5 673.1 439.5Q692.5 394.4 694.9 345.5ZM694.9 345.5Q651.9 321.8 603.4 314.7Q646.4 338.3 694.9 345.5ZM672.7 357.5Q652.9 398.8 648.7 444.4Q668.5 403.1 672.7 357.5ZM672.7 357.5Q633.1 334.5 588.0 326.8Q627.6 349.8 672.7 357.5ZM649.7 369.1Q629.8 406.6 624.2 448.7Q644.1 411.2 649.7 369.1ZM649.7 369.1Q613.4 346.9 571.7 338.8Q608.0 360.9 649.7 369.1ZM625.9 380.1Q606.2 414.0 599.6 452.6Q619.3 418.7 625.9 380.1ZM625.9 380.1Q592.9 359.0 554.6 350.6Q587.6 371.8 625.9 380.1ZM601.4 390.6Q582.1 420.9 574.7 456.1Q593.9 425.7 601.4 390.6ZM601.4 390.6Q571.5 370.6 536.6 362.3Q566.4 382.3 601.4 390.6ZM576.0 400.6Q557.6 427.5 549.6 459.2Q568.1 432.3 576.0 400.6ZM576.0 400.6Q549.3 381.9 517.7 373.8Q544.4 392.4 576.0 400.6ZM549.9 410.1Q532.4 433.7 524.3 461.9Q541.8 438.3 549.9 410.1ZM549.9 410.1Q526.2 392.9 497.9 385.0Q521.6 402.2 549.9 410.1Z" fill="#000"/><path d="M980 -20Q900 300 520 420" stroke="#000" stroke-width="5" fill="none"/></svg></div>
     <div class="process" id="process">
       <p class="ph" id="ph">
         <span class="w g" style="--i:0">Same</span> <span class="w" style="--i:1">product</span> <span class="w" style="--i:2"><span class="chip" role="img" aria-label="A bride in a vintage car"></span></span> <span class="w g" style="--i:3">new</span> <span class="w" style="--i:4">picture</span><br>
@@ -386,7 +379,6 @@ body.rm .sky,body.rm .blackout{display:none}
       <a class="tile t-green" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.8 2.8M15.2 15.2L18 18M6 18l2.8-2.8M15.2 8.8L18 6"/></svg></span><h3>Photography</h3><p>The only part of the event that outlives the catering.</p></a>
       <a class="tile t-brown" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg></span><h3>Filmmaking</h3><p>A report gets skimmed. A three-minute film gets forwarded.</p></a>
       <a class="tile t-clay" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-3-6-6-6-9a6 6 0 0 1 12 0c0 3-2 6-6 9z"/><path d="M12 21V9M12 13l-3-3M12 15l3-3"/></svg></span><h3>Content creation</h3><p>Posting once is a whisper. Every week is a reputation.</p></a>
-      <a class="tile t-photo" href="studio.html#work"><img src="assets/img/photo-f182219186-960.webp" alt="" loading="lazy"><span>Cultural day on stage</span></a>
       <a class="tile t-dark" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg></span><h3>Livestreaming</h3><p>An audience forgives a slow speaker, never a frozen screen.</p></a>
       <a class="tile t-tan" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h9"/></svg></span><h3>Web &amp; graphic design</h3><p>Consistency looks expensive. One look across page, poster and film.</p></a>
     </div>
@@ -542,7 +534,7 @@ Structure</span></span></button>
   }
 
   /* ---------- pixel icons (9 x 9). k ink, g green, o orange, w white ---------- */
-  var PAL = { k: '#F4F4F4', g: '#16362C', o: '#EB9922', w: '#FFFFFF' };
+  var PAL = { k: '#000000', g: '#16362C', o: '#EB9922', w: '#FFFFFF' };
   function wedgeGrid() {
     var rows = ['kkkkkkkkk'];
     for (var r = 1; r <= 4; r++) {
@@ -783,7 +775,7 @@ Structure</span></span></button>
     }
 
     // ---- nav colour: dark once the story has finished, and for the rest of the page ----
-    var dark = true;
+    var dark = rm ? false : (p > .985 || skyP > .5);
     if (dark !== B.classList.contains('dark-nav')) {
       B.classList.toggle('dark-nav', dark);
       R.style.setProperty('--glass-tint', dark ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.3)');

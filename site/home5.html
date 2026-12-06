@@ -763,7 +763,10 @@ Structure</span></span></button>
   // anchor and keyboard jumps re-sync on their own after 250ms of no wheel
   if (history.scrollRestoration) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
-  requestAnimationFrame(function (n) { T0 = n; last = n; requestAnimationFrame(frame); });
+  // phones and tablets open on the finished hero (headline typed, cards fanned); the scroll takes it from there
+  var skipIntro = matchMedia('(hover: none) and (pointer: coarse) and (max-width: 1100px)').matches;
+  if (skipIntro && !rm) { finishHeadline(); nextStep = N; for (var q = 0; q < 7; q++) popped[q] = 1; icons.forEach(function (i) { i.style.display = 'none'; }); }
+  requestAnimationFrame(function (n) { T0 = skipIntro ? n - 10000 : n; last = n; requestAnimationFrame(frame); });
 })();
 </script>
 <script>

@@ -22,7 +22,8 @@
 <script src="assets/glass-nav.js" defer></script>
 <script src="assets/nav-menu.js" defer></script>
 <script src="assets/site.js" defer></script>
-
+<link rel="stylesheet" href="assets/pillhero.css">
+<script src="assets/pillhero.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +36,27 @@
 <div class="mpanel" id="mpanel"><a href="index.html">Home</a><a href="about.html">About</a><a href="work.html">Work</a><a href="services.html" aria-current="page">Services</a><a href="contact.html">Contact</a><div class="mp-sub"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
 <main id="main">
 
-<section class="phero"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a><span>/</span><span>Services</span></p><h1>Five ways to be <em>taken seriously.</em></h1><p class="lead">One crew plans, shoots, streams and designs. Fewer handovers mean fewer things lost in them.</p></div></section>
+<section class="pillhero" id="pillhero" data-tone="light" aria-label="Services">
+  <h1 class="sr">Geo Media Solutions services</h1>
+  <div class="ph-paper" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="none"></svg></div>
+  <div class="ph-row">
+    <span class="ph-w a" aria-hidden="true">GEO</span>
+    <div class="ph-pill">
+      <figure class="ph-slide" data-id="photography" data-name="Photography"><img src="assets/img/photo-f63286416-960.webp" width="1280" height="853" alt="A photographer shoots a line of women in matching dresses at an evening celebration" decoding="async"></figure>      <figure class="ph-slide" data-id="filmmaking" data-name="Filmmaking"><img src="assets/img/photo-f64430123-960.webp" width="1920" height="1280" alt="A film crew sets up a camera on location" loading="lazy" decoding="async"></figure>      <figure class="ph-slide" data-id="content" data-name="Content creation"><img src="assets/img/photo-f38608680-960.webp" width="1280" height="962" alt="Schoolchildren in orange uniforms look through new English textbooks" loading="lazy" decoding="async"></figure>      <figure class="ph-slide" data-id="livestreaming" data-name="Livestreaming"><img src="assets/img/photo-f24890804-960.webp" width="1280" height="865" alt="A production team watches a wall of camera monitors in a control room" loading="lazy" decoding="async"></figure>      <figure class="ph-slide" data-id="design" data-name="Web &amp; graphic design"><img src="assets/img/photo-f64505987-960.webp" width="1280" height="719" alt="A hand sketches a layout in pen in a sketchbook" loading="lazy" decoding="async"></figure>
+      <button class="ph-ic l" type="button" aria-label="Previous service"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+      <button class="ph-ic r" type="button" aria-label="Next service"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+      <div class="ph-cap"><a href="#photography">Photography <span aria-hidden="true">&rarr;</span></a><div class="ph-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="ph-hair" aria-hidden="true"></div>
+    </div>
+    <span class="ph-w b" aria-hidden="true">MEDIA</span>
+  </div>
+  <div class="ph-foot">
+    <p>Photography, film, livestreams and design from one crew in Kampala. Five ways to be taken seriously, planned, shot and delivered under one roof.</p>
+    <span class="ph-rule" aria-hidden="true"></span>
+    <button class="ph-replay" type="button">Replay &#8634;</button>
+    <a class="ph-btn" href="contact.html">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
 <div style="background:#fff">
 <section class="svc" id="photography"><div class="wrap split">
   <div class="rv"><span class="num">01</span><h2>Photography</h2><p class="lead" style="margin:0 0 14px;font-weight:500;color:var(--green)">The only part of the event that outlives the catering.</p><p>We make it look worth attending. Event, portrait, corporate and documentary photography, with selects delivered fast and edited to a consistent look.</p>

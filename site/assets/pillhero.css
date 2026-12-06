@@ -1,0 +1,44 @@
+/* Services hero: GEO | pill | MEDIA. A hairline opens into a pill that holds the services. */
+.pillhero{--fs:120px;--pw:380px;--ph:218px;position:relative;overflow:hidden;min-height:560px;height:100vh;height:100svh;background:#fff;color:#16362C;isolation:isolate}
+.ph-paper{position:absolute;inset:0;z-index:0;background:#F4F4F4;pointer-events:none}
+.ph-paper svg{position:absolute;inset:0;width:100%;height:100%}
+.ph-row{position:absolute;z-index:2;left:50%;top:43%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:.085em;font:700 var(--fs)/.8 var(--display);letter-spacing:-.045em;white-space:nowrap}
+.ph-w{display:block;line-height:.8;padding-bottom:.02em}
+.ph-pill{position:relative;flex:none;height:calc(var(--fs)*1.81);width:var(--pw);border-radius:999px;overflow:hidden;background:#d8d3cf;font-size:var(--fs);letter-spacing:0}
+.ph-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s ease}
+.ph-slide.on{opacity:1}
+.ph-slide img{position:absolute;left:50%;top:0;height:100%;min-width:100%;width:auto;max-width:none;transform:translateX(-50%);object-fit:cover;object-position:center}
+.ph-pill::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,rgba(22,54,44,.62) 0,rgba(22,54,44,0) 46%)}
+.ph-hair{position:absolute;inset:0;z-index:4;background:#b9b9b9;pointer-events:none}
+.ph-cap{position:absolute;z-index:3;left:0;right:0;bottom:calc(var(--ph)*.1);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#fff;font-family:var(--text);letter-spacing:0}
+.ph-cap a{display:inline-flex;align-items:center;gap:8px;font:600 max(14px,calc(var(--fs)*.11))/1.1 var(--display);letter-spacing:-.01em;color:#fff}
+.ph-cap a span{font-weight:400;opacity:.8;font-size:.8em}
+.ph-dots{display:flex;gap:6px}
+.ph-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);transition:background .3s,transform .3s}
+.ph-dots i.on{background:#EB9922;transform:scale(1.25)}
+.ph-ic{position:absolute;z-index:3;top:50%;width:34px;height:34px;margin-top:-17px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;opacity:.9;cursor:pointer}
+.ph-ic.l{left:calc(var(--fs)*.12)} .ph-ic.r{right:calc(var(--fs)*.12)}
+.ph-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ph-ic:hover{background:rgba(255,255,255,.28)}
+
+.ph-foot{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:clamp(16px,2.4vw,36px);padding:0 clamp(20px,3.4vw,56px) clamp(22px,3.4vh,40px)}
+.ph-foot p{flex:none;width:min(34ch,38vw);margin:0;font:400 14px/1.5 var(--text);color:#3a3a3a}
+.ph-foot p::first-letter{float:left;margin:0 .08em 0 0;font:700 2.35em/.8 var(--display);color:#16362C;padding-top:.05em}
+.ph-rule{flex:1;height:1px;margin-bottom:20px;background:#a9a9a6;transform-origin:center}
+.ph-replay{flex:none;margin-bottom:12px;padding:6px 4px;border:0;background:none;color:#3a3a3a;font:400 13px var(--text);cursor:pointer}
+.ph-replay:hover{color:#16362C;text-decoration:underline;text-underline-offset:3px}
+.ph-btn{flex:none;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;background:#EB9922;color:#000;font:400 15px var(--text);transition:transform .25s var(--ease)}
+.ph-btn:hover{transform:translateY(-2px)}
+.ph-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* phone layout (set by the script for narrow, tall screens): GEO over the pill over MEDIA */
+.pillhero.phone .ph-row{top:47%;flex-direction:column}
+.pillhero.phone .ph-pill{width:var(--pw);height:var(--ph)}
+.pillhero.phone .ph-foot{flex-wrap:wrap;gap:14px 16px;padding:0 20px 22px}
+.pillhero.phone .ph-foot p{width:100%;font-size:13px;line-height:1.5}
+.pillhero.phone .ph-rule{margin-bottom:19px}
+.pillhero.phone .ph-replay{display:none}
+.pillhero.phone .ph-btn{height:38px;padding:0 18px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.ph-slide{transition:none}}
+/* hold the first frame until the timeline is built, so nothing flashes in its end state */
+.js .pillhero:not(.ready) .ph-row,.js .pillhero:not(.ready) .ph-foot,.js .pillhero:not(.ready) .ph-paper{opacity:0}

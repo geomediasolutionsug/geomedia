@@ -282,16 +282,17 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 @media (max-width:980px){.tiles .grid{grid-template-columns:1fr 1fr}.tiles .tile,.tiles .tile:nth-child(4),.tiles .tile:nth-child(5){grid-column:auto}.tiles .tile:nth-child(5){grid-column:1/-1}}
 @media (max-width:620px){.tiles .grid{grid-template-columns:1fr}.tiles .tile:nth-child(5){grid-column:auto}}
 /* three white tiles on the green band; the how-it-works section goes light */
-.proc{background:linear-gradient(180deg,#FFFFFF,#F4F4F4);color:#232323}
-.proc::before{background-image:linear-gradient(#16362C 1px,transparent 1px);opacity:.07}
-.proc h2{color:#16362C}
-.pr-route path{stroke:rgba(22,54,44,.35)}
-.pr-card{box-shadow:0 22px 40px -22px rgba(22,54,44,.55)}
-.pr-note{color:#FFFFFF}
-.pr-note h3{color:#FFFFFF}
-.pr-note p{color:rgba(255,255,255,.82)}
-.pr-note .pr-panel{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
-.pr-note.sage{--ink:#FFFFFF}
+.proc{background:linear-gradient(180deg,#1C4638,#16362C);color:#F4F4F4}
+.proc::before{background-image:linear-gradient(#F4F4F4 1px,transparent 1px);opacity:.07}
+.proc h2{color:#FFFFFF}
+.pr-route path{stroke:rgba(244,244,244,.4)}
+.pr-card{background:#FFFFFF;border:1px solid rgba(22,54,44,.1);box-shadow:0 26px 44px -22px rgba(0,0,0,.55)}
+.pr-note{color:#232323}
+.pr-note h3{color:#16362C}
+.pr-note p{color:rgba(35,35,35,.78)}
+.pr-note .pr-panel{background:#F4F4F4;border-color:rgba(22,54,44,.12)}
+.pr-note.gold,.pr-note.clay,.pr-note.sage{--ink:#EB9922}
+.pr-note .pr-pin{color:#EB9922}
 </style>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/glass-nav.css">

@@ -172,10 +172,38 @@ body.rm .word .c,body.rm .stk{opacity:1;transform:none}
 @media (max-width:980px){.panel{grid-template-columns:1fr 1fr}.feat:nth-child(3)::before{display:none}.grid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.panel{grid-template-columns:1fr}.feat + .feat::before{left:18%;right:18%;top:0;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,transparent,rgba(244,244,244,.22),transparent)}.grid{grid-template-columns:1fr}}
 
-/* ---------- the orbit: eight frames on a tilted elliptical track ---------- */
-.orbit{position:relative;height:100vh;height:100svh;min-height:560px;background:#000;overflow:hidden;contain:layout paint}
-.orbit .o-card{position:absolute;left:50%;top:50%;width:var(--osz,150px);height:var(--osz,150px);margin:calc(var(--osz,150px)/-2) 0 0 calc(var(--osz,150px)/-2);border-radius:7.5%;overflow:hidden;will-change:transform;box-shadow:0 36px 70px -18px rgba(0,0,0,.65),0 5px 12px rgba(0,0,0,.5);background:#16362C}
-.orbit .o-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+
+/* ---------- featured projects: editorial coverflow ---------- */
+.cflow{position:relative;height:100vh;height:100svh;min-height:560px;max-height:900px;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;outline:none;user-select:none;touch-action:pan-y;background:radial-gradient(circle at 50% 48%,rgba(255,255,255,.06),transparent 30%),#000}
+.cflow::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.38;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(circle at center,#000,transparent 72%);mask-image:radial-gradient(circle at center,#000,transparent 72%)}
+.cflow::after{content:"";position:absolute;left:50%;bottom:57px;width:min(660px,72vw);height:70px;z-index:-1;pointer-events:none;border-radius:50%;background:rgba(0,0,0,.7);filter:blur(37px);transform:translateX(-50%)}
+.cf-stage{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.cf-card{position:absolute;left:50%;top:50%;padding:0;border:0;overflow:hidden;appearance:none;background:#15171a;transform-origin:center;backface-visibility:hidden;-webkit-tap-highlight-color:transparent;color:#fff;font:inherit;text-align:left;
+  transition:transform var(--dur,560ms) cubic-bezier(.22,1,.36,1),width var(--dur,560ms) cubic-bezier(.22,1,.36,1),height var(--dur,560ms) cubic-bezier(.22,1,.36,1),border-radius var(--dur,560ms) cubic-bezier(.22,1,.36,1),opacity var(--dur,560ms) ease,filter var(--dur,560ms) ease,box-shadow var(--dur,560ms) ease;will-change:transform,width,height,opacity,filter}
+.cf-card:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.cf-card.on{box-shadow:0 35px 95px rgba(0,0,0,.58),0 12px 30px rgba(0,0,0,.36),inset 0 0 0 1px rgba(255,255,255,.1)}
+.cf-card.side{box-shadow:0 18px 50px rgba(0,0,0,.46),inset 0 0 0 1px rgba(255,255,255,.06)}
+.cf-card img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;transform:scale(1.035);transition:transform 850ms cubic-bezier(.22,1,.36,1)}
+.cf-card.on img{transform:scale(1)}
+.cf-sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.18),transparent 22%,transparent 68%,rgba(255,255,255,.035));mix-blend-mode:screen;opacity:.36}
+.cf-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:rgba(0,0,0,.18);transition:opacity var(--dur,560ms) ease}
+.cf-card.on .cf-shade{opacity:0}
+.cf-grad{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 34%,rgba(0,0,0,.82) 100%);opacity:0;transition:opacity 400ms ease}
+.cf-card.on .cf-grad{opacity:1}
+.cf-text{position:absolute;left:30px;right:30px;bottom:27px;z-index:3;pointer-events:none;opacity:0;transform:translateY(15px);transition:opacity 220ms ease,transform 300ms cubic-bezier(.22,1,.36,1)}
+.cf-card.on .cf-text{opacity:1;transform:none;transition:opacity 380ms ease 120ms,transform 520ms cubic-bezier(.22,1,.36,1) 80ms}
+.cf-label{display:block;margin-bottom:10px;font:400 10px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.cf-title{display:block;white-space:pre-line;font:700 clamp(31px,4vw,48px)/.9 var(--display);letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 5px 28px rgba(0,0,0,.5)}
+.cf-arrow{position:absolute;top:50%;z-index:1000;width:54px;height:54px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:99px;color:#000;background:rgba(255,255,255,.94);box-shadow:0 13px 35px rgba(0,0,0,.35);transform:translateY(-50%);cursor:pointer;transition:transform .22s ease,background-color .22s ease}
+.cf-arrow:hover{transform:translateY(-50%) scale(1.06);background:#fff}
+.cf-arrow:active{transform:translateY(-50%) scale(.96)}
+.cf-arrow.l{left:clamp(14px,3.5vw,54px)} .cf-arrow.r{right:clamp(14px,3.5vw,54px)}
+.cf-arrow svg{width:21px;height:21px;pointer-events:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cf-count{position:absolute;left:50%;bottom:27px;z-index:100;display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.6);font:400 10px/1 var(--text);letter-spacing:.13em;transform:translateX(-50%);pointer-events:none}
+.cf-line{width:34px;height:1px;overflow:hidden;background:rgba(255,255,255,.2)}
+.cf-line i{display:block;height:100%;background:rgba(255,255,255,.9);transform-origin:left;transition:transform var(--dur,560ms) cubic-bezier(.22,1,.36,1)}
+@media (max-width:680px){.cflow{min-height:480px}.cf-arrow{width:45px;height:45px}.cf-text{left:20px;right:20px;bottom:20px}.cf-count{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.cf-card,.cf-card img,.cf-text,.cf-line i{transition-duration:1ms!important}}
 </style>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/glass-nav.css">
@@ -290,17 +318,28 @@ body.rm .word .c,body.rm .stk{opacity:1;transform:none}
   </section>
 
 
-<section class="orbit" id="orbit" aria-label="Selected frames, travelling in orbit">
-  <div class="o-stage" aria-hidden="true">
-    <div class="o-card"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/ed7b1c40-3332-43d8-a9eb-4615ef341b00/w=800" alt="" width="800" height="800" decoding="async" ></div>
-    <div class="o-card"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/bd541261-75be-469c-7dc0-dae0ce81c400/w=800" alt="" width="800" height="800" decoding="async" ></div>
-    <div class="o-card"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/7d4d2641-d6a8-4fef-e85c-b12ed100d500/w=800" alt="" width="800" height="800" decoding="async" ></div>
-    <div class="o-card"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/933a7615-f4b6-4eae-8ed1-705fa0e24400/w=800" alt="" width="800" height="800" decoding="async" ></div>
-    <div class="o-card"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/31afae9c-5ba3-4ec3-2534-ed8198ed1100/w=800" alt="" width="800" height="800" decoding="async" loading="lazy"></div>
-    <div class="o-card"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/859c75ea-953e-489e-be61-91a03a35d700/w=800" alt="" width="800" height="800" decoding="async" loading="lazy"></div>
-    <div class="o-card"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/e60dd7f7-a44f-40a7-df62-095b19cd8700/w=800" alt="" width="800" height="800" decoding="async" loading="lazy"></div>
-    <div class="o-card"><img src="https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/eec164e9-23f8-4f87-b48a-a208fa806100/w=800" alt="" width="800" height="800" decoding="async" loading="lazy"></div>
+<section class="cflow" id="cflow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects">
+  <div class="cf-stage">
+    <button type="button" class="cf-card" data-i="0" aria-label="Show Silent Geometry"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1600&q=88" alt="Minimal contemporary house" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 01</span><span class="cf-title">Silent
+Geometry</span></span></button>
+    <button type="button" class="cf-card" data-i="1" aria-label="Show Blue Interval"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=88" alt="Modern glass building against the sky" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 02</span><span class="cf-title">Blue
+Interval</span></span></button>
+    <button type="button" class="cf-card" data-i="2" aria-label="Show Warm Horizons"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=88" alt="Warm contemporary residence" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 03</span><span class="cf-title">Warm
+Horizons</span></span></button>
+    <button type="button" class="cf-card" data-i="3" aria-label="Show Living Grid"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=88" alt="Open modern workspace" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 04</span><span class="cf-title">Living
+Grid</span></span></button>
+    <button type="button" class="cf-card" data-i="4" aria-label="Show Concrete Rhythm"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1600&q=88" alt="Geometric concrete building" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 05</span><span class="cf-title">Concrete
+Rhythm</span></span></button>
+    <button type="button" class="cf-card" data-i="5" aria-label="Show Parallel Light"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=88" alt="Repeating architectural facade" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 06</span><span class="cf-title">Parallel
+Light</span></span></button>
+    <button type="button" class="cf-card" data-i="6" aria-label="Show Open Circuit"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=88" alt="Modern high-rise architecture" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 07</span><span class="cf-title">Open
+Circuit</span></span></button>
+    <button type="button" class="cf-card" data-i="7" aria-label="Show Night Structure"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1600&q=88" alt="City architecture at night" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 08</span><span class="cf-title">Night
+Structure</span></span></button>
   </div>
+  <button type="button" class="cf-arrow l" id="cfPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
+  <button type="button" class="cf-arrow r" id="cfNext" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div class="cf-count" aria-hidden="true"><span id="cfNow">01</span><span class="cf-line"><i id="cfBar"></i></span><span>08</span></div>
 </section>
 
 <section class="cta" aria-labelledby="cta-h">
@@ -705,60 +744,66 @@ body.rm .word .c,body.rm .stk{opacity:1;transform:none}
 })();
 </script>
 <script>
-/* orbit: flat cards on a diagonal, 3D-tilted ellipse. Positions are projected by hand so depth order and scale stay exact. */
+/* featured projects: infinite editorial coverflow. Every card moves, resizes, dims and swaps its text in one transition. */
 (function () {
-  var sec = document.getElementById('orbit'); if (!sec) return;
-  var cards = [].slice.call(sec.querySelectorAll('.o-card'));
-  var OPT = { count: cards.length, widthPct: 60, widthPx: 0, ratio: .35, rotY: 63, rotX: -47, persp: 1200, size: 150, speed: 3, dir: -1, curved: true, minS: .6, maxS: 1.4 };
-  var rad = Math.PI / 180, W = 0, H = 0, a = 0, b = 0, diag = 0, k = 1, zMin = 0, zMax = 1, ang = 0, last = 0, visible = true;
+  var root = document.getElementById('cflow'); if (!root) return;
+  var cards = [].slice.call(root.querySelectorAll('.cf-card')), N = cards.length;
+  var DUR = 560, DELAY = 2400, pos = 0, active = 0, W = 1100, paused = false, offscreen = false, startX = null, noClick = false, prevRel = [];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function project(th) {
-    var x = a * Math.cos(th), y = b * Math.sin(th), z = 0;
-    var c = Math.cos(diag), s = Math.sin(diag), x1 = x * c - y * s, y1 = x * s + y * c;
-    var cx = Math.cos(OPT.rotX * rad), sx = Math.sin(OPT.rotX * rad), y2 = y1 * cx - z * sx, z2 = y1 * sx + z * cx;
-    var cy = Math.cos(OPT.rotY * rad), sy = Math.sin(OPT.rotY * rad), x3 = x1 * cy + z2 * sy, z3 = -x1 * sy + z2 * cy;
-    var f = OPT.persp / (OPT.persp - z3);
-    return { x: x3 * f, y: y2 * f, z: z3 };
+  var now = document.getElementById('cfNow'), bar = document.getElementById('cfBar');
+  root.style.setProperty('--dur', DUR + 'ms');
+  var clamp = function (v, lo, hi) { return Math.min(Math.max(v, lo), hi); };
+  var wrap = function (v) { return ((v % N) + N) % N; };
+  var range = Math.max(1, Math.min(4, Math.floor((N - 1) / 2)));
+  function layout() {
+    var aw = W < 560 ? Math.round(W * .72) : Math.round(clamp(W * .55, 330, 620)), ah = Math.round(aw * .66);
+    var sw = Math.round(clamp(W * .115, 72, 150)), sh = Math.round(clamp(ah * .73, 210, 305)), gap = Math.round(clamp(W * .022, 14, 30));
+    cards.forEach(function (c, i) {
+      var rel = i - wrap(pos); if (rel > N / 2) rel -= N; if (rel < -N / 2) rel += N;
+      var d = Math.abs(rel), on = d < .5, x = 0;
+      if (d > 0) { x = aw / 2 + gap + sw / 2 + Math.max(0, d - 1) * (sw + gap); if (rel < 0) x = -x; }
+      // a card that wraps to the far side is invisible there: jump it with no transition so it never flies across
+      var jump = prevRel[i] !== undefined && Math.abs(rel - prevRel[i]) > N / 2;
+      if (jump) c.style.transition = 'none';
+      c.style.width = (on ? aw : sw) + 'px'; c.style.height = (on ? ah : sh) + 'px';
+      c.style.borderRadius = (on ? 24 : 17) + 'px';
+      c.style.opacity = d <= range - .5 ? 1 : d <= range ? .35 : 0;
+      c.style.zIndex = Math.round(100 - d * 10);
+      c.style.filter = on ? 'brightness(1) saturate(1)' : 'brightness(' + Math.max(.53, .76 - d * .055) + ') saturate(.72)';
+      c.style.transform = 'translate(-50%,-50%) translate3d(' + x + 'px,0,0)';
+      c.style.pointerEvents = d <= range ? 'auto' : 'none'; c.tabIndex = d <= range ? 0 : -1;
+      c.style.cursor = on ? 'default' : 'pointer';
+      c.classList.toggle('on', on); c.classList.toggle('side', !on);
+      if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+      if (jump) { void c.offsetWidth; c.style.transition = ''; }
+      prevRel[i] = rel;
+    });
+    now.textContent = String(active + 1).padStart(2, '0'); bar.style.transform = 'scaleX(' + (active + 1) / N + ')';
   }
-  function measure() {
-    W = sec.clientWidth; H = sec.clientHeight;
-    var A = OPT.widthPx > 0 ? OPT.widthPx : W * OPT.widthPct / 100;
-    k = Math.max(.55, Math.min(1, W / 900));
-    a = A / 2; b = A * OPT.ratio / 2; diag = Math.atan2(H, W);
-    sec.style.setProperty('--osz', (OPT.size * k) + 'px');
-    /* the tilt foreshortens the loop, so scale the ellipse until its projected width is the requested width */
-    var xs0 = Infinity, xs1 = -Infinity, q;
-    for (var j = 0; j < 90; j++) { q = project(j / 90 * Math.PI * 2); xs0 = Math.min(xs0, q.x); xs1 = Math.max(xs1, q.x); }
-    var fit = A / ((xs1 - xs0) || 1); a *= fit; b *= fit;
-    /* keep the whole loop, cards included, inside the section */
-    var ys0 = Infinity, ys1 = -Infinity, cardPx = OPT.size * k * OPT.maxS;
-    for (var m = 0; m < 90; m++) { q = project(m / 90 * Math.PI * 2); ys0 = Math.min(ys0, q.y); ys1 = Math.max(ys1, q.y); }
-    var room = Math.min(1, (H - cardPx) / ((ys1 - ys0) || 1) * .96, (W - cardPx) / (A || 1) * .98);
-    if (room < 1) { a *= room; b *= room; }
-    zMin = Infinity; zMax = -Infinity;
-    for (var i = 0; i < 90; i++) { var p = project(i / 90 * Math.PI * 2); zMin = Math.min(zMin, p.z); zMax = Math.max(zMax, p.z); }
-    draw();
+  function go(step) { pos += step; active = wrap(pos); layout(); }
+  function toIndex(i) {
+    if (i === active || noClick) return;
+    var d = i - active; if (d > N / 2) d -= N; if (d < -N / 2) d += N; go(d);
   }
-  function draw() {
-    for (var i = 0; i < OPT.count; i++) {
-      var th = ang + i / OPT.count * Math.PI * 2, p = project(th);
-      var d = (p.z - zMin) / ((zMax - zMin) || 1);
-      var sc = OPT.curved ? OPT.minS + (OPT.maxS - OPT.minS) * d : 1;
-      var el = cards[i];
-      el.style.transform = 'translate3d(' + p.x.toFixed(2) + 'px,' + p.y.toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')';
-      el.style.zIndex = Math.round(d * 1000);
-    }
-  }
-  function frame(t) {
-    requestAnimationFrame(frame);
-    var dt = last ? Math.min(t - last, 100) : 0; last = t;
-    if (!visible || reduce || OPT.speed <= 0) return;
-    ang += OPT.dir * (OPT.speed * .0083) * Math.PI * 2 * dt / 1000;
-    draw();
-  }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; last = 0; }).observe(sec);
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(sec); else addEventListener('resize', measure);
-  measure(); requestAnimationFrame(frame);
+  cards.forEach(function (c, i) { c.addEventListener('click', function () { toIndex(i); }); });
+  document.getElementById('cfPrev').addEventListener('click', function (e) { e.stopPropagation(); go(-1); });
+  document.getElementById('cfNext').addEventListener('click', function (e) { e.stopPropagation(); go(1); });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  });
+  root.addEventListener('pointerdown', function (e) { if (e.target.closest('.cf-arrow')) return; startX = e.clientX; });
+  root.addEventListener('pointerup', function (e) {
+    if (startX === null) return; var dx = e.clientX - startX; startX = null;
+    if (Math.abs(dx) < 48) return; noClick = true; go(dx < 0 ? 1 : -1); setTimeout(function () { noClick = false; }, 120);
+  });
+  root.addEventListener('pointercancel', function () { startX = null; });
+  root.addEventListener('mouseenter', function () { paused = true; }); root.addEventListener('mouseleave', function () { paused = false; });
+  root.addEventListener('focusin', function () { paused = true; }); root.addEventListener('focusout', function () { paused = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { offscreen = !e[0].isIntersecting; }).observe(root);
+  setInterval(function () { if (!reduce && !paused && !offscreen && !document.hidden) go(1); }, DELAY);
+  function measure() { W = root.getBoundingClientRect().width; layout(); }
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(root); else addEventListener('resize', measure);
+  measure();
 })();
 </script>
 </body>

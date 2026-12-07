@@ -162,6 +162,35 @@ async function start() {
     chains.push({ links, im, bead: !!spec.bead, dirs: links.map(() => new THREE.Vector3(0, -1, 0)) });
   }
 
+  /* ---------- festive season: a few decorations, Dec 1 to Jan 6 only ---------- */
+  const red = new THREE.MeshPhysicalMaterial({ color: 0xb3121f, roughness: .25, clearcoat: 1, clearcoatRoughness: .08 });
+  const snow = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .95 });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xe0a83a, metalness: 1, roughness: .18 });
+  const holly = new THREE.MeshPhysicalMaterial({ color: 0x1f6b3a, roughness: .35, clearcoat: .8 });
+  function santaHat(x, y, tilt) {
+    const h = new THREE.Group(); h.position.set(x, y, 0); h.rotation.z = tilt;
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(.12, .26, 32), red); cone.position.y = .15; h.add(cone);
+    const trim = new THREE.Mesh(new THREE.TorusGeometry(.115, .035, 12, 32), snow); trim.rotation.x = Math.PI / 2; trim.position.y = .03; h.add(trim);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(.045, 16, 12), snow); pom.position.y = .29; h.add(pom);
+    return h;
+  }
+  function hollySprig() {
+    const h = new THREE.Group(), leaf = new THREE.SphereGeometry(1, 20, 12);
+    for (const [a, x] of [[.5, -.11], [-.5, .11]]) { const l = new THREE.Mesh(leaf, holly); l.scale.set(.13, .05, .02); l.position.set(x, .02, 0); l.rotation.z = a; h.add(l); }
+    for (const [x, y] of [[-.035, 0], [.035, 0], [0, .045]]) { const b = new THREE.Mesh(new THREE.SphereGeometry(.035, 16, 12), red); b.position.set(x, y, .03); h.add(b); }
+    return h;
+  }
+  function bauble(mat) {
+    const b = new THREE.Group();
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(.075, 32, 20), mat); ball.position.y = -.11; b.add(ball);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .03, 16), gold); cap.position.y = -.035; b.add(cap);
+    const hook = new THREE.Mesh(new THREE.TorusGeometry(.016, .005, 8, 16), gold); hook.position.y = -.012; b.add(hook);
+    return b;
+  }
+  const decos = [];    // [chainIndex, linkIndex, object, twinkle?]
+  const now0 = new Date(), mo = now0.getMonth(), day = now0.getDate();
+  const FESTIVE = mo === 11 || (mo === 0 && day <= 6);
+
   /* ---------- charm models ---------- */
   function cameraModel() {
     const g = new THREE.Group();
@@ -174,6 +203,7 @@ async function start() {
     const shutter = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .06, 24), orange); shutter.position.set(.3, .25, 0); g.add(shutter);
     const flash = new THREE.Mesh(new RoundedBoxGeometry(.12, .07, .02, 2, .015), new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: .3 })); flash.position.set(.3, .1, .155); g.add(flash);
     g.add(loopMesh(.44));
+    if (FESTIVE) g.add(santaHat(-.25, .22, .4));
     return g;
   }
   function lensModel() {
@@ -214,6 +244,7 @@ async function start() {
     stick.geometry.translate(.41, 0, 0); stick.position.set(-.4, .33, .005); stick.rotation.z = .16; g.add(stick);
     const hinge = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .08, 16), loopSteel); hinge.rotation.x = Math.PI / 2; hinge.position.set(-.4, .31, 0); g.add(hinge);
     g.add(loopMesh(.47));
+    if (FESTIVE) { const sp = hollySprig(); sp.position.set(.27, -.33, .06); sp.scale.setScalar(1.15); g.add(sp); }
     return g;
   }
   async function geoModel() {
@@ -251,6 +282,19 @@ async function start() {
   hang({ theta: 40, phi: 46, z: .15, collider: () => C.cuboid(.5, .48, .12), density: 1.4, offset: .6, n: 10, L: .06, model: geo });
   hang({ theta: 84, phi: 88, z: -.25, collider: () => C.cuboid(.42, .42, .06), density: 2, offset: .54, n: 9, L: .06, model: slateModel() });
 
+  if (FESTIVE) {
+    decos.push([1, 5, bauble(red)], [3, 6, bauble(gold)], [4, 4, bauble(red)]);
+    const bulbCols = [0xff3b30, 0xffc24a, 0x5ee08a, 0xff3b30, 0xffc24a];
+    let k = 0;
+    for (const c of [0, 2, 3, 4]) for (const i of [4, 7]) {
+      const col = bulbCols[k % bulbCols.length];
+      const m = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.2, roughness: .3 });
+      const bulb = new THREE.Group(), g = new THREE.Mesh(new THREE.SphereGeometry(.045, 16, 12), m); g.position.z = .09; bulb.add(g);
+      decos.push([c, i, bulb, { m, ph: k * 1.7, sp: 1.6 + (k % 3) * .5 }]); k++;
+    }
+    for (const d of decos) scene.add(d[2]);
+  }
+
   /* ---------- per-frame helpers ---------- */
   const q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), v = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), m4 = new THREE.Matrix4();
   const ident = new THREE.Quaternion(), yAxis = new THREE.Vector3(0, 1, 0), tw = new THREE.Quaternion(), sc1 = new THREE.Vector3(1, 1, 1);
@@ -283,6 +327,11 @@ async function start() {
         m4.compose(v.set(p.x, p.y, p.z), q, sc1); ch.im.setMatrixAt(i, m4);
       }
       ch.im.instanceMatrix.needsUpdate = true;
+    }
+    const t = performance.now() / 1000;
+    for (const [c, i, o, tw] of decos) {
+      const p = chains[c].links[i].translation(); o.position.set(p.x, p.y, p.z);
+      if (tw) tw.m.emissiveIntensity = RM ? 1 : .45 + .9 * (.5 + .5 * Math.sin(t * tw.sp + tw.ph));
     }
   }
 

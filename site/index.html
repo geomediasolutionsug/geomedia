@@ -45,37 +45,6 @@ body.dark-nav .nav{color:var(--white)} body.dark-nav .logo .lg{opacity:0} body.d
 body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 @media (max-width:820px){.links{display:none}}
 
-/* ---------- the story ---------- */
-#story{position:relative;height:550vh}
-.hero{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
-.hl{position:absolute;left:0;right:0;top:41%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--ink)}
-.hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;white-space:nowrap}
-.letters{display:flex;align-items:center}
-.ch{display:inline-block;white-space:pre}
-.ch.sp{width:.26em}
-.icons{display:flex;align-items:center;gap:calc(var(--ic)*.2);margin-left:calc(var(--ic)*.32)}
-.icons:empty{margin:0}
-.icon{width:var(--ic);height:var(--ic);flex:none;opacity:0;shape-rendering:crispEdges}
-.ghost{position:absolute;pointer-events:none;shape-rendering:crispEdges}
-.flier{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform;shape-rendering:crispEdges;z-index:2}
-
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;z-index:1}
-.process{position:absolute;z-index:4;left:0;right:0;top:20%;padding:0 16px;text-align:center;opacity:0;pointer-events:none}
-.process.on{pointer-events:auto}
-.ph{margin:0;font:500 var(--pfs)/1.12 var(--display);letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
-.ph .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .55s cubic-bezier(.215,.61,.355,1),transform .55s cubic-bezier(.215,.61,.355,1),filter .55s cubic-bezier(.215,.61,.355,1);transition-delay:calc(var(--i)*.11s)}
-.process.in .ph .w{opacity:1;transform:none;filter:none}
-.ph .g{color:var(--muted)}
-.chip{display:inline-block;width:1.05em;height:.92em;border-radius:.16em;vertical-align:-.12em;margin:0 .14em;background:url(assets/img/geo-bride-700.webp) center 30%/cover;box-shadow:0 .06em .18em rgba(35,35,35,.18)}
-.psub{margin:calc(var(--pfs)*.42) auto 0;max-width:32ch;font-size:calc(var(--pfs)*.27);line-height:1.4;color:rgba(35,35,35,.72);opacity:0;transform:translateY(8px);transition:opacity .5s .7s,transform .5s .7s}
-.pbtn{display:inline-flex;align-items:center;gap:calc(var(--pfs)*.12);margin-top:calc(var(--pfs)*.38);height:calc(var(--pfs)*.64);padding:0 calc(var(--pfs)*.28) 0 calc(var(--pfs)*.32);border-radius:calc(var(--pfs)*.2);background:var(--ink);color:var(--bg);font-size:calc(var(--pfs)*.25);opacity:0;transform:translateY(8px);transition:opacity .5s .85s,transform .5s .85s,background .2s}
-.pbtn:hover{background:var(--green)}
-.pbtn svg{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.process.in .psub,.process.in .pbtn{opacity:1;transform:none}
-
-.cards{position:absolute;inset:0;z-index:2;pointer-events:none}
-.card img{width:100%;height:100%;object-fit:cover}
-.card{position:absolute;left:0;top:0;width:calc(var(--cw)*1px);height:calc(var(--cw)*1.32px);margin:calc(var(--cw)*-.66px) 0 0 calc(var(--cw)*-.5px);border-radius:calc(var(--cw)*.075px);background:var(--ink);overflow:hidden;box-shadow:0 calc(var(--cw)*.03px) calc(var(--cw)*.09px) rgba(35,35,35,.16),inset 0 0 0 1px rgba(255,255,255,.35);will-change:transform,opacity;opacity:0}
 
 
 footer{background:var(--black);color:rgba(255,255,255,.7);padding:28px clamp(20px,4vw,64px);display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;font-size:14px}
@@ -87,16 +56,6 @@ footer a:hover{color:var(--white)}
 .btn{display:inline-flex;align-items:center;height:56px;padding:0 28px;border-radius:99px;background:var(--black);color:var(--white);font:400 16px var(--text);transition:transform .25s var(--ease)}
 .btn:hover{transform:translateY(-2px)} .btn--g{background:transparent;color:var(--black);border:1.5px solid var(--black)}
 
-/* ---------- reduced motion: one complete static composition ---------- */
-body.rm #story{height:auto}
-/* phones and tablets: a short hero scroll instead of the long desktop one, then straight on to the next section */
-@media (hover:none) and (pointer:coarse) and (max-width:1100px){#story{height:210vh;height:210svh}}
-body.rm .hero{position:relative;height:auto;padding:130px 0 20px}
-body.rm .hl{position:relative;top:auto;height:auto;padding:0 16px}
-body.rm .hrow{position:relative;transform:none;white-space:normal;flex-wrap:wrap}
-body.rm .stage{position:relative;height:auto;min-height:100svh;padding:20px 0 60px}
-body.rm .process{position:relative;top:auto;opacity:1;padding-top:40px}
-body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 /* ---------- feature band ---------- */
 .band{position:relative;padding:72px max(20px,6vw) 64px;
   background:radial-gradient(80% 120% at 50% 0%,#16362C,#16362C 45%,#16362C);
@@ -303,10 +262,11 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/glass-nav.css">
 <link rel="stylesheet" href="assets/nav-menu.css">
-<script>window.gmOwnNav=true</script>
 <script src="assets/glass-nav.js" defer></script>
 <script src="assets/nav-menu.js" defer></script>
 <link rel="stylesheet" href="assets/keyhero.css">
+<link rel="stylesheet" href="assets/timeline.css">
+<script src="assets/timeline.js" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/","rapier":"https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/rapier.es.js"}}</script>
 <script type="module" src="assets/keyhero.js"></script>
 </head>
@@ -322,7 +282,7 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 <div class="mpanel" id="mpanel"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="contact.html">Contact</a><div class="mp-sub"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
 
 <main id="top">
-<!-- first: the keychain hero (Geo mark and camera charms); second: the scroll story -->
+<!-- first: the keychain hero (Geo mark and camera charms); second: the edit timeline whose clips fly into the sentence -->
 <section class="kh" id="kh" aria-labelledby="kh-h">
   <canvas class="kh-canvas" id="khCanvas" aria-hidden="true"></canvas>
   <img class="kh-still" src="assets/brand/logo-mark-green.svg" alt="" width="90" height="86">
@@ -334,40 +294,27 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
     </div>
   </div>
 </section>
-<section id="story" aria-label="Geo Media Solutions">
-  <header class="hero" id="hero">
-    <h2 class="hl" id="hl" aria-label="Seen is believed.">
-      <div class="hrow" id="hrow" aria-hidden="true"><div class="letters" id="letters"></div><div class="icons" id="icons"></div></div>
-    </h2>
-    <svg class="flier" id="flier" viewBox="0 0 9 9" aria-hidden="true"></svg>
-  </header>
-
-  <div class="stage" id="stage">
-    <div class="process" id="process">
-      <p class="ph" id="ph">
-        <span class="w g" style="--i:0">Same</span> <span class="w" style="--i:1">product</span> <span class="w" style="--i:2"><span class="chip" role="img" aria-label="A bride in a vintage car"></span></span> <span class="w g" style="--i:3">new</span> <span class="w" style="--i:4">picture</span><br>
-        <span class="w" style="--i:5">priced</span> <span class="w g" style="--i:6">by</span> <span class="w" style="--i:7">what</span> <span class="w" style="--i:8">people</span> <span class="w" style="--i:9">see.</span>
-      </p>
-      <p class="psub">People rarely pay for the thing itself. They pay for the picture of it in their head.</p>
-      <a class="pbtn" href="work.html">See how we frame it<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+<section class="tl" id="tl" aria-labelledby="tl-h">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="tlSquircle" clipPathUnits="objectBoundingBox"><path id="tlSquirclePath" d=""/></clipPath></defs></svg>
+  <div class="tl-block">
+    <div class="tl-box" data-tone="dark">
+      <div class="tl-panel"></div>
+      <button class="tl-pause" type="button" aria-label="Pause the timeline" aria-pressed="false"><svg class="i-pause" viewBox="0 0 11 12" aria-hidden="true"><rect x="0" y="0" width="3.6" height="12" rx="1"/><rect x="7.4" y="0" width="3.6" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 .8v10.4c0 .6.7 1 1.2.7l8.3-5.2c.5-.3.5-1 0-1.3L2.2.1C1.7-.2 1 .2 1 .8z"/></svg></button>
+      <div class="tl-ruler" aria-hidden="true"></div>
+      <div class="tl-lane tl-v1" aria-hidden="true"></div><div class="tl-lane tl-v2" aria-hidden="true"></div>
+      <span class="tl-lab tl-lab1" aria-hidden="true">V1</span><span class="tl-lab tl-lab2" aria-hidden="true">V2</span>
+      <div class="tl-slot" data-i="0" style="left:9.5%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-photographer-500.webp" data-src="assets/video/v-photographer.mp4" aria-hidden="true"></video></div></div></div>
+      <div class="tl-slot" data-i="1" style="left:22.9%;top:58.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-filming-500.webp" data-src="assets/video/v-filming.mp4" aria-hidden="true"></video></div></div></div>
+      <div class="tl-slot" data-i="2" style="left:34.1%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-studio-500.webp" data-src="assets/video/v-studio.mp4" aria-hidden="true"></video></div></div></div>
+      <div class="tl-slot" data-i="3" style="left:50.6%;top:58.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-lens-500.webp" data-src="assets/video/v-lens.mp4" aria-hidden="true"></video></div></div></div>
+      <div class="tl-slot" data-i="4" style="left:66.2%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-shapes-500.webp" data-src="assets/video/v-shapes.mp4" aria-hidden="true"></video></div></div></div>
+      <div class="tl-head" aria-hidden="true"><span class="tl-tc">00:02.40</span></div>
     </div>
-
-    <div class="cards" id="cards" aria-hidden="true">
-      <div class="card"><img src="assets/hero-cards/geo-frame.webp" alt="A smiling woman framing the camera with her fingers" decoding="async"></div>
-      <div class="card"><img src="assets/hero-cards/geo-bride-700.webp" alt="A bride in a vintage car" decoding="async"></div>
-      <div class="card"><img src="assets/hero-cards/portrait-glasses.jpg" alt="A young man in round glasses lit by a golden spotlight" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-f107307775-500.webp" alt="A lake shore at Kampala" decoding="async"></div>
-      <div class="card"><img src="assets/img/geo-poster-700.webp" alt="A poster of a family portrait session" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-f182219186-500.webp" alt="Dancers in orange at an outdoor event" decoding="async"></div>
-      <div class="card"><img src="assets/hero-cards/photo-v-filming-500.webp" alt="A camera monitor on set" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-f147886481-500.webp" alt="An operator filming a crowd" decoding="async"></div>
-      <div class="card"><img src="assets/hero-cards/geo-vision.webp" alt="A poster: Your vision, our creativity" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-v-photographer-500.webp" alt="A photographer at work" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-f64430123-500.webp" alt="Two videographers filming outdoors" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-f63286416-500.webp" alt="A stage event in a marquee" decoding="async"></div>
-    </div>
-
   </div>
+  <div class="tl-say">
+    <h2 class="tl-h" id="tl-h">We make <span class="tl-gap"></span> the photos, films <span class="tl-gap"></span> and livestreams <span class="tl-gap"></span> that get you <span class="tl-gap"></span> <em>chosen</em> before <span class="tl-gap"></span> anyone reads a word.</h2>
+  </div>
+  <div class="tl-spacer"></div>
 </section>
 
   <section class="band" data-tone="dark" aria-label="How we work">
@@ -498,302 +445,6 @@ Structure</span></span></button>
   </div>
 </footer>
 
-<script>
-(function () {
-  'use strict';
-  var D = document, R = D.documentElement, B = D.body;
-  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = matchMedia('(pointer: fine)').matches;
-  if (rm) B.classList.add('rm');
-
-  /* ---------- helpers ---------- */
-  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
-  var seg = function (v, a, b) { return clamp((v - a) / (b - a), 0, 1); };
-  var lerp = function (a, b, t) { return a + (b - a) * t; };
-  var eOut = function (t) { return 1 - Math.pow(1 - t, 3); };
-  var eInOut = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-  var back = function (t) { var c1 = 1.15, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
-  function bez(x1, y1, x2, y2) {
-    return function (x) {
-      if (x <= 0) return 0; if (x >= 1) return 1;
-      var lo = 0, hi = 1, t = x;
-      for (var i = 0; i < 24; i++) {
-        var cx = 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t;
-        if (cx < x) lo = t; else hi = t; t = (lo + hi) / 2;
-      }
-      return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t;
-    };
-  }
-  var eGlide = bez(.25, .75, .2, 1);
-  var $ = function (id) { return D.getElementById(id); };
-
-  /* ---------- measure ---------- */
-  var W, H, mobile, cw, ICPX = 60, FSPX = 60, NAVH = 86;
-  var story = $('story'), stage = $('stage');
-  function measure() {
-    W = D.documentElement.clientWidth || innerWidth; H = innerHeight;
-    mobile = W < 820 && W < H * 1.1;
-    var n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
-    var u = Math.min(W / 1440, H / 800);
-    var hfs = mobile ? Math.min(W * .105, H * .09) : Math.min(W * .074, H * .135);
-    cw = mobile ? Math.min(W * .30, H * .2) : Math.min(W / 1440, H / 780) * 218;
-    var s = R.style;
-    s.setProperty('--u', u + 'px'); s.setProperty('--n', n);
-    s.setProperty('--hfs', hfs + 'px'); s.setProperty('--ic', (hfs * .62) + 'px');
-    s.setProperty('--pfs', (mobile ? Math.min(W * .085, 40) : Math.min(W * .0335, H * .062)) + 'px');
-    s.setProperty('--sfs', (mobile ? Math.min(W * .09, 44) : Math.min(W * .042, H * .078)) + 'px');
-    s.setProperty('--mfs', (mobile ? Math.min(W * .11, H * .075) : Math.min(W * .05, H * .1)) + 'px');
-    s.setProperty('--camw', (mobile ? Math.min(W * .62, H * .34) : Math.min(W * .19, H * .36)) + 'px');
-    s.setProperty('--cw', cw);
-    ICPX = hfs * .62; FSPX = hfs; NAVH = 86 * n;
-    $('process').style.top = mobile ? '17%' : '20%';
-  }
-
-  /* ---------- pixel icons (9 x 9). k ink, g green, o orange, w white ---------- */
-  var PAL = { k: '#000000', g: '#16362C', o: '#EB9922', w: '#FFFFFF' };
-  function wedgeGrid() {
-    var rows = ['kkkkkkkkk'];
-    for (var r = 1; r <= 4; r++) {
-      var pad = Array(r).join('.'), inner = Array(9 - 2 * r + 1).join('o');
-      rows.push(pad + 'k' + inner + 'k' + pad);
-    }
-    rows.push('....k....', '.........', '.........');
-    return rows;
-  }
-  var ICONS = [
-    wedgeGrid(),
-    ['...kkk...', 'kkkkkkkkk', 'kwwwwwwok', 'kwwkkkwwk', 'kwkgggkwk', 'kwkgwgkwk', 'kwkgggkwk', 'kwwkkkwwk', 'kkkkkkkkk'],
-    ['..kkkkk..', '.kgggggk.', 'kggwwwggk', 'kgwooowgk', 'kgwooowgk', 'kgwooowgk', 'kggwwwggk', '.kgggggk.', '..kkkkk..'],
-    ['kokokokok', 'kkkkkkkkk', 'kwwwwwwwk', 'kwwwwwwwk', 'kwkkkwwwk', 'kwwwwwwwk', 'kwkkkkkwk', 'kwwwwwwwk', 'kkkkkkkkk'],
-    ['...kkk...', '.kk...kk.', 'k..kkk..k', 'k.k...k.k', 'k.k.o.k.k', 'k.k...k.k', 'k..kkk..k', '.kk...kk.', '...kkk...'],
-    ['.......kk', '......kok', '.....kook', '....kook.', '...kook..', '..kook...', '.kkok....', 'kwkk.....', 'kk.......'],
-    ['kkk...kkk', 'k.......k', 'k...o...k', '...ooo...', '..ooooo..', '...ooo...', 'k...o...k', 'k.......k', 'kkk...kkk']
-  ];
-  function iconSVG(grid) {
-    var s = '';
-    grid.forEach(function (row, y) {
-      for (var x = 0; x < 9; x++) { var c = row.charAt(x); if (c !== '.' && PAL[c]) s += '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02" fill="' + PAL[c] + '"/>'; }
-    });
-    return s;
-  }
-
-  /* ---------- the hero headline: icons turn into letters ---------- */
-  var TEXT = 'Seen is believed.', N = TEXT.length;
-  var lettersEl = $('letters'), iconsEl = $('icons'), flier = $('flier'), hl = $('hl');
-  var icons = ICONS.map(function (g) {
-    var s = D.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('viewBox', '0 0 9 9'); s.setAttribute('class', 'icon'); s.innerHTML = iconSVG(g); iconsEl.appendChild(s); return s;
-  });
-  flier.innerHTML = iconSVG(ICONS[0]);
-  var chars = [], shown = 0;
-  function showLetter(animate) {
-    var c = TEXT.charAt(shown), sp = c === ' ';
-    var el = D.createElement('span'); el.className = 'ch' + (sp ? ' sp' : ''); el.textContent = sp ? '' : c;
-    lettersEl.appendChild(el); chars.push(el); shown++;
-    if (animate && !sp) el.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', offset: .32 }, { clipPath: 'inset(0 0 0 0)', offset: .9 }, { clipPath: 'inset(0 0 0 0)' }], { duration: 220, easing: 'ease-out' });
-  }
-  var iconsLeft = icons.slice();
-  function step() {
-    // positions before
-    var els = chars.concat(iconsLeft), before = els.map(function (e) { return e.getBoundingClientRect().left; });
-    var lead = iconsLeft[0], hr = hl.getBoundingClientRect(), lr = lead && lead.getBoundingClientRect();
-    var want = Math.min(7, Math.ceil(7 * (N - (shown + 1)) / 13));
-    showLetter(true);
-    var consumed = null;
-    while (iconsLeft.length > want) { consumed = iconsLeft.shift(); consumed.style.display = 'none'; }
-    if (consumed && lr) { // the consumed icon squashes into an ink stroke where it stood
-      var g = D.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      g.setAttribute('viewBox', '0 0 9 9'); g.setAttribute('class', 'ghost'); g.innerHTML = consumed.innerHTML;
-      g.style.cssText = 'left:' + (lr.left - hr.left) + 'px;top:' + (lr.top - hr.top) + 'px;width:' + lr.width + 'px;height:' + lr.height + 'px';
-      hl.appendChild(g);
-      var a = g.animate([
-        { transform: 'scale(1,1) rotate(0)', opacity: 1, filter: 'brightness(1)' },
-        { transform: 'scale(1.25,.16) rotate(-28deg)', opacity: 1, filter: 'brightness(0)', offset: .45 },
-        { transform: 'scale(1.25,.16) rotate(-90deg)', opacity: 0, filter: 'brightness(0)' }], { duration: 480, easing: 'ease-out' });
-      a.onfinish = function () { g.remove(); };
-    }
-    // slide everything that stays to its new place, one glide per step
-    els.forEach(function (e, i) {
-      if (e.style.display === 'none') return;
-      var dx = before[i] - e.getBoundingClientRect().left;
-      if (Math.abs(dx) > .5) e.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.25,.75,.2,1)' });
-    });
-  }
-  function finishHeadline() {
-    while (shown < N) showLetter(false);
-    iconsLeft.forEach(function (i) { i.style.display = 'none'; }); iconsLeft = [];
-  }
-
-  /* ---------- cards ---------- */
-  var cardsEl = $('cards'), cards = [].slice.call(cardsEl.querySelectorAll('.card')).map(function (el) { return { el: el, d: null }; });
-  var step_ = function (Rr) { return 2 * Math.asin(clamp(1.05 * cw / (2 * Rr), 0, 1)); };
-  var P = function (x, y, r, s, o) { return { x: x, y: y, r: r, s: s, o: o }; };
-  function mix(a, b, t) { return P(lerp(a.x, b.x, t), lerp(a.y, b.y, t), lerp(a.r, b.r, t), lerp(a.s, b.s, t), lerp(a.o, b.o, t)); }
-  function waitPose() { return P(W * .5, H * 1.4, 0, 1, 0); }
-  function fanPose(i) {
-    if (i > 5) return waitPose();
-    var Rr = mobile ? W * 1.35 : 1250 * W / 1440, th = (i - 2.5) * step_(Rr);
-    var cx = mobile ? W * .5 : W * .55, cy = H * .86 + Rr;
-    var x = cx + Rr * Math.sin(th) - (mobile ? 0 : W * .02), y = cy - Rr * Math.cos(th) + (mobile ? cw * .2 : 0);
-    return P(x, y, th * 180 / Math.PI, 1, 1);
-  }
-  var SC_D = [[.08, .46, -20], [.20, .86, -12], [.80, .84, 14], [.38, 1.04, -8], [.92, .42, 16], [.62, 1.04, 9]];
-  var SC_M = [[.06, .60, -20], [.45, .66, 12], [.94, .60, 16], [.22, .93, -14], [.72, .96, 9], [.5, 1.3, 0]];
-  function scatterPose(i) {
-    if (i > 5) return waitPose();
-    var a = (mobile ? SC_M : SC_D)[i], y = a[1];
-    if (H < 500 && y < .1) y += .08;
-    return P(W * a[0], H * y, a[2], 1, 1);
-  }
-  function wheelPose(i, rot) {
-    var Rr = mobile ? W * 1.2 : 900 * W / 1440, cx = W * .5, cy = (mobile ? H * .76 : H * .82) + Rr;
-    var slot = (((i + rot) % 12) + 12) % 12 - 5.5, ang = slot * step_(Rr), lim = 62 * Math.PI / 180;
-    return P(cx + Rr * Math.sin(ang), cy - Rr * Math.cos(ang), ang * 180 / Math.PI, 1, clamp((lim - Math.abs(ang)) / (6 * Math.PI / 180), 0, 1));
-  }
-  function targetPose(i, p) {
-    if (p < .004) return fanPose(i);
-    if (p < .085) return mix(fanPose(i), scatterPose(i), eInOut((p - .004) / .081));
-    if (p < .21) return scatterPose(i);
-    // straight from the scatter into the wheel (no pile in between)
-    if (p < .33) return mix(scatterPose(i), wheelPose(i, 0), eGlide((p - .21) / .12));
-    return wheelPose(i, -3 * eInOut(seg(p, .33, .49)));
-  }
-  var INTRO = [[5, .53], [2, .60], [0, .63], [1, .70], [3, .80], [4, .86]], introT = {};
-  INTRO.forEach(function (a) { introT[a[0]] = a[1]; });
-
-  /* ---------- state ---------- */
-  var T0 = performance.now(), last = T0, sy = scrollY, ty = scrollY, lastWheel = -1e9;
-  var processIn = false, wheelRest = false;
-  var plane = null, planeDone = false, popped = [], nextStep = 0, headlineDone = false;
-  var processEl = $('process');
-  var introEnd = 1.9 + 0.22 * N + .6;
-
-  // the wedge's flight: (t, x% of W, y% of H), landing on the first icon slot
-  var PATH = [[.33, -3, 73], [.45, 4, 71], [.60, 13, 65], [.70, 22, 55], [.80, 31, 44], [.87, 32.5, 47.5], [.93, 26, 48], [1.00, 21.5, 45], [1.07, 22.5, 51.5], [1.15, 27, 52]];
-  function planePoints() {
-    var hr = hl.getBoundingClientRect(), ir = icons[0].getBoundingClientRect();
-    var pts = PATH.map(function (a) { return { t: a[0], x: a[1] * W / 100, y: a[2] * H / 100 }; });
-    var er = $('hero').getBoundingClientRect();
-    pts.push({ t: 1.27, x: ir.left + ir.width / 2 - er.left, y: ir.top + ir.height / 2 - er.top }); // in the story header's own coordinates
-    return pts;
-  }
-  function crom(p0, p1, p2, p3, u) { var u2 = u * u, u3 = u2 * u; return .5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u2 + (-p0 + 3 * p1 - 3 * p2 + p3) * u3); }
-  function planeAt(t) {
-    var k = 0; while (k < plane.length - 2 && t >= plane[k + 1].t) k++;
-    var a = plane[Math.max(k - 1, 0)], b = plane[k], c = plane[k + 1], d = plane[Math.min(k + 2, plane.length - 1)];
-    var u = clamp((t - b.t) / (c.t - b.t), 0, 1);
-    return { x: crom(a.x, b.x, c.x, d.x, u), y: crom(a.y, b.y, c.y, d.y, u) };
-  }
-
-  function layoutPose(c, t, p) {
-    var tg = targetPose(c.i, p);
-    var intro = !rm && p < .0005 && introT[c.i] !== undefined && t < introEnd;
-    if (intro) {
-      var f = fanPose(c.i), st = P(f.x, H + cw * 1.2, f.r + 8, 1, 1), pr = clamp((t - introT[c.i]) / .7, 0, 1);
-      if (t < introT[c.i]) return P(f.x, H + cw * 1.2, f.r + 8, 1, 0);
-      var m = mix(st, f, back(pr)); m.o = clamp(pr * 4, 0, 1); return m;
-    }
-    return tg;
-  }
-
-  function frame(now) {
-    var dt = now - last; last = now;
-    var t = (now - T0) / 1000;
-    var kf = 1 - Math.pow(1 - .12, dt / 16.67);
-    if (fine && !rm) { if (now - lastWheel > 250) ty = scrollY; sy += (ty - sy) * kf; } else { sy = scrollY; }
-
-    // nav entrance, from page load
-    if (!rm) document.querySelector('.nav').style.opacity = clamp(((now - LOAD) / 1000 - .15) / .2, 0, 1);
-    // the story's intro starts once it has scrolled into view
-    if (!introStarted && story.getBoundingClientRect().top < H * .35) { introStarted = true; T0 = now; t = 0; plane = null; }
-
-    // ---- load sequence ----
-    if (!rm) {
-      if (plane === null) plane = planePoints();
-      if (t >= .33 && t < 1.34) {
-        var tt = Math.min(t, 1.27), pos = planeAt(tt), pos2 = planeAt(Math.min(tt + .02, 1.27)), ang = Math.atan2(pos2.y - pos.y, pos2.x - pos.x) * 180 / Math.PI + 18;
-        var sc = t > 1.27 ? lerp(1, .6, (t - 1.27) / .06) : 1;
-        var ic = ICPX;
-        flier.style.opacity = t > 1.27 ? 1 - (t - 1.27) / .06 : Math.min(1, (t - .33) / .08);
-        flier.style.transform = 'translate3d(' + (pos.x - ic / 2) + 'px,' + (pos.y - ic / 2) + 'px,0) rotate(' + ang + 'deg) scale(' + sc + ')';
-      } else if (t >= 1.34) flier.style.opacity = 0;
-      if (t >= 1.27 && !popped[0]) { popped[0] = 1; icons[0].style.opacity = 1; }
-      for (var j = 1; j < 7; j++) if (!popped[j] && t >= 1.27 + .03 + (j - 1) * .07) {
-        popped[j] = 1; var el = icons[j]; el.style.opacity = 1;
-        el.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.34,1.56,.64,1)' });
-      }
-      while (nextStep < N && t >= 1.9 + .22 * nextStep) { step(); nextStep++; }
-    }
-
-    // ---- progress ----
-    var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1) * .5;   // the story ends once the card wheel has settled
-    if (rm) p = 0;
-
-    // hero headline fades out before it reaches the nav
-    var hr = hl.getBoundingClientRect(), fs = FSPX, navH = NAVH;
-    var fade = rm ? 1 : clamp((hr.top - (navH + .55 * fs)) / (1.35 * fs), 0, 1);
-    $('hrow').style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
-
-    // ---- cards, each with its own inertia ----
-    var settled = true;
-    cards.forEach(function (c) {
-      c.i = c.i === undefined ? cards.indexOf(c) : c.i;
-      var tg = layoutPose(c, t, p);
-      if (!c.d || rm || p < .0005 && introT[c.i] !== undefined && t < introEnd) c.d = P(tg.x, tg.y, tg.r, tg.s, tg.o);
-      else {
-        var w = .1 + (c.i % 4) * .012, k = 1 - Math.pow(1 - w, dt / 16.67);
-        c.d = P(lerp(c.d.x, tg.x, k), lerp(c.d.y, tg.y, k), lerp(c.d.r, tg.r, k), lerp(c.d.s, tg.s, k), lerp(c.d.o, tg.o, k));
-        if (Math.abs(c.d.x - tg.x) > 3 || Math.abs(c.d.y - tg.y) > 3 || Math.abs(c.d.r - tg.r) > 1) settled = false;
-      }
-      c.el.style.transform = 'translate3d(' + c.d.x.toFixed(1) + 'px,' + c.d.y.toFixed(1) + 'px,0) rotate(' + c.d.r.toFixed(2) + 'deg) scale(' + c.d.s.toFixed(3) + ')';
-      c.el.style.opacity = c.d.o.toFixed(3);
-    });
-
-    // ---- the process headline ----
-    if (!rm) {
-      var po = clamp((p - .05) / .025, 0, 1);
-      processEl.style.opacity = po; processEl.classList.toggle('on', po > .5);
-      if (p > .078 && !processIn) { processIn = true; processEl.classList.add('in'); }
-      if (p < .05 && processIn) { processIn = false; processEl.classList.remove('in'); }
-    } else processEl.classList.add('in');
-
-    // ---- nav colour: dark once the story has finished, and for the rest of the page ----
-    var dark = rm ? false : (story.getBoundingClientRect().bottom < 90 && window.gmToneDark && window.gmToneDark());
-    if (dark !== B.classList.contains('dark-nav')) {
-      B.classList.toggle('dark-nav', dark);
-      R.style.setProperty('--glass-tint', dark ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.3)');
-      R.style.setProperty('--glass-edge', dark ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.6)');
-    }
-    requestAnimationFrame(frame);
-  }
-
-  function stagger(root, delays) {
-    [].slice.call(root.querySelectorAll('.w')).forEach(function (w, i) { w.style.transitionDelay = (delays[i] || 0) + 's'; });
-  }
-
-  /* ---------- boot ---------- */
-  measure();
-  if (rm) { finishHeadline(); icons.forEach(function (i) { i.style.display = 'none'; }); }
-  addEventListener('resize', function () { measure(); plane = null; });
-  addEventListener('load', function () { measure(); plane = null; });   // re-measure once the page has settled (phones can report the wrong height at first)
-  if (fine && !rm) {
-    addEventListener('wheel', function (e) {
-      if (e.ctrlKey) return; e.preventDefault();
-      var dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
-      ty = clamp((now_ty()) + dy, 0, R.scrollHeight - innerHeight); lastWheel = performance.now(); scrollTo(0, ty);
-    }, { passive: false });
-  }
-  function now_ty() { return performance.now() - lastWheel < 250 ? ty : scrollY; }
-  // anchor and keyboard jumps re-sync on their own after 250ms of no wheel
-  if (history.scrollRestoration) history.scrollRestoration = 'manual';
-  scrollTo(0, 0);
-  // phones and tablets open on the finished hero (headline typed, cards fanned); the scroll takes it from there
-  var skipIntro = matchMedia('(hover: none) and (pointer: coarse) and (max-width: 1100px)').matches;
-  if (skipIntro && !rm) { finishHeadline(); nextStep = N; for (var q = 0; q < 7; q++) popped[q] = 1; icons.forEach(function (i) { i.style.display = 'none'; }); }
-  var LOAD = 0, introStarted = skipIntro || rm;
-  requestAnimationFrame(function (n) { LOAD = n; T0 = skipIntro ? n - 10000 : n + 1e9; last = n; requestAnimationFrame(frame); });
-})();
-</script>
 <script>
 /* featured projects: infinite editorial coverflow. Every card moves, resizes, dims and swaps its text in one transition. */
 (function () {

@@ -81,7 +81,7 @@ async function start() {
     const w = hero.clientWidth, h = hero.clientHeight, a = w / h;
     renderer.setSize(w, h, false);
     camera.aspect = a;
-    if (a >= .9) camera.position.set(0, 1.06, -4.4); else camera.position.set(0, .45, -.2);   // phones: closer than the brief's (0,-.9,2.2) so the charms read larger
+    if (a >= .9) camera.position.set(0, 1.25, -5.0);   // desktop: 5 units from the charms (brief: 5.6), so they read a little larger else camera.position.set(0, .45, -.2);   // phones: closer than the brief's (0,-.9,2.2) so the charms read larger
     camera.updateProjectionMatrix();
     dirty = true;
   }

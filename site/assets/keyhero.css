@@ -1,0 +1,37 @@
+/* Keychain hero: the Geo mark and camera charms hanging on chains, pushed by the mouse */
+.kh{--u:min(calc(100vw / 1536),calc(100vh / 864));position:relative;height:100vh;min-height:560px;overflow:hidden;
+  background:linear-gradient(180deg,#E2EAE5 0%,#EFF2F0 62%,#F4F4F4 100%)}
+.kh-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.kh-content{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:calc(40 * var(--u));
+  padding:0 calc(90 * var(--u)) calc(64 * var(--u));pointer-events:none}
+.kh-h{margin:0;color:#16362C;font:700 calc(128 * var(--u))/.94 var(--display,"Readex Pro",system-ui,sans-serif);letter-spacing:-.045em;white-space:nowrap}
+.kh-h .m{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.kh-h .m>span{display:inline-block}
+.kh-h em{font-style:normal;color:#EB9922}
+.kh-side{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:calc(10 * var(--u))}
+.kh-sub{margin:0;color:#232323;font:400 calc(23.5 * var(--u))/1.15 var(--text,"Questrial",system-ui,sans-serif);letter-spacing:.01em}
+.kh-btn{pointer-events:auto;margin-top:calc(28 * var(--u));display:inline-flex;align-items:center;gap:10px;height:calc(48 * var(--u));min-height:42px;padding:0 calc(29 * var(--u));border-radius:calc(13 * var(--u));
+  background:#16362C;color:#FFFFFF;font:400 max(14px,calc(16 * var(--u))) var(--text,"Questrial",system-ui,sans-serif);letter-spacing:.02em;
+  transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .3s}
+.kh-btn:hover{transform:scale(1.05);background:#EB9922;color:#16362C}
+.kh-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* without WebGL: the Geo mark hangs as a still picture */
+.kh-still{display:none;position:absolute;left:50%;top:clamp(110px,16vh,170px);width:clamp(120px,14vw,200px);transform:translateX(-50%) rotate(-6deg);filter:drop-shadow(0 18px 30px rgba(22,54,44,.25))}
+.kh.nogl .kh-canvas{display:none} .kh.nogl .kh-still{display:block}
+
+/* loader */
+.kh-loader{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#F4F4F4;clip-path:inset(0 0 0 0)}
+.kh-loader p{margin:0;overflow:hidden;color:#16362C;font:500 calc(34 * min(calc(100vw / 1536),calc(100vh / 864)))/1.2 var(--display,"Readex Pro",system-ui,sans-serif);letter-spacing:-.01em}
+.kh-loader p span{display:inline-block;transform:translateY(110%)}
+.kh-loader p em{font-style:normal;color:#EB9922}
+
+@media (max-width:820px){
+  .kh{--u:calc(100vw / 390);height:100svh}
+  .kh-content{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:0 20px 18svh}
+  .kh-h{font-size:15.2vw;line-height:.96}
+  .kh-side{padding-bottom:0}
+  .kh-sub{margin-top:16px;font-size:16px}
+  .kh-btn{margin-top:22px;height:44px;padding:0 24px;border-radius:12px;font-size:15px}
+  .kh-loader p{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){.kh-loader{display:none}.kh-btn{transition:none}}

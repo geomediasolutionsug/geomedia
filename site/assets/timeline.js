@@ -97,7 +97,9 @@
   addEventListener('scroll', function () {
     var y = scrollY, dir = y > lastY ? 1 : y < lastY ? -1 : 0; lastY = y;
     var vh = innerHeight, r = say.getBoundingClientRect();
-    if (dir && r.top < vh && r.bottom > 0) fly(dir > 0 ? 'say' : 'track');
+    // down: once the sentence is well into view (top above 75% of the screen); up: once it starts to leave (top below 50%)
+    if (dir > 0 && r.top < vh * .75 && r.bottom > 0) fly('say');
+    else if (dir < 0 && r.top > vh * .5) fly('track');
     if (!revealed && where === 'track' && !RM && box.getBoundingClientRect().top < vh + 300 && box.getBoundingClientRect().bottom > 0) {
       revealed = true;
       var tile = clips[0].querySelector('.tl-tile');

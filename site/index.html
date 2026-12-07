@@ -46,7 +46,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 @media (max-width:820px){.links{display:none}}
 
 /* ---------- the story ---------- */
-#story{position:relative;height:850vh}
+#story{position:relative;height:1000vh}
 .hero{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
 .hl{position:absolute;left:0;right:0;top:41%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--ink)}
 .hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;white-space:nowrap}
@@ -73,39 +73,40 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .pbtn svg{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .process.in .psub,.process.in .pbtn{opacity:1;transform:none}
 
-/* backdrop: Home 1's framed-photo hero behind the story, washed back so the type stays in front */
-.bd{position:absolute;inset:0;z-index:0;pointer-events:none;padding:clamp(84px,12vh,110px) clamp(16px,2.2vw,32px) clamp(16px,2.2vw,32px);animation:bdIn 1.6s cubic-bezier(.22,1,.36,1) both}
-@keyframes bdIn{from{opacity:0;transform:scale(1.03)}}
-.bd-grid{height:100%;display:grid;grid-template-columns:.62fr .62fr 2.1fr .62fr;gap:12px;padding:12px;border-radius:clamp(22px,2.6vw,38px);background:#FFFFFF;box-shadow:0 30px 80px -40px rgba(22,54,44,.45)}
+/* Home 1's "We frame you." hero: hidden during the intro and the card story, it takes over the stage once the wheel has settled */
+.bd{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;visibility:hidden;padding:clamp(84px,12vh,110px) clamp(16px,2.2vw,32px) clamp(16px,2.2vw,32px);will-change:opacity,transform}
+.bd.on{pointer-events:auto}
+.bd-grid{height:100%;display:grid;grid-template-columns:.62fr .62fr 2.1fr .62fr;gap:12px;padding:12px;border-radius:clamp(22px,2.6vw,38px);background:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 30px 80px -40px rgba(22,54,44,.45)}
 .bd figure{margin:0;position:relative;overflow:hidden;border-radius:clamp(14px,2vw,28px);background:#EB9922}
 .bd figure img,.bd figure video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bd-strip:nth-child(1){margin-top:9vh} .bd-strip:nth-child(2){margin-bottom:12vh} .bd-grid>.bd-strip:nth-child(4){margin:15vh 0 3vh}
 .bd-strip:nth-child(1) img{object-position:50% 30%} .bd-strip:nth-child(2) img{object-position:100% 22%;transform:scale(1.45);transform-origin:88% 22%}
 .bd-lead img{object-position:50% 38%}
-.bd-pills{position:absolute;left:clamp(20px,3vw,42px);top:clamp(20px,3vw,40px);z-index:2;display:flex;gap:8px}
-.bd-pills span{padding:8px 13px;border-radius:99px;background:#FFFFFF;color:#16362C;font:400 10.5px/1 var(--text);letter-spacing:.16em}
+.bd-lead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,54,44,0) 45%,rgba(22,54,44,.6));pointer-events:none}
+.bd-pills{position:absolute;left:clamp(20px,3vw,42px);top:clamp(20px,3vw,40px);z-index:3;display:flex;gap:8px}
+.bd-pills span{padding:8px 13px;border-radius:99px;background:#FFFFFF;color:#16362C;font:400 10.5px/1 var(--text);letter-spacing:.16em;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
 .bd-live{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;background:#FFFFFF;color:#16362C;font:400 10px/1 var(--text);letter-spacing:.16em}
-.bd-live i{width:6px;height:6px;border-radius:50%;background:#EB9922}
-.bd-frame{position:absolute;inset:16px;z-index:2}
+.bd-live i{width:6px;height:6px;border-radius:50%;background:#EB9922;animation:bdBlink 1.4s steps(1) infinite}
+@keyframes bdBlink{50%{opacity:.2}}
+.bd-frame{position:absolute;inset:16px;z-index:2;pointer-events:none}
 .bd-frame i{position:absolute;width:clamp(26px,3vw,46px);height:clamp(26px,3vw,46px);border:0 solid #EB9922}
 .bd-frame .tl{left:0;top:0;border-left-width:3px;border-top-width:3px;border-top-left-radius:10px}
 .bd-frame .tr{right:0;top:0;border-right-width:3px;border-top-width:3px;border-top-right-radius:10px}
 .bd-frame .bl{left:0;bottom:0;border-left-width:3px;border-bottom-width:3px;border-bottom-left-radius:10px}
 .bd-frame .br{right:0;bottom:0;border-right-width:3px;border-bottom-width:3px;border-bottom-right-radius:10px}
-.bd-veil{position:absolute;inset:0;background:radial-gradient(ellipse 48% 34% at 50% 38%,rgba(22,54,44,.3),rgba(22,54,44,0) 100%),rgba(255,255,255,.1)}
-.bd-pills{display:none}
+.bd-h{position:absolute;z-index:3;left:clamp(24px,4vw,56px);bottom:clamp(28px,6vh,64px);margin:0;color:#FFFFFF;font:700 clamp(42px,5.6vw,88px)/.95 var(--display);letter-spacing:-.045em;white-space:nowrap;text-shadow:0 2px 30px rgba(22,54,44,.3)}
+.bd-h em{font-style:normal;color:#EB9922}
+.bd-book{position:absolute;z-index:3;right:clamp(20px,3vw,40px);top:clamp(20px,3vw,36px);display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:99px;background:#16362C;color:#F4F4F4;font:400 14.5px var(--text);transition:transform .25s var(--ease)}
+.bd-book:hover{transform:translateY(-2px)}
+.bd-book svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:820px){
-  .bd-grid{grid-template-columns:.5fr 2fr .5fr;gap:8px;padding:8px}
-  .bd-grid>.bd-strip:nth-child(2){display:none}
-  .bd-strip:nth-child(1),.bd-grid>.bd-strip:nth-child(4){margin:14vh 0}
-  .bd-pills{display:none}
+  .bd-grid{grid-template-columns:1fr;gap:8px;padding:8px}
+  .bd-strip{display:none}
+  .bd-pills{left:18px;top:18px} .bd-pills span{padding:7px 10px;font-size:9.5px}
+  .bd-book{top:auto;right:auto;left:20px;bottom:20px;height:44px}
+  .bd-h{left:20px;bottom:84px;font-size:min(10.5vw,60px)}
 }
-body.rm .bd{animation:none}
-/* type over the photos: white with a soft green shadow, as on Home 1 */
-.hl{color:#FFFFFF;text-shadow:0 2px 30px rgba(22,54,44,.45),0 1px 3px rgba(0,0,0,.25)}
-.ph,.ph .g{color:#FFFFFF;text-shadow:0 2px 24px rgba(22,54,44,.5),0 1px 3px rgba(0,0,0,.25)}
-.ph .g{color:rgba(255,255,255,.78)}
-.psub{color:#FFFFFF;text-shadow:0 1px 12px rgba(22,54,44,.7),0 1px 2px rgba(0,0,0,.35)}
+body.rm .bd{display:none}
 .cards{position:absolute;inset:0;z-index:2;pointer-events:none}
 .card img{width:100%;height:100%;object-fit:cover}
 .card{position:absolute;left:0;top:0;width:calc(var(--cw)*1px);height:calc(var(--cw)*1.32px);margin:calc(var(--cw)*-.66px) 0 0 calc(var(--cw)*-.5px);border-radius:calc(var(--cw)*.075px);background:var(--ink);overflow:hidden;box-shadow:0 calc(var(--cw)*.03px) calc(var(--cw)*.09px) rgba(35,35,35,.16),inset 0 0 0 1px rgba(255,255,255,.35);will-change:transform,opacity;opacity:0}
@@ -123,7 +124,7 @@ footer a:hover{color:var(--white)}
 /* ---------- reduced motion: one complete static composition ---------- */
 body.rm #story{height:auto}
 /* phones and tablets: a short hero scroll instead of the long desktop one, then straight on to the next section */
-@media (hover:none) and (pointer:coarse) and (max-width:1100px){#story{height:267vh;height:267svh}}
+@media (hover:none) and (pointer:coarse) and (max-width:1100px){#story{height:300vh;height:300svh}}
 body.rm .hero{position:relative;height:auto;padding:130px 0 20px}
 body.rm .hl{position:relative;top:auto;height:auto;padding:0 16px}
 body.rm .hrow{position:relative;transform:none;white-space:normal;flex-wrap:wrap}
@@ -360,18 +361,20 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
   </header>
 
   <div class="stage" id="stage">
-    <!-- backdrop: the Home 1 "We frame you." hero, sitting quietly behind the scroll story -->
-    <div class="bd" id="bd" aria-hidden="true">
+    <!-- Home 1 "We frame you." hero: appears once the card story has finished -->
+    <div class="bd" id="bd">
       <div class="bd-grid">
         <figure class="bd-strip"><img src="assets/img/geo-bride-700.webp" alt="" width="700" height="933"></figure>
         <figure class="bd-strip"><img src="assets/img/geo-vision-600.webp" alt="" width="600" height="903"></figure>
         <figure class="bd-lead">
-          <img src="assets/img/geo-frame.webp" alt="" width="1024" height="1126">
-          <div class="bd-frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+          <img src="assets/img/geo-frame.webp" alt="A smiling woman framing the camera with her fingers" width="1024" height="1126" loading="lazy">
+          <div class="bd-pills" aria-hidden="true"><span>PHOTO</span><span>FILM</span><span>LIVE</span></div>
+          <div class="bd-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+          <h2 class="bd-h">We frame <em>you.</em></h2>
+          <a class="bd-book" href="contact.html">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </figure>
         <figure class="bd-strip"><video src="assets/video/v-filming.mp4" poster="assets/img/photo-v-filming-960.webp" muted loop playsinline autoplay preload="metadata"></video><span class="bd-live"><i></i>LIVE</span></figure>
       </div>
-      <div class="bd-veil"></div>
     </div>
     <div class="process" id="process">
       <p class="ph" id="ph">
@@ -694,7 +697,7 @@ Structure</span></span></button>
   var T0 = performance.now(), last = T0, sy = scrollY, ty = scrollY, lastWheel = -1e9;
   var processIn = false, wheelRest = false;
   var plane = null, planeDone = false, popped = [], nextStep = 0, headlineDone = false;
-  var processEl = $('process');
+  var processEl = $('process'), bd = $('bd'), bdCorners = [].slice.call(bd.querySelectorAll('.bd-frame i')), bdOn = false;
   var introEnd = 1.9 + 0.22 * N + .6;
 
   // the wedge's flight: (t, x% of W, y% of H), landing on the first icon slot
@@ -752,13 +755,21 @@ Structure</span></span></button>
     }
 
     // ---- progress ----
-    var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1) * .5;   // the story now ends once the card wheel has settled
+    var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1) * .6;   // wheel settles at .49, then the Home 1 hero takes over (.49 to .55) and holds
     if (rm) p = 0;
 
     // hero headline fades out before it reaches the nav
     var hr = hl.getBoundingClientRect(), fs = parseFloat(getComputedStyle(hl).fontSize), navH = 86 * parseFloat(getComputedStyle(R).getPropertyValue('--n'));
     var fade = rm ? 1 : clamp((hr.top - (navH + .55 * fs)) / (1.35 * fs), 0, 1);
     $('hrow').style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
+
+    // ---- the Home 1 hero takes over once the wheel has settled ----
+    var h1 = rm ? 0 : eInOut(clamp((p - .49) / .06, 0, 1));
+    bd.style.visibility = h1 > 0 ? 'visible' : 'hidden';
+    bd.style.opacity = h1.toFixed(3);
+    bd.style.transform = 'translateY(' + ((1 - h1) * 40).toFixed(1) + 'px) scale(' + (1.04 - .04 * h1).toFixed(4) + ')';
+    bdCorners.forEach(function (c, k) { var o = [[-1, -1], [1, -1], [-1, 1], [1, 1]][k], d = (1 - h1) * 60; c.style.transform = 'translate(' + (o[0] * d).toFixed(1) + 'px,' + (o[1] * d).toFixed(1) + 'px)'; });
+    if ((h1 > .6) !== bdOn) { bdOn = h1 > .6; bd.classList.toggle('on', bdOn); }
 
     // ---- cards, each with its own inertia ----
     var settled = true;
@@ -772,13 +783,13 @@ Structure</span></span></button>
         if (Math.abs(c.d.x - tg.x) > 3 || Math.abs(c.d.y - tg.y) > 3 || Math.abs(c.d.r - tg.r) > 1) settled = false;
       }
       c.el.style.transform = 'translate3d(' + c.d.x.toFixed(1) + 'px,' + c.d.y.toFixed(1) + 'px,0) rotate(' + c.d.r.toFixed(2) + 'deg) scale(' + c.d.s.toFixed(3) + ')';
-      c.el.style.opacity = c.d.o.toFixed(3);
+      c.el.style.opacity = (c.d.o * (1 - h1)).toFixed(3);
     });
 
     // ---- the process headline ----
     if (!rm) {
       var po = clamp((p - .05) / .025, 0, 1);
-      processEl.style.opacity = po; processEl.classList.toggle('on', po > .5);
+      po *= 1 - h1; processEl.style.opacity = po; processEl.classList.toggle('on', po > .5);
       if (p > .078 && !processIn) { processIn = true; processEl.classList.add('in'); }
       if (p < .05 && processIn) { processIn = false; processEl.classList.remove('in'); }
     } else processEl.classList.add('in');

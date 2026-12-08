@@ -24,7 +24,8 @@
 <script src="assets/site.js" defer></script>
 <link rel="stylesheet" href="assets/depot.css">
 <link rel="stylesheet" href="assets/gallery.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+<link rel="modulepreload" href="assets/vendor/three/build/three.module.min.js">
 <script type="module">import('./assets/depot.js').catch(function(){var d=document.getElementById('depot');if(d)d.classList.add('nogl')})</script>
 </head>
 <body id="top">

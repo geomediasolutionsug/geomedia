@@ -114,8 +114,8 @@ footer a:hover{color:var(--white)}
 .cf-card.on .cf-grad{opacity:1}
 .cf-text{position:absolute;left:30px;right:30px;bottom:27px;z-index:3;pointer-events:none;opacity:0;transform:translateY(15px);transition:opacity 220ms ease,transform 300ms cubic-bezier(.22,1,.36,1)}
 .cf-card.on .cf-text{opacity:1;transform:none;transition:opacity 380ms ease 120ms,transform 520ms cubic-bezier(.22,1,.36,1) 80ms}
-.cf-label{display:block;margin-bottom:10px;font:400 10px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;opacity:.7}
-.cf-title{display:block;white-space:pre-line;font:700 clamp(31px,4vw,48px)/.9 var(--display);letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 5px 28px rgba(0,0,0,.5)}
+.cf-label{display:block;margin-bottom:10px;font:400 14px/1 var(--text);opacity:.8}
+.cf-title{display:block;white-space:pre-line;font:700 clamp(28px,3.4vw,42px)/1 var(--display);letter-spacing:-.03em;text-wrap:balance;text-shadow:0 4px 24px rgba(22,54,44,.45)}
 .cf-arrow{position:absolute;top:50%;z-index:1000;width:54px;height:54px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:99px;color:#000;background:rgba(255,255,255,.94);box-shadow:0 13px 35px rgba(0,0,0,.35);transform:translateY(-50%);cursor:pointer;transition:transform .22s ease,background-color .22s ease}
 .cf-arrow:hover{transform:translateY(-50%) scale(1.06);background:#fff}
 .cf-arrow:active{transform:translateY(-50%) scale(.96)}
@@ -152,7 +152,7 @@ footer a:hover{color:var(--white)}
 .ab-stack figure:nth-child(2){right:0;bottom:0;width:52%;height:62%;transform:rotate(5deg);border:8px solid #F4F4F4}
 .ab-stack .seal{position:absolute;left:52%;top:6%;z-index:2;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:14px;
   background:linear-gradient(160deg,#16362C,#16362C);color:#F4F4F4;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
-.about .k{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#232323}
+
 .about h2{margin:0;font-weight:600;font-size:clamp(34px,3.8vw,56px);line-height:1.04;letter-spacing:-.02em;color:#000000}
 .about p{margin:20px 0 0;max-width:46ch;font-size:16px;line-height:1.75;color:rgba(0,0,0,.78)}
 .vals{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 34px}
@@ -196,10 +196,12 @@ footer a:hover{color:var(--white)}
 .voices5{background:#FFFFFF;color:#232323;padding:clamp(72px,10vw,140px) clamp(20px,4vw,64px) clamp(72px,11vw,150px)}
 .voices5 .vin{max-width:1280px;margin:0 auto}
 .voices5 h2{margin:0 0 clamp(32px,4vw,56px);font:700 clamp(38px,5.4vw,80px)/1 var(--display);letter-spacing:-.035em}
-.quotes5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.quote5{margin:0;display:flex;flex-direction:column;gap:28px;padding:30px;border-radius:24px;background:#16362C;color:#F4F4F4}
-.quote5 blockquote{margin:0;font:500 clamp(19px,1.6vw,23px)/1.4 var(--display);letter-spacing:-.02em}
-.quote5 figcaption{margin-top:auto;padding-top:18px;border-top:1px solid #EB9922;font:400 10.5px/1.5 var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,244,244,.74)}
+.quotes5{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px) clamp(28px,5vw,72px);align-items:start}
+.quote5{margin:0;display:flex;flex-direction:column;gap:18px;padding-top:22px;border-top:2px solid #EB9922;color:#232323}
+.quote5:first-child{grid-row:span 2;color:#16362C}
+.quote5:first-child blockquote{font-size:clamp(30px,3.6vw,52px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.quote5 blockquote{margin:0;font:500 clamp(19px,1.6vw,23px)/1.35 var(--display);letter-spacing:-.015em;text-wrap:pretty}
+.quote5 figcaption{font:400 15px/1.5 var(--text);color:rgba(35,35,35,.7)}
 .close5wrap{background:#FFFFFF;padding:0 clamp(20px,4vw,64px) clamp(20px,4vw,64px)}
 .close5{padding:clamp(64px,10vw,140px) clamp(20px,4vw,64px);border-radius:32px;background:#16362C;color:#F4F4F4;text-align:center}
 .close5 h2{margin:0 auto;max-width:14ch;font:700 clamp(40px,6vw,92px)/1 var(--display);letter-spacing:-.04em;text-wrap:balance}
@@ -208,7 +210,7 @@ footer a:hover{color:var(--white)}
 .close5 .b5{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:99px;background:#F4F4F4;color:#16362C;font:400 16px var(--text);transition:transform .25s var(--ease)}
 .close5 .b5:hover{transform:translateY(-2px)} .close5 .b5 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .close5 .b5.g{background:transparent;color:#F4F4F4;border:1px solid rgba(244,244,244,.3)}
-@media (max-width:900px){.quotes5{grid-template-columns:1fr}}
+@media (max-width:900px){.quotes5{grid-template-columns:1fr}.quote5:first-child{grid-row:auto}}
 
 /* ---------- footer ---------- */
 .sf{background:#232323;color:#F4F4F4;padding:clamp(56px,8vw,110px) clamp(20px,4vw,64px) 28px;border-top:1px solid rgba(244,244,244,.12)}
@@ -258,6 +260,20 @@ footer a:hover{color:var(--white)}
 .pr-note .pr-panel{background:#F4F4F4;border-color:rgba(22,54,44,.12)}
 .pr-note.gold,.pr-note.clay,.pr-note.sage{--ink:#EB9922}
 .pr-note .pr-pin{color:#EB9922}
+/* services: a plain index, the names do the work */
+.svx{background:#FFFFFF;color:#232323;padding:clamp(72px,9vw,128px) max(20px,6vw)}
+.svx-in{max-width:1180px;margin:0 auto}
+.svx h2{margin:0 0 clamp(28px,4vw,48px);max-width:16ch;font:700 clamp(36px,4.6vw,64px)/1.02 var(--display);letter-spacing:-.035em;color:#16362C;text-wrap:balance}
+.svx-list{margin:0;padding:0;list-style:none;border-top:1px solid rgba(22,54,44,.16)}
+.svx-list li{border-bottom:1px solid rgba(22,54,44,.16)}
+.svx-list a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 28px;gap:24px;align-items:center;padding:clamp(18px,2.4vw,30px) 0;transition:color .3s var(--ease)}
+.svx-n{font:600 clamp(28px,3.6vw,50px)/1.05 var(--display);letter-spacing:-.03em;color:#16362C;transition:transform .45s var(--ease)}
+.svx-d{max-width:38ch;font-size:16px;line-height:1.5;color:rgba(35,35,35,.72)}
+.svx-list svg{width:26px;height:26px;fill:none;stroke:#EB9922;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
+@media (hover:hover){.svx-list a:hover .svx-n{transform:translateX(10px)}.svx-list a:hover svg{transform:translateX(4px)}}
+.svx-list a:focus-visible{outline:2px solid #EB9922;outline-offset:4px}
+@media (max-width:700px){.svx-list a{grid-template-columns:1fr 24px;gap:6px 16px}.svx-d{grid-column:1;grid-row:2}.svx-list svg{grid-row:1 / span 2;grid-column:2}}
+::selection{background:#EB9922;color:#232323}
 </style>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/glass-nav.css">
@@ -317,61 +333,44 @@ footer a:hover{color:var(--white)}
   <div class="tl-spacer"></div>
 </section>
 
-  <section class="band" data-tone="dark" aria-label="How we work">
-    <div class="panel">
-      <div class="feat">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="5"/><path d="M44 20l10-10M50 10h4v4"/></svg>
-        <h3>Planned</h3><p>A call, a shot list and a quote in one working day.</p>
-      </div>
-      <div class="feat">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="22" width="36" height="26" rx="4"/><path d="M46 30l10-6v20l-10-6"/><circle cx="22" cy="16" r="5"/><circle cx="36" cy="16" r="5"/></svg>
-        <h3>Shot</h3><p>Crew, kit and the backup kit, early. You only see the calm.</p>
-      </div>
-      <div class="feat">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50L40 24"/><path d="M40 24l6-12 6 6-12 6z"/><path d="M14 50c-4 0-6 3-6 6 4 0 9-1 9-5"/></svg>
-        <h3>Crafted</h3><p>Edits, grades and graphics with two review rounds.</p>
-      </div>
-      <div class="feat">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M32 32V16M32 32l14 8M32 32l-14 8"/></svg>
-        <h3>Everywhere</h3><p>Sized for social, web, print and broadcast, the same week.</p>
-      </div>
-    </div>
-  </section>
+  
 
-  <section class="tiles" aria-labelledby="svc-h">
-    <h2 id="svc-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Services</h2>
-    <div class="grid">
-      <a class="tile t-green" href="services.html"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.8 2.8M15.2 15.2L18 18M6 18l2.8-2.8M15.2 8.8L18 6"/></svg></span><h3>Photography</h3><p>The only part of the event that outlives the catering.</p></a>
-      <a class="tile t-brown" href="services.html"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg></span><h3>Filmmaking</h3><p>A report gets skimmed. A three-minute film gets forwarded.</p></a>
-      <a class="tile t-clay" href="services.html"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-3-6-6-6-9a6 6 0 0 1 12 0c0 3-2 6-6 9z"/><path d="M12 21V9M12 13l-3-3M12 15l3-3"/></svg></span><h3>Content creation</h3><p>Posting once is a whisper. Every week is a reputation.</p></a>
-      <a class="tile t-dark" href="services.html"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg></span><h3>Livestreaming</h3><p>An audience forgives a slow speaker, never a frozen screen.</p></a>
-      <a class="tile t-tan" href="services.html"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h9"/></svg></span><h3>Web &amp; graphic design</h3><p>Consistency looks expensive. One look across page, poster and film.</p></a>
+  <section class="svx" aria-labelledby="svc-h">
+    <div class="svx-in">
+      <h2 id="svc-h">Five ways to be taken seriously.</h2>
+      <ul class="svx-list">
+        <li><a href="services.html#photography"><span class="svx-n">Photography</span><span class="svx-d">The only part of the event that outlives the catering.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="services.html#filmmaking"><span class="svx-n">Filmmaking</span><span class="svx-d">A report gets skimmed. A three-minute film gets forwarded.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="services.html#content"><span class="svx-n">Content creation</span><span class="svx-d">Posting once is a whisper. Every week is a reputation.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="services.html#livestreaming"><span class="svx-n">Livestreaming</span><span class="svx-d">An audience forgives a slow speaker, never a frozen screen.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="services.html#design"><span class="svx-n">Web &amp; graphic design</span><span class="svx-d">Consistency looks expensive. One look across page, poster and film.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
     </div>
   </section>
 
 
 <section class="cflow" id="cflow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects">
   <div class="cf-stage">
-    <button type="button" class="cf-card" data-i="0" aria-label="Show Silent Geometry"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1600&q=88" alt="Minimal contemporary house" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 01</span><span class="cf-title">Silent
-Geometry</span></span></button>
-    <button type="button" class="cf-card" data-i="1" aria-label="Show Blue Interval"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=88" alt="Modern glass building against the sky" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 02</span><span class="cf-title">Blue
-Interval</span></span></button>
-    <button type="button" class="cf-card" data-i="2" aria-label="Show Warm Horizons"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=88" alt="Warm contemporary residence" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 03</span><span class="cf-title">Warm
-Horizons</span></span></button>
-    <button type="button" class="cf-card" data-i="3" aria-label="Show Living Grid"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=88" alt="Open modern workspace" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 04</span><span class="cf-title">Living
-Grid</span></span></button>
-    <button type="button" class="cf-card" data-i="4" aria-label="Show Concrete Rhythm"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1600&q=88" alt="Geometric concrete building" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 05</span><span class="cf-title">Concrete
-Rhythm</span></span></button>
-    <button type="button" class="cf-card" data-i="5" aria-label="Show Parallel Light"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=88" alt="Repeating architectural facade" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 06</span><span class="cf-title">Parallel
-Light</span></span></button>
-    <button type="button" class="cf-card" data-i="6" aria-label="Show Open Circuit"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=88" alt="Modern high-rise architecture" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 07</span><span class="cf-title">Open
-Circuit</span></span></button>
-    <button type="button" class="cf-card" data-i="7" aria-label="Show Night Structure"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1600&q=88" alt="City architecture at night" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 08</span><span class="cf-title">Night
-Structure</span></span></button>
+    <button type="button" class="cf-card" data-i="0" aria-label="Show A cultural day, filmed"><img src="assets/img/photo-f182219186-960.webp" alt="Children in orange bark-cloth dresses perform on an outdoor stage" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Film</span><span class="cf-title">A cultural day,
+filmed</span></span></button>
+    <button type="button" class="cf-card" data-i="1" aria-label="Show Field stories on Lake Victoria"><img src="assets/img/photo-f107307775-960.webp" alt="Fishing boats pulled up on a sandy shore of Lake Victoria under grey cloud" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Film</span><span class="cf-title">Field stories on
+Lake Victoria</span></span></button>
+    <button type="button" class="cf-card" data-i="2" aria-label="Show Events that outlive the catering"><img src="assets/img/photo-f63286416-960.webp" alt="A photographer shoots a line of women in matching dresses at an evening celebration" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Photography</span><span class="cf-title">Events that outlive
+the catering</span></span></button>
+    <button type="button" class="cf-card" data-i="3" aria-label="Show Two days, no drops"><img src="assets/img/photo-f24890804-960.webp" alt="A production team watches a wall of camera monitors in a control room" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Livestream</span><span class="cf-title">Two days,
+no drops</span></span></button>
+    <button type="button" class="cf-card" data-i="4" aria-label="Show The whole hall, in one move"><img src="assets/img/photo-f147886481-960.webp" alt="A camera operator on a gimbal films a full conference hall from the aisle" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Conference</span><span class="cf-title">The whole hall,
+in one move</span></span></button>
+    <button type="button" class="cf-card" data-i="5" aria-label="Show Stories for the classroom"><img src="assets/img/photo-f38608680-960.webp" alt="Schoolchildren in orange uniforms look through new English textbooks" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Content</span><span class="cf-title">Stories for
+the classroom</span></span></button>
+    <button type="button" class="cf-card" data-i="6" aria-label="Show Campaign shirts and banners"><img src="assets/img/photo-f115251071-960.webp" alt="A printer lifts a screen off a yellow T-shirt beside a heat press" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Print</span><span class="cf-title">Campaign shirts
+and banners</span></span></button>
+    <button type="button" class="cf-card" data-i="7" aria-label="Show Crew on the road"><img src="assets/img/photo-f64430123-960.webp" alt="A film crew sets up a camera on location" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">On location</span><span class="cf-title">Crew on
+the road</span></span></button>
   </div>
   <button type="button" class="cf-arrow l" id="cfPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
   <button type="button" class="cf-arrow r" id="cfNext" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-  <div class="cf-count" aria-hidden="true"><span id="cfNow">01</span><span class="cf-line"><i id="cfBar"></i></span><span>08</span></div>
+  
 </section>
 
   <section class="about" aria-labelledby="about-h">
@@ -382,7 +381,7 @@ Structure</span></span></button>
         <div class="seal">One crew<br>Kampala</div>
       </div>
       <div>
-        <p class="k">About Geo Media</p>
+        
         <h2 id="about-h">One crew. Every frame.</h2>
         <p>Most good organisations are badly photographed. We plan, shoot, stream and design under one roof, so nothing gets lost between suppliers and every piece looks like it came from the same idea.</p>
         <div class="vals"><span>Planned first</span><span>Consent always</span><span>Backup kit, always</span><span>Delivered that week</span></div>
@@ -452,7 +451,7 @@ Structure</span></span></button>
   var cards = [].slice.call(root.querySelectorAll('.cf-card')), N = cards.length;
   var DUR = 560, DELAY = 2400, pos = 0, active = 0, W = 1100, paused = false, offscreen = false, startX = null, noClick = false, prevRel = [];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var now = document.getElementById('cfNow'), bar = document.getElementById('cfBar');
+  
   root.style.setProperty('--dur', DUR + 'ms');
   var clamp = function (v, lo, hi) { return Math.min(Math.max(v, lo), hi); };
   var wrap = function (v) { return ((v % N) + N) % N; };
@@ -480,7 +479,7 @@ Structure</span></span></button>
       if (jump) { void c.offsetWidth; c.style.transition = ''; }
       prevRel[i] = rel;
     });
-    now.textContent = String(active + 1).padStart(2, '0'); bar.style.transform = 'scaleX(' + (active + 1) / N + ')';
+    
   }
   function go(step) { pos += step; active = wrap(pos); layout(); }
   function toIndex(i) {

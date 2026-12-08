@@ -1,0 +1,75 @@
+/* Work: category index (work.html) and category galleries (work-*.html). */
+
+/* ---------- category index on work.html ---------- */
+.cats{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,3.4vw,48px) clamp(14px,2vw,24px);margin-top:clamp(32px,4.6vw,60px)}
+.cat{grid-column:span 6;display:flex;flex-direction:column;gap:16px}
+.cat .ci{position:relative;overflow:hidden;border-radius:28px;background:#DCE5E0;aspect-ratio:3/2}
+.cat .ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform 1s var(--ease)}
+.cat .cx{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 4px}
+.cat h3{font-weight:600;font-size:clamp(26px,2.6vw,38px);line-height:1;letter-spacing:-.035em}
+.cat p{margin:8px 0 0;font-size:15px;color:rgba(35,35,35,.7);max-width:38ch}
+.cat .go{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(22,54,44,.2);color:var(--green);transition:background .35s var(--ease),color .35s,border-color .35s,transform .35s var(--ease)}
+.cat .go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cat:focus-visible{outline:2px solid var(--orange);outline-offset:6px;border-radius:30px}
+@media (hover:hover){
+  .cat:hover .ci img{transform:scale(1.04)}
+  .cat:hover .go{background:var(--orange);border-color:var(--orange);color:#232323;transform:rotate(-45deg)}
+}
+.cat:active .ci{transform:scale(.99)}
+@media (max-width:820px){.cat{grid-column:1/-1}}
+
+/* ---------- category page header ---------- */
+.ghero{padding:clamp(120px,15vw,190px) var(--pad) clamp(36px,5vw,64px);background:var(--bg)}
+.ghero .wrap{display:grid;grid-template-columns:1.35fr 1fr;align-items:end;gap:28px 56px}
+.ghero h1{font-weight:700;font-size:clamp(58px,10.5vw,150px);line-height:.92;letter-spacing:-.04em;color:var(--green)}
+.ghero .gside p{margin:0;max-width:40ch;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:rgba(35,35,35,.8)}
+.ghero .gmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:22px;font-size:15px;color:rgba(35,35,35,.62)}
+.ghero .back{display:inline-flex;align-items:center;gap:8px;color:var(--green)}
+.ghero .back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.ghero .back:hover svg{transform:translateX(-3px)}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,3.6vw,44px)}
+.gtabs a{padding:9px 16px;border-radius:99px;border:1px solid rgba(22,54,44,.18);font-size:14px;color:var(--green);transition:background .25s,color .25s,border-color .25s}
+.gtabs a:hover{border-color:var(--green)}
+.gtabs a[aria-current]{background:var(--green);border-color:var(--green);color:#F4F4F4}
+@media (max-width:820px){.ghero .wrap{grid-template-columns:1fr}}
+
+/* ---------- justified grid: every photo keeps its own shape ----------
+   Each tile grows in proportion to its aspect ratio (--r = width / height),
+   so a row fills the width and every tile in it ends up the same height.
+   Portraits stay portrait, landscapes stay landscape, nothing is cropped. */
+.gal{padding:0 var(--pad) clamp(64px,8vw,120px);background:var(--bg)}
+.jg{--h:clamp(170px,27vw,400px);display:flex;flex-wrap:wrap;gap:clamp(8px,1.1vw,14px);max-width:1400px;margin:0 auto}
+.jg::after{content:"";flex:999 1 0}
+.jg a{position:relative;display:block;flex:var(--r) 1 calc(var(--r) * var(--h));aspect-ratio:var(--r);overflow:hidden;border-radius:16px;background:#DCE5E0}
+.jg img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),opacity .6s}
+.jg a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@media (hover:hover){.jg a:hover img{transform:scale(1.035)}}
+@media (max-width:620px){.jg{--h:112px}.jg a{border-radius:12px}}
+.gal .note{max-width:1400px;margin:28px auto 0;font-size:14px;color:rgba(35,35,35,.6)}
+.gal .note a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+
+/* next category */
+.gnext{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1400px;margin:clamp(48px,7vw,96px) auto 0;padding-top:28px;border-top:1px solid rgba(22,54,44,.15);color:var(--green)}
+.gnext span{display:block;font-size:15px;color:rgba(35,35,35,.6);margin-bottom:6px}
+.gnext b{font:700 clamp(36px,6vw,84px)/.95 var(--display);letter-spacing:-.04em}
+.gnext svg{flex:none;width:clamp(40px,5vw,64px);height:auto;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}
+.gnext:hover svg{transform:translateX(8px)}
+.gnext:hover b{color:var(--orange)}
+
+/* ---------- lightbox ---------- */
+.lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,20,16,.95);color:#F4F4F4}
+.lb::backdrop{background:transparent}
+.lb[open]{display:grid;grid-template-rows:1fr auto;animation:lbIn .3s var(--ease)}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+.lb figure{margin:0;display:grid;place-items:center;min-height:0;padding:64px clamp(12px,7vw,96px) 0}
+.lb img{max-width:100%;max-height:calc(100dvh - 150px);width:auto;height:auto;border-radius:10px;object-fit:contain}
+.lb figcaption{padding:18px 20px 26px;text-align:center;font-size:15px;color:rgba(244,244,244,.75)}
+.lb button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:rgba(244,244,244,.1);color:#F4F4F4;cursor:pointer;transition:background .2s}
+.lb button:hover{background:rgba(244,244,244,.22)}
+.lb button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.lb button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lb .x{top:16px;right:16px}
+.lb .pv,.lb .nx{top:50%;transform:translateY(-50%)}
+.lb .pv{left:clamp(8px,2vw,24px)} .lb .nx{right:clamp(8px,2vw,24px)}
+@media (max-width:620px){.lb .pv,.lb .nx{top:auto;bottom:14px;transform:none}.lb figcaption{padding-bottom:76px}}
+@media (prefers-reduced-motion:reduce){.lb[open]{animation:none}.jg img,.cat .ci img{transition:none}}

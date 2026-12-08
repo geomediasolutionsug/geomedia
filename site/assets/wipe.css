@@ -8,7 +8,7 @@
 .wipe-front h1 span{color:#EB9922}
 .wipe-back h2{width:min(95%,1300px);font-size:clamp(1.9rem,4.6vw,5.4rem);letter-spacing:-.035em}
 .wipe-back h2 em{font-style:normal;color:#EB9922}
-.wipe-hint{position:absolute;z-index:3;left:0;right:0;top:calc(14px + 54px + 28px);text-align:center;color:rgba(244,244,244,.7);font:400 12px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;pointer-events:none;transition:opacity .6s}
+.wipe-hint{position:absolute;z-index:3;left:0;right:0;top:calc(14px + 54px + 28px);text-align:center;color:rgba(244,244,244,.7);font:400 15px/1 var(--text);pointer-events:none;transition:opacity .6s}
 .wipe.moved .wipe-hint{opacity:0}
 .wipe-svg{position:absolute;inset:0;pointer-events:none}
 .wipe-cta{position:absolute;z-index:3;right:clamp(16px,3vw,40px);top:calc(14px + 54px + 22px);display:none}

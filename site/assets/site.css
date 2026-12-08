@@ -130,7 +130,7 @@ h2.big{font-weight:700;font-size:clamp(34px,4.6vw,64px);line-height:1.02;letter-
 .work .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:#DCE5E0}
 .work.wide .im{aspect-ratio:16/9}
 .work .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
-.work .tag{position:absolute;left:16px;top:16px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.9);color:var(--green);font:400 11px/1 var(--text);letter-spacing:.14em;text-transform:uppercase}
+.work .tag{display:block;margin:0 0 6px;font:400 14px/1.3 var(--text);color:rgba(22,54,44,.7)}
 .work .tx{padding:22px 24px 26px}
 .work h3{font-weight:600;font-size:22px;line-height:1.12;margin:0 0 8px}
 .work p{margin:0;font-size:15px;color:rgba(35,35,35,.76)}
@@ -191,7 +191,7 @@ h2.big{font-weight:700;font-size:clamp(34px,4.6vw,64px);line-height:1.02;letter-
 /* ---------- legal pages ---------- */
 .legal{display:grid;grid-template-columns:230px 1fr;gap:clamp(28px,6vw,90px);align-items:start}
 .toc{position:sticky;top:96px;display:grid;gap:4px;padding:6px 0;font-size:14px}
-.toc b{margin-bottom:8px;font:400 11px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:rgba(22,54,44,.6)}
+.toc b{margin-bottom:8px;font:600 14px/1.2 var(--text);color:rgba(22,54,44,.75)}
 .toc a{padding:7px 12px;border-left:2px solid rgba(22,54,44,.14);color:rgba(35,35,35,.75)}
 .toc a:hover{border-color:var(--orange);color:var(--green)}
 .prose{max-width:70ch}
@@ -234,3 +234,9 @@ h2.big{font-weight:700;font-size:clamp(34px,4.6vw,64px);line-height:1.02;letter-
 .chero p{color:var(--ink);opacity:.72}
 .chero .go{background:var(--orange);border-color:var(--orange);color:#000;font-weight:400}
 .chero .go:hover{background:var(--green);border-color:var(--green);color:#fff}
+
+/* numbered steps read as a route, not a row of identical cards */
+.cards4 .card{background:none;border:0;border-top:2px solid rgba(22,54,44,.18);border-radius:0;box-shadow:none;padding:22px 4px 0}
+.cards4 .card .no{color:var(--orange)}
+.green .cards4 .card,.sec.green .cards4 .card{border-top-color:rgba(244,244,244,.25)}
+::selection{background:var(--orange);color:#232323}

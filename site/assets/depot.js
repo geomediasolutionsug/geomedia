@@ -19,19 +19,19 @@ const T = 4, F = 7;
 
 const DEFS = [
   { id: 'photo', label: 'PHOTO', color: '#F4F4F4', ink: '#16362C', size: 'std', pos: [352, 575, 34], rot: [.22, -.52, .27],
-    eb: 'Photography', title: 'Pictures that *last.*', text: 'Events, portraits and field stories. Selects within 48 hours, edited to one look.', chips: ['Events', 'Portraits', 'Field stories'], go: ['See photography', 'services.html#photography'] },
+    eb: '01 / PHOTOGRAPHY', title: 'Pictures that *last.*', text: 'Events, portraits and field stories. Selects within 48 hours, edited to one look.', chips: ['Events', 'Portraits', 'Field stories'], go: ['See photography', 'services.html#photography'] },
   { id: 'work', label: 'THE / WORK', color: '#232323', ink: '#FFFFFF', size: 'hero', pos: [676, 620, 0], rot: [.14, .06, 0],
-    eb: 'The work', title: 'Selected *work.*', chips: ['Cultural day', 'Lake Victoria', 'Livestream', 'Campaign print'], go: ['Scroll to the projects', '#projects'] },
+    eb: '02 / THE WORK', title: 'Selected *work.*', chips: ['Cultural day', 'Lake Victoria', 'Livestream', 'Campaign print'], go: ['Scroll to the projects', '#projects'] },
   { id: 'about', label: 'ABOUT / US', color: '#EB9922', ink: '#232323', size: 'cube', pos: [560, 500, -6], rot: [.16, .20, 0],
-    eb: 'About us', title: 'One crew. *Every frame.*', text: 'We plan, shoot, stream and design under one roof, so every piece looks like one idea.', go: ['About the studio', 'about.html'] },
+    eb: '03 / ABOUT US', title: 'One crew. *Every frame.*', text: 'We plan, shoot, stream and design under one roof, so every piece looks like one idea.', go: ['About the studio', 'about.html'] },
   { id: 'live', label: 'LIVE', color: '#9DB8AB', ink: '#16362C', size: 'cube', pos: [556, 410, -14], rot: [.18, .14, 0],
-    eb: 'Livestreaming', title: 'Streams that *hold.*', text: 'Multi-camera streams with a backup for the backup, and a recording afterwards.', go: ['See livestreaming', 'services.html#livestreaming'] },
+    eb: '04 / LIVESTREAMING', title: 'Streams that *hold.*', text: 'Multi-camera streams with a backup for the backup, and a recording afterwards.', go: ['See livestreaming', 'services.html#livestreaming'] },
   { id: 'hello', label: 'SAY / HELLO', color: '#9DB8AB', ink: '#16362C', size: 'std', pos: [792, 474, -40], rot: [.24, -.20, -.40],
-    eb: 'Say hello', title: 'Got a *story?*', text: 'Send us a brief, a half-formed idea, or just say hi. We reply within one working day.', go: ['Start a project', 'contact.html'] },
+    eb: '07 / SAY HELLO', title: 'Got a *story?*', text: 'Send us a brief, a half-formed idea, or just say hi. We reply within one working day.', go: ['Start a project', 'contact.html'] },
   { id: 'make', label: 'WHAT / WE DO', color: '#121212', ink: '#FFFFFF', size: 'std', pos: [1000, 592, 28], rot: [.22, -.40, -.40],
-    eb: 'What we do', title: 'What we *make.*', chips: ['Photography', 'Film', 'Content', 'Livestreaming', 'Design'], go: ['All services', 'services.html'] },
+    eb: '05 / WHAT WE DO', title: 'What we *make.*', chips: ['Photography', 'Film', 'Content', 'Livestreaming', 'Design'], go: ['All services', 'services.html'] },
   { id: 'film', label: 'FILM', color: '#EB9922', ink: '#232323', size: 'std', pos: [1196, 616, 120], rot: [.20, -.28, -.32],
-    eb: 'Filmmaking', title: 'Films people *forward.*', text: 'Story-led films for campaigns and programmes, cut with two review rounds.', go: ['See filmmaking', 'services.html#filmmaking'] }
+    eb: '06 / FILMMAKING', title: 'Films people *forward.*', text: 'Story-led films for campaigns and programmes, cut with two review rounds.', go: ['See filmmaking', 'services.html#filmmaking'] }
 ];
 /* when a container is hoisted, the ones resting on it settle */
 const DROPS = {
@@ -421,7 +421,7 @@ async function boot() {
 
   // entrance
   if (!RM) {
-    [wordEl.parentElement, pill, eyebrow].filter(Boolean).forEach((el, i) => {
+    [wordEl.parentElement, pill, eyebrow].forEach((el, i) => {
       el.animate(i === 0 ? [{ opacity: 0, transform: 'translateY(18%)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
         { duration: i === 0 ? 1100 : 850, delay: 120 + i * 70, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
     });

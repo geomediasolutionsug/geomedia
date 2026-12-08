@@ -13,7 +13,7 @@
 .dcard>*{opacity:0;transform:translateY(calc(var(--c,1)*10px));transition:opacity .28s ease-out,transform .38s cubic-bezier(.22,1,.36,1)}
 .dcard.on>*{opacity:1;transform:none}
 .dcard.on>:nth-child(2){transition-delay:.06s}.dcard.on>:nth-child(3){transition-delay:.12s}.dcard.on>:nth-child(4){transition-delay:.18s}
-.dcard .eb{font:400 max(13px,calc(var(--c,1)*15px))/1.2 var(--text);color:rgba(255,255,255,.85)}
+.dcard .eb{font:700 max(11px,calc(var(--c,1)*12px))/1.2 var(--text);letter-spacing:.24em;text-transform:uppercase;color:#fff}
 .dcard h2{margin:calc(var(--c,1)*12px) 0 0;font:700 max(18px,calc(var(--c,1)*40px))/1.05 var(--display);letter-spacing:-.035em;color:#fff;text-wrap:balance}
 .dcard h2 em{font-style:normal;color:#EB9922}
 .dcard p{margin:calc(var(--c,1)*10px) 0 0;max-width:calc(var(--c,1)*440px);font:400 max(11px,calc(var(--c,1)*16px))/1.5 var(--text);color:rgba(255,255,255,.88)}

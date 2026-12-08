@@ -12,9 +12,10 @@ Redirect 301 /studio.html /services.html
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^editor\. [NC]
   RewriteRule ^$ /editor/ [R=302,L]
+  RewriteCond %{HTTP_HOST} ^editor\. [NC]
+  RewriteRule ^ - [E=GM_EDITOR_HOST:1]
 </IfModule>
 <IfModule mod_headers.c>
-  <If "%{HTTP_HOST} =~ /^editor\./i">
-    Header set X-Robots-Tag "noindex, nofollow"
-  </If>
+  Header set X-Robots-Tag "noindex, nofollow" env=GM_EDITOR_HOST
+  Header set X-Robots-Tag "noindex, nofollow" env=REDIRECT_GM_EDITOR_HOST
 </IfModule>

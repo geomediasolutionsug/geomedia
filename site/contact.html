@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/live-edit.js"></script>
 <title>Contact · Geo Media Solutions</title>
 <meta name="description" content="Tell us what you need. We reply within one working day by email or WhatsApp. Photography, film, livestreams and design in Kampala.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -25,51 +26,51 @@
 
 </head>
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-e="top.a1">Skip to content</a>
 <header class="nav">
-  <a class="logo" href="index.html" aria-label="Geo Media Solutions, home"><img class="lg" src="assets/brand/logo-compact-green.svg" alt="" height="34"><img class="lw" src="assets/brand/logo-compact-white.svg" alt="" height="34"></a>
-  <nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="contact.html" aria-current="page">Contact</a></nav>
-  <a class="pillbtn" href="contact.html">Book a shoot<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  <a class="logo" href="index.html" aria-label="Geo Media Solutions, home" data-e="@nav.a1"><img class="lg" src="assets/brand/logo-compact-green.svg" alt="" height="34" data-e="@nav.img1"><img class="lw" src="assets/brand/logo-compact-white.svg" alt="" height="34" data-e="@nav.img2"></a>
+  <nav class="links" aria-label="Main"><a href="index.html" data-e="@nav.a2">Home</a><a href="about.html" data-e="@nav.a3">About</a><a href="work.html" data-e="@nav.a4">Work</a><a href="services.html" data-e="@nav.a5">Services</a><a href="contact.html" aria-current="page" data-e="@nav.a6">Contact</a></nav>
+  <a class="pillbtn" href="contact.html" data-e="@nav.a7">Book a shoot<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   <button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Menu"><span></span><span></span></button>
 </header>
-<div class="mpanel" id="mpanel"><a href="index.html">Home</a><a href="about.html">About</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="contact.html" aria-current="page">Contact</a><div class="mp-sub"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
+<div class="mpanel" id="mpanel"><a href="index.html" data-e="@menu.a1">Home</a><a href="about.html" data-e="@menu.a2">About</a><a href="work.html" data-e="@menu.a3">Work</a><a href="services.html" data-e="@menu.a4">Services</a><a href="contact.html" aria-current="page" data-e="@menu.a5">Contact</a><div class="mp-sub"><a href="privacy.html" data-e="@menu.a6">Privacy</a><a href="terms.html" data-e="@menu.a7">Terms</a></div></div>
 <main id="main">
 
 <section class="chero" aria-labelledby="chero-h">
   <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" data-bg src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_215831_c6a8989c-d716-4d8d-8745-e972a2eec711.mp4"></video>
   <div class="chero-in"><div class="chero-box">
-    <a class="badge" href="mailto:hello@geomedia.example">Kampala, Uganda &middot; hello@geomedia.example <span class="arr" aria-hidden="true">&rarr;</span></a>
-    <h1 id="chero-h">Say <em>hello</em>, and we shall say hi back in less than 24 hours.</h1>
-    <p>Tell us what you need. No sales call unless you want one.</p>
-    <a class="go" href="#enquiry-sec">Say hello <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <a class="badge" href="mailto:hello@geomedia.example" data-e="chero.a1">Kampala, Uganda &middot; hello@geomedia.example <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <h1 id="chero-h" data-e="chero.h1">Say <em>hello</em>, and we shall say hi back in less than 24 hours.</h1>
+    <p data-e="chero.p1">Tell us what you need. No sales call unless you want one.</p>
+    <a class="go" href="#enquiry-sec" data-e="chero.a2">Say hello <span class="arr" aria-hidden="true">&rarr;</span></a>
   </div></div>
 </section>
 <section class="sec white" id="enquiry-sec"><div class="wrap cgrid">
   <div class="formcard rv">
-    <h2>Start a project</h2><p>The more you tell us, the better the first plan.</p>
+    <h2 data-e="enquiry-sec.h1">Start a project</h2><p data-e="enquiry-sec.p1">The more you tell us, the better the first plan.</p>
     <form id="enquiry" novalidate data-endpoint="" data-mail="hello@geomedia.example" data-sent="Thank you. Your project request is in, and we reply within one working day.">
       <div class="frow">
-        <div class="field"><label for="f-name">Name or organisation</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err"><p class="err" id="f-name-err" hidden>Write your name or your organisation's.</p></div>
-        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err"><p class="err" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+        <div class="field"><label for="f-name" data-e="enquiry-sec.t1">Name or organisation</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err"><p class="err" id="f-name-err" hidden data-e="enquiry-sec.p2">Write your name or your organisation's.</p></div>
+        <div class="field"><label for="f-email" data-e="enquiry-sec.t2">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err"><p class="err" id="f-email-err" hidden data-e="enquiry-sec.p3">Write an email address with an @, like name@example.com.</p></div>
       </div>
       <div class="frow">
-        <div class="field"><label for="f-service">Service</label><select id="f-service" name="service" required aria-describedby="f-service-err"><option value="">Choose one</option><option>Photography</option><option>Filmmaking</option><option>Content creation</option><option>Livestreaming</option><option>Web &amp; graphic design</option><option>Not sure yet</option></select><p class="err" id="f-service-err" hidden>Choose the service closest to your project.</p></div>
-        <div class="field"><label for="f-wa">WhatsApp <small>(optional)</small></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+256 …"></div>
+        <div class="field"><label for="f-service" data-e="enquiry-sec.t3">Service</label><select id="f-service" name="service" required aria-describedby="f-service-err"><option value="">Choose one</option><option>Photography</option><option>Filmmaking</option><option>Content creation</option><option>Livestreaming</option><option>Web &amp; graphic design</option><option>Not sure yet</option></select><p class="err" id="f-service-err" hidden data-e="enquiry-sec.p4">Choose the service closest to your project.</p></div>
+        <div class="field"><label for="f-wa" data-e="enquiry-sec.t4">WhatsApp <small>(optional)</small></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+256 …"></div>
       </div>
-      <div class="field"><label for="f-date">When do you need it? <small>(optional)</small></label><input id="f-date" name="date" type="text" placeholder="A date, a month or &ldquo;as soon as possible&rdquo;"></div>
-      <div class="field"><label for="f-brief">The project</label><textarea id="f-brief" name="brief" required aria-describedby="f-brief-err" placeholder="What is it, where, and who do you need to convince?"></textarea><p class="err" id="f-brief-err" hidden>Write a line or two about what you need.</p></div>
+      <div class="field"><label for="f-date" data-e="enquiry-sec.t5">When do you need it? <small>(optional)</small></label><input id="f-date" name="date" type="text" placeholder="A date, a month or &ldquo;as soon as possible&rdquo;"></div>
+      <div class="field"><label for="f-brief" data-e="enquiry-sec.t6">The project</label><textarea id="f-brief" name="brief" required aria-describedby="f-brief-err" placeholder="What is it, where, and who do you need to convince?"></textarea><p class="err" id="f-brief-err" hidden data-e="enquiry-sec.p5">Write a line or two about what you need.</p></div>
       <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-      <label class="consent"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err"><span>I agree that Geo Media Solutions may use these details to reply to my enquiry, as described in the <a href="privacy.html">privacy policy</a>.</span></label>
-      <p class="err" id="f-consent-err" hidden style="margin:-12px 0 18px">Please tick the box so we can reply to you.</p>
-      <button class="btn" type="submit">Send enquiry<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <label class="consent"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err"><span>I agree that Geo Media Solutions may use these details to reply to my enquiry, as described in the <a href="privacy.html" data-e="enquiry-sec.a1">privacy policy</a>.</span></label>
+      <p class="err" id="f-consent-err" hidden style="margin:-12px 0 18px" data-e="enquiry-sec.p6">Please tick the box so we can reply to you.</p>
+      <button class="btn" type="submit" data-e="enquiry-sec.b1">Send enquiry<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="fstatus" role="status" aria-live="polite" data-status></p>
     </form>
   </div>
   <aside class="side">
-    <div class="card rv"><h3>Write or call</h3><p><a href="mailto:hello@geomedia.example">hello@geomedia.example</a></p><p>Kampala, Uganda</p></div>
-    <div class="card rv" style="--d:.07s"><h3>What happens next</h3>
-      <ol class="steps"><li><b>You send the brief</b>What, where, when, and who you need to convince.</li><li><b>We send a plan and a quote</b>Crew, days on location, delivery dates, and no surprises.</li><li><b>We shoot, stream and deliver</b>Edits in two review rounds, files in every size you need.</li></ol></div>
-    <div class="card rv" style="--d:.14s"><h3>Prefer to see first?</h3><p>Browse <a href="work.html">the work</a> or read about <a href="services.html">the services</a>, then come back when you are ready.</p></div>
+    <div class="card rv"><h3 data-e="enquiry-sec.h2">Write or call</h3><p><a href="mailto:hello@geomedia.example" data-e="enquiry-sec.a2">hello@geomedia.example</a></p><p data-e="enquiry-sec.p7">Kampala, Uganda</p></div>
+    <div class="card rv" style="--d:.07s"><h3 data-e="enquiry-sec.h3">What happens next</h3>
+      <ol class="steps"><li data-e="enquiry-sec.li1"><b>You send the brief</b>What, where, when, and who you need to convince.</li><li data-e="enquiry-sec.li2"><b>We send a plan and a quote</b>Crew, days on location, delivery dates, and no surprises.</li><li data-e="enquiry-sec.li3"><b>We shoot, stream and deliver</b>Edits in two review rounds, files in every size you need.</li></ol></div>
+    <div class="card rv" style="--d:.14s"><h3 data-e="enquiry-sec.h4">Prefer to see first?</h3><p>Browse <a href="work.html" data-e="enquiry-sec.a3">the work</a> or read about <a href="services.html" data-e="enquiry-sec.a4">the services</a>, then come back when you are ready.</p></div>
   </aside>
 </div></section>
 
@@ -77,19 +78,19 @@
 <footer class="sf" data-tone="dark">
   <div class="sf-in">
     <div class="sf-top">
-      <h2>Seen is <span>believed.</span></h2>
-      <a class="sf-cta" href="contact.html">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <h2 data-e="@footer.h1">Seen is <span>believed.</span></h2>
+      <a class="sf-cta" href="contact.html" data-e="@footer.a1">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="sf-cols">
       <div class="sf-brand">
-        <img src="assets/brand/logo-stacked-white.svg" alt="Geo Media Solutions" width="84" height="84">
-        <p>Photography, film, livestreams and design from one crew in Kampala.</p>
+        <img src="assets/brand/logo-stacked-white.svg" alt="Geo Media Solutions" width="84" height="84" data-e="@footer.img1">
+        <p data-e="@footer.p1">Photography, film, livestreams and design from one crew in Kampala.</p>
       </div>
-      <nav aria-label="Studio"><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li><li><a href="credits.html">Photo credits</a></li></ul></nav>
-      <nav aria-label="Services"><h3>Services</h3><ul><li><a href="services.html#photography">Photography</a></li><li><a href="services.html#filmmaking">Filmmaking</a></li><li><a href="services.html#content">Content creation</a></li><li><a href="services.html#livestreaming">Livestreaming</a></li><li><a href="services.html#design">Web &amp; graphic design</a></li></ul></nav>
-      <div><h3>Contact</h3><address><a href="mailto:hello@geomedia.example">hello@geomedia.example</a><span>Kampala, Uganda</span><a href="contact.html">Start a project</a></address></div>
+      <nav aria-label="Studio"><h3 data-e="@footer.h2">Studio</h3><ul><li><a href="about.html" data-e="@footer.a2">About</a></li><li><a href="work.html" data-e="@footer.a3">Work</a></li><li><a href="services.html" data-e="@footer.a4">Services</a></li><li><a href="contact.html" data-e="@footer.a5">Contact</a></li><li><a href="credits.html" data-e="@footer.a6">Photo credits</a></li></ul></nav>
+      <nav aria-label="Services"><h3 data-e="@footer.h3">Services</h3><ul><li><a href="services.html#photography" data-e="@footer.a7">Photography</a></li><li><a href="services.html#filmmaking" data-e="@footer.a8">Filmmaking</a></li><li><a href="services.html#content" data-e="@footer.a9">Content creation</a></li><li><a href="services.html#livestreaming" data-e="@footer.a10">Livestreaming</a></li><li><a href="services.html#design" data-e="@footer.a11">Web &amp; graphic design</a></li></ul></nav>
+      <div><h3 data-e="@footer.h4">Contact</h3><address><a href="mailto:hello@geomedia.example" data-e="@footer.a12">hello@geomedia.example</a><span data-e="@footer.t1">Kampala, Uganda</span><a href="contact.html" data-e="@footer.a13">Start a project</a></address></div>
     </div>
-    <div class="sf-base"><span>&copy; 2026 Geo Media Solutions, Kampala</span><span class="sf-legal"><a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a> &nbsp;·&nbsp; <a href="#top">Back to top</a></span></div>
+    <div class="sf-base"><span data-e="@footer.t2">&copy; 2026 Geo Media Solutions, Kampala</span><span class="sf-legal"><a href="privacy.html" data-e="@footer.a14">Privacy</a> &nbsp;·&nbsp; <a href="terms.html" data-e="@footer.a15">Terms</a> &nbsp;·&nbsp; <a href="#top" data-e="@footer.a16">Back to top</a></span></div>
   </div>
 </footer>
 </body>

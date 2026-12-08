@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-gm-editor>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website editor · Geo Media</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Questrial&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="editor.css">
+<script src="../assets/live-edit.js"></script>
+</head>
+<body>
+
+<section class="signin" id="signin" hidden>
+  <form class="signin__card" id="signin-form" novalidate>
+    <img src="../assets/brand/logo-mark-green.svg" alt="" width="44" height="44">
+    <h1>Website editor</h1>
+    <p class="muted">Sign in with your Geo Media editor account.</p>
+    <label>Email<input type="email" name="email" autocomplete="username" required></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+    <p class="signin__error" id="signin-error" role="alert" hidden></p>
+    <button class="btn btn--primary" type="submit">Sign in</button>
+    <p class="signin__setup" id="signin-setup" hidden>The editor isn't connected to Supabase yet. <button class="linkbtn" type="button" id="look-around">Look around without publishing</button></p>
+  </form>
+</section>
+
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <a class="side__brand" href="../index.html" target="_blank" rel="noopener"><img src="../assets/brand/logo-mark-white.svg" alt="" width="26" height="26"><span>Website editor</span></a>
+    <nav class="pages" id="pages" aria-label="Pages"></nav>
+    <div class="side__user"><span id="who"></span><button class="linkbtn" type="button" id="signout">Sign out</button></div>
+  </aside>
+
+  <main class="panel">
+    <header class="panel__head">
+      <div><p class="eyebrow" id="page-kind">Editing</p><h2 id="page-title">Loading…</h2></div>
+      <div class="panel__actions">
+        <button class="btn btn--ghost btn--small" type="button" id="history-btn">History</button>
+        <button class="btn btn--ghost btn--small" type="button" id="discard-btn" disabled>Discard</button>
+        <button class="btn btn--primary btn--small" type="button" id="publish-btn" disabled>Published</button>
+      </div>
+    </header>
+    <div class="notice" id="notice" hidden></div>
+    <div class="panel__tools">
+      <input type="search" id="filter" placeholder="Find text, a heading, a photo…" aria-label="Find a field">
+    </div>
+    <div class="form" id="form"></div>
+  </main>
+
+  <section class="stage" aria-label="Preview">
+    <div class="stage__bar">
+      <div class="seg" role="group" aria-label="Preview mode">
+        <button type="button" data-mode="pick" aria-pressed="true">Click to edit</button>
+        <button type="button" data-mode="browse" aria-pressed="false">Browse</button>
+      </div>
+      <div class="seg" role="group" aria-label="Preview size">
+        <button type="button" data-size="100%" aria-pressed="true">Desktop</button>
+        <button type="button" data-size="820px" aria-pressed="false">Tablet</button>
+        <button type="button" data-size="390px" aria-pressed="false">Phone</button>
+      </div>
+      <span class="stage__page" id="stage-page"></span>
+      <button class="btn btn--ghost btn--small" type="button" id="reload-btn" title="Reload the preview with your changes applied from the start">Reload</button>
+      <a class="btn btn--ghost btn--small" id="open-live" href="../index.html" target="_blank" rel="noopener">Open live page</a>
+    </div>
+    <div class="stage__frame"><iframe id="preview" title="Page preview"></iframe></div>
+  </section>
+</div>
+
+<dialog class="dlg" id="history">
+  <form method="dialog" class="dlg__head"><h3>Published versions</h3><button class="btn btn--ghost btn--small" value="close">Close</button></form>
+  <p class="muted">Restoring a version republishes it straight away. The version you replace stays in this list.</p>
+  <ol id="history-list" class="history"></ol>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="file-photo" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="file-video" accept="video/mp4,video/webm" hidden>
+<script src="editor.js"></script>
+</body>
+</html>

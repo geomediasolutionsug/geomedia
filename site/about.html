@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/live-edit.js"></script>
 <title>About · Geo Media Solutions</title>
 <meta name="description" content="One crew in Kampala that plans, shoots, streams and designs, so every piece looks like it came from the same idea.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -26,19 +27,19 @@
 <script src="assets/wipe.js" defer></script>
 </head>
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-e="top.a1">Skip to content</a>
 <header class="nav">
-  <a class="logo" href="index.html" aria-label="Geo Media Solutions, home"><img class="lg" src="assets/brand/logo-compact-green.svg" alt="" height="34"><img class="lw" src="assets/brand/logo-compact-white.svg" alt="" height="34"></a>
-  <nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav>
-  <a class="pillbtn" href="contact.html">Book a shoot<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  <a class="logo" href="index.html" aria-label="Geo Media Solutions, home" data-e="@nav.a1"><img class="lg" src="assets/brand/logo-compact-green.svg" alt="" height="34" data-e="@nav.img1"><img class="lw" src="assets/brand/logo-compact-white.svg" alt="" height="34" data-e="@nav.img2"></a>
+  <nav class="links" aria-label="Main"><a href="index.html" data-e="@nav.a2">Home</a><a href="about.html" aria-current="page" data-e="@nav.a3">About</a><a href="work.html" data-e="@nav.a4">Work</a><a href="services.html" data-e="@nav.a5">Services</a><a href="contact.html" data-e="@nav.a6">Contact</a></nav>
+  <a class="pillbtn" href="contact.html" data-e="@nav.a7">Book a shoot<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   <button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Menu"><span></span><span></span></button>
 </header>
-<div class="mpanel" id="mpanel"><a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="contact.html">Contact</a><div class="mp-sub"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
+<div class="mpanel" id="mpanel"><a href="index.html" data-e="@menu.a1">Home</a><a href="about.html" aria-current="page" data-e="@menu.a2">About</a><a href="work.html" data-e="@menu.a3">Work</a><a href="services.html" data-e="@menu.a4">Services</a><a href="contact.html" data-e="@menu.a5">Contact</a><div class="mp-sub"><a href="privacy.html" data-e="@menu.a6">Privacy</a><a href="terms.html" data-e="@menu.a7">Terms</a></div></div>
 <main id="main">
 
 <section class="wipe" id="wipe" data-tone="dark" aria-label="About Geo Media Solutions">
-  <div class="wipe-front"><h1>About <span>us</span></h1></div>
-  <div class="wipe-back"><h2>One crew. <em>Every frame.</em> We plan, shoot, stream and design under one roof, so nothing is lost between suppliers.</h2></div>
+  <div class="wipe-front"><h1 data-e="wipe.h1">About <span>us</span></h1></div>
+  <div class="wipe-back"><h2 data-e="wipe.h2">One crew. <em>Every frame.</em> We plan, shoot, stream and design under one roof, so nothing is lost between suppliers.</h2></div>
   <p class="wipe-hint" aria-hidden="true">Move to reveal</p>
   <svg class="wipe-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
     <defs>
@@ -48,56 +49,56 @@
   </svg>
 </section>
 <section class="sec white"><div class="wrap split">
-  <div class="rv"><h2 class="big">A Kampala studio for people with something to show.</h2>
-    <p class="lead" style="margin-bottom:18px">Geo Media Solutions makes photographs, films, livestreams and design for NGOs, institutions and brands across East Africa.</p>
-    <p>Most of our clients are good at what they do and under-served by how it looks. A conference no one remembers, a report no one finishes, a stream that froze at the wrong moment. We exist to fix that, with one crew that handles the whole job from the first call to the final file.</p>
-    <p>Fewer handovers mean fewer things lost in them, and one number to call when it matters.</p>
+  <div class="rv"><h2 class="big" data-e="sec.h1">A Kampala studio for people with something to show.</h2>
+    <p class="lead" style="margin-bottom:18px" data-e="sec.p1">Geo Media Solutions makes photographs, films, livestreams and design for NGOs, institutions and brands across East Africa.</p>
+    <p data-e="sec.p2">Most of our clients are good at what they do and under-served by how it looks. A conference no one remembers, a report no one finishes, a stream that froze at the wrong moment. We exist to fix that, with one crew that handles the whole job from the first call to the final file.</p>
+    <p data-e="sec.p3">Fewer handovers mean fewer things lost in them, and one number to call when it matters.</p>
   </div>
-  <figure class="ph rv" style="--d:.1s"><img src="assets/img/photo-f64430123-960.webp" width="960" height="640" alt="A film crew sets up a camera on location" loading="lazy" decoding="async"></figure>
+  <figure class="ph rv" style="--d:.1s"><img src="assets/img/photo-f64430123-960.webp" width="960" height="640" alt="A film crew sets up a camera on location" loading="lazy" decoding="async" data-e="sec.img1"></figure>
 </div></section>
 
 <section class="sec grey"><div class="wrap">
-  <h2 class="big">Four promises we keep.</h2>
+  <h2 class="big" data-e="sec.h2">Four promises we keep.</h2>
   <div class="cards4">
-    <article class="card rv"><span class="no">01</span><h3>Planned first</h3><p>A call, a shot list and a quote within one working day, so nothing is left to chance.</p></article>
-    <article class="card rv" style="--d:.07s"><span class="no">02</span><h3>Consent always</h3><p>We listen to your people first and film second. Nobody is photographed without being asked.</p></article>
-    <article class="card rv" style="--d:.14s"><span class="no">03</span><h3>Backup kit, always</h3><p>Crew, kit and the backup kit arrive early. You only ever see the calm.</p></article>
-    <article class="card rv" style="--d:.21s"><span class="no">04</span><h3>Delivered that week</h3><p>Files sized for social, web, print and broadcast, in the same week as the shoot.</p></article>
+    <article class="card rv"><span class="no" data-e="sec.t1">01</span><h3 data-e="sec.h3">Planned first</h3><p data-e="sec.p4">A call, a shot list and a quote within one working day, so nothing is left to chance.</p></article>
+    <article class="card rv" style="--d:.07s"><span class="no" data-e="sec.t2">02</span><h3 data-e="sec.h4">Consent always</h3><p data-e="sec.p5">We listen to your people first and film second. Nobody is photographed without being asked.</p></article>
+    <article class="card rv" style="--d:.14s"><span class="no" data-e="sec.t3">03</span><h3 data-e="sec.h5">Backup kit, always</h3><p data-e="sec.p6">Crew, kit and the backup kit arrive early. You only ever see the calm.</p></article>
+    <article class="card rv" style="--d:.21s"><span class="no" data-e="sec.t4">04</span><h3 data-e="sec.h6">Delivered that week</h3><p data-e="sec.p7">Files sized for social, web, print and broadcast, in the same week as the shoot.</p></article>
   </div>
 </div></section>
 
 <section class="sec green" data-tone="dark"><div class="wrap split flip">
-  <figure class="ph rv"><img src="assets/img/photo-f147886481-960.webp" width="960" height="640" alt="A camera operator on a gimbal films a full conference hall from the aisle" loading="lazy" decoding="async"></figure>
-  <div class="rv" style="--d:.1s"><h2 class="big">Planned. Shot. Crafted. Everywhere.</h2>
-    <p class="lead" style="margin-bottom:22px">A single plan carries a project from the brief to every place it will be seen.</p>
-    <ul class="ticks"><li><b>Planned.</b> A call, a shot list and a quote in one working day.</li><li><b>Shot.</b> Crew, kit and backup kit on location, early.</li><li><b>Crafted.</b> Edits, grades and graphics with two review rounds.</li><li><b>Everywhere.</b> Sized for social, web, print and broadcast.</li></ul>
-    <div class="acts"><a class="btn or" href="services.html">See the services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="work.html">See the work</a></div>
+  <figure class="ph rv"><img src="assets/img/photo-f147886481-960.webp" width="960" height="640" alt="A camera operator on a gimbal films a full conference hall from the aisle" loading="lazy" decoding="async" data-e="sec.img2"></figure>
+  <div class="rv" style="--d:.1s"><h2 class="big" data-e="sec.h7">Planned. Shot. Crafted. Everywhere.</h2>
+    <p class="lead" style="margin-bottom:22px" data-e="sec.p8">A single plan carries a project from the brief to every place it will be seen.</p>
+    <ul class="ticks"><li data-e="sec.li1"><b>Planned.</b> A call, a shot list and a quote in one working day.</li><li data-e="sec.li2"><b>Shot.</b> Crew, kit and backup kit on location, early.</li><li data-e="sec.li3"><b>Crafted.</b> Edits, grades and graphics with two review rounds.</li><li data-e="sec.li4"><b>Everywhere.</b> Sized for social, web, print and broadcast.</li></ul>
+    <div class="acts"><a class="btn or" href="services.html" data-e="sec.a1">See the services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="work.html" data-e="sec.a2">See the work</a></div>
   </div>
 </div></section>
 
 <section class="sec white"><div class="wrap">
-  <h2 class="big">Kampala first, East Africa always.</h2>
-  <p class="lead">Events in the city, stories on location and the print that carries a campaign home. Crew, kit and power travel with us, by road or by boat, when the story is somewhere hard to reach.</p>
+  <h2 class="big" data-e="sec.h8">Kampala first, East Africa always.</h2>
+  <p class="lead" data-e="sec.p9">Events in the city, stories on location and the print that carries a campaign home. Crew, kit and power travel with us, by road or by boat, when the story is somewhere hard to reach.</p>
 </div></section>
-<section class="cta"><div class="cta-in rv" data-tone="dark"><h2>Let us <em>show</em> your work properly.</h2><p>Tell us what you need and when. We reply within one working day.</p><div class="acts"><a class="btn or" href="contact.html">Start a project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="mailto:hello@geomedia.example">Email us</a></div></div></section>
+<section class="cta"><div class="cta-in rv" data-tone="dark"><h2 data-e="cta.h1">Let us <em>show</em> your work properly.</h2><p data-e="cta.p1">Tell us what you need and when. We reply within one working day.</p><div class="acts"><a class="btn or" href="contact.html" data-e="cta.a1">Start a project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="mailto:hello@geomedia.example" data-e="cta.a2">Email us</a></div></div></section>
 
 </main>
 <footer class="sf" data-tone="dark">
   <div class="sf-in">
     <div class="sf-top">
-      <h2>Seen is <span>believed.</span></h2>
-      <a class="sf-cta" href="contact.html">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <h2 data-e="@footer.h1">Seen is <span>believed.</span></h2>
+      <a class="sf-cta" href="contact.html" data-e="@footer.a1">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="sf-cols">
       <div class="sf-brand">
-        <img src="assets/brand/logo-stacked-white.svg" alt="Geo Media Solutions" width="84" height="84">
-        <p>Photography, film, livestreams and design from one crew in Kampala.</p>
+        <img src="assets/brand/logo-stacked-white.svg" alt="Geo Media Solutions" width="84" height="84" data-e="@footer.img1">
+        <p data-e="@footer.p1">Photography, film, livestreams and design from one crew in Kampala.</p>
       </div>
-      <nav aria-label="Studio"><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li><li><a href="credits.html">Photo credits</a></li></ul></nav>
-      <nav aria-label="Services"><h3>Services</h3><ul><li><a href="services.html#photography">Photography</a></li><li><a href="services.html#filmmaking">Filmmaking</a></li><li><a href="services.html#content">Content creation</a></li><li><a href="services.html#livestreaming">Livestreaming</a></li><li><a href="services.html#design">Web &amp; graphic design</a></li></ul></nav>
-      <div><h3>Contact</h3><address><a href="mailto:hello@geomedia.example">hello@geomedia.example</a><span>Kampala, Uganda</span><a href="contact.html">Start a project</a></address></div>
+      <nav aria-label="Studio"><h3 data-e="@footer.h2">Studio</h3><ul><li><a href="about.html" data-e="@footer.a2">About</a></li><li><a href="work.html" data-e="@footer.a3">Work</a></li><li><a href="services.html" data-e="@footer.a4">Services</a></li><li><a href="contact.html" data-e="@footer.a5">Contact</a></li><li><a href="credits.html" data-e="@footer.a6">Photo credits</a></li></ul></nav>
+      <nav aria-label="Services"><h3 data-e="@footer.h3">Services</h3><ul><li><a href="services.html#photography" data-e="@footer.a7">Photography</a></li><li><a href="services.html#filmmaking" data-e="@footer.a8">Filmmaking</a></li><li><a href="services.html#content" data-e="@footer.a9">Content creation</a></li><li><a href="services.html#livestreaming" data-e="@footer.a10">Livestreaming</a></li><li><a href="services.html#design" data-e="@footer.a11">Web &amp; graphic design</a></li></ul></nav>
+      <div><h3 data-e="@footer.h4">Contact</h3><address><a href="mailto:hello@geomedia.example" data-e="@footer.a12">hello@geomedia.example</a><span data-e="@footer.t1">Kampala, Uganda</span><a href="contact.html" data-e="@footer.a13">Start a project</a></address></div>
     </div>
-    <div class="sf-base"><span>&copy; 2026 Geo Media Solutions, Kampala</span><span class="sf-legal"><a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a> &nbsp;·&nbsp; <a href="#top">Back to top</a></span></div>
+    <div class="sf-base"><span data-e="@footer.t2">&copy; 2026 Geo Media Solutions, Kampala</span><span class="sf-legal"><a href="privacy.html" data-e="@footer.a14">Privacy</a> &nbsp;·&nbsp; <a href="terms.html" data-e="@footer.a15">Terms</a> &nbsp;·&nbsp; <a href="#top" data-e="@footer.a16">Back to top</a></span></div>
   </div>
 </footer>
 </body>

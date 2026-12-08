@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/live-edit.js"></script>
 <title>Geo Media Solutions · Seen is believed.</title>
 <meta name="description" content="Seen is believed. Photography, film, livestreams and design from one crew in Kampala.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -290,23 +291,23 @@ footer a:hover{color:var(--white)}
 <div class="kh-loader" id="khLoader" aria-hidden="true"><p><span>Every frame tells <em>your</em> story.</span></p></div>
 
 <header class="nav">
-  <a class="logo" href="#top" aria-label="Geo Media Solutions, home"><img class="lg" src="assets/brand/logo-compact-green.svg" alt="" height="34"><img class="lw" src="assets/brand/logo-compact-white.svg" alt="" height="34"></a>
-  <nav class="links" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav>
-  <a class="pillbtn" href="contact.html">Book a shoot<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  <a class="logo" href="#top" aria-label="Geo Media Solutions, home" data-e="@nav.a1"><img class="lg" src="assets/brand/logo-compact-green.svg" alt="" height="34" data-e="@nav.img1"><img class="lw" src="assets/brand/logo-compact-white.svg" alt="" height="34" data-e="@nav.img2"></a>
+  <nav class="links" aria-label="Main"><a href="index.html" aria-current="page" data-e="@nav.a2">Home</a><a href="about.html" data-e="@nav.a3">About</a><a href="work.html" data-e="@nav.a4">Work</a><a href="services.html" data-e="@nav.a5">Services</a><a href="contact.html" data-e="@nav.a6">Contact</a></nav>
+  <a class="pillbtn" href="contact.html" data-e="@nav.a7">Book a shoot<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   <button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Menu"><span></span><span></span></button>
 </header>
-<div class="mpanel" id="mpanel"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="contact.html">Contact</a><div class="mp-sub"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
+<div class="mpanel" id="mpanel"><a href="index.html" aria-current="page" data-e="@menu.a1">Home</a><a href="about.html" data-e="@menu.a2">About</a><a href="work.html" data-e="@menu.a3">Work</a><a href="services.html" data-e="@menu.a4">Services</a><a href="contact.html" data-e="@menu.a5">Contact</a><div class="mp-sub"><a href="privacy.html" data-e="@menu.a6">Privacy</a><a href="terms.html" data-e="@menu.a7">Terms</a></div></div>
 
 <main id="top">
 <!-- first: the keychain hero (Geo mark and camera charms); second: the edit timeline whose clips fly into the sentence -->
 <section class="kh" id="kh" aria-labelledby="kh-h">
   <canvas class="kh-canvas" id="khCanvas" aria-hidden="true"></canvas>
-  <img class="kh-still" src="assets/brand/logo-mark-green.svg" alt="" width="90" height="86">
+  <img class="kh-still" src="assets/brand/logo-mark-green.svg" alt="" width="90" height="86" data-e="kh.img1">
   <div class="kh-content">
-    <h1 class="kh-h" id="kh-h"><span class="m"><span>Trusted</span></span><span class="m"><span>on <em>sight.</em></span></span></h1>
+    <h1 class="kh-h" id="kh-h" data-e="kh.h1"><span class="m"><span>Trusted</span></span><span class="m"><span>on <em>sight.</em></span></span></h1>
     <div class="kh-side">
-      <p class="kh-sub">People decide in a glance.<br>We make yours the obvious choice.</p>
-      <a class="kh-btn" href="contact.html">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="kh-sub" data-e="kh.p1">People decide in a glance.<br>We make yours the obvious choice.</p>
+      <a class="kh-btn" href="contact.html" data-e="kh.a1">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -328,7 +329,7 @@ footer a:hover{color:var(--white)}
     </div>
   </div>
   <div class="tl-say">
-    <h2 class="tl-h" id="tl-h">We make <span class="tl-gap"></span> the photos, films <span class="tl-gap"></span> and livestreams <span class="tl-gap"></span> that get you <span class="tl-gap"></span> <em>chosen</em> before <span class="tl-gap"></span> anyone reads a word.</h2>
+    <h2 class="tl-h" id="tl-h" data-e="tl.h1">We make <span class="tl-gap"></span> the photos, films <span class="tl-gap"></span> and livestreams <span class="tl-gap"></span> that get you <span class="tl-gap"></span> <em>chosen</em> before <span class="tl-gap"></span> anyone reads a word.</h2>
   </div>
   <div class="tl-spacer"></div>
 </section>
@@ -337,13 +338,13 @@ footer a:hover{color:var(--white)}
 
   <section class="svx" aria-labelledby="svc-h">
     <div class="svx-in">
-      <h2 id="svc-h">Five ways to be taken seriously.</h2>
+      <h2 id="svc-h" data-e="svx.h1">Five ways to be taken seriously.</h2>
       <ul class="svx-list">
-        <li><a href="services.html#photography"><span class="svx-n">Photography</span><span class="svx-d">The only part of the event that outlives the catering.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="services.html#filmmaking"><span class="svx-n">Filmmaking</span><span class="svx-d">A report gets skimmed. A three-minute film gets forwarded.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="services.html#content"><span class="svx-n">Content creation</span><span class="svx-d">Posting once is a whisper. Every week is a reputation.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="services.html#livestreaming"><span class="svx-n">Livestreaming</span><span class="svx-d">An audience forgives a slow speaker, never a frozen screen.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="services.html#design"><span class="svx-n">Web &amp; graphic design</span><span class="svx-d">Consistency looks expensive. One look across page, poster and film.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="services.html#photography" data-e="svx.a1"><span class="svx-n" data-e="svx.t1">Photography</span><span class="svx-d" data-e="svx.t2">The only part of the event that outlives the catering.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="services.html#filmmaking" data-e="svx.a2"><span class="svx-n" data-e="svx.t3">Filmmaking</span><span class="svx-d" data-e="svx.t4">A report gets skimmed. A three-minute film gets forwarded.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="services.html#content" data-e="svx.a3"><span class="svx-n" data-e="svx.t5">Content creation</span><span class="svx-d" data-e="svx.t6">Posting once is a whisper. Every week is a reputation.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="services.html#livestreaming" data-e="svx.a4"><span class="svx-n" data-e="svx.t7">Livestreaming</span><span class="svx-d" data-e="svx.t8">An audience forgives a slow speaker, never a frozen screen.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="services.html#design" data-e="svx.a5"><span class="svx-n" data-e="svx.t9">Web &amp; graphic design</span><span class="svx-d" data-e="svx.t10">Consistency looks expensive. One look across page, poster and film.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       </ul>
     </div>
   </section>
@@ -351,21 +352,21 @@ footer a:hover{color:var(--white)}
 
 <section class="cflow" id="cflow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects">
   <div class="cf-stage">
-    <button type="button" class="cf-card" data-i="0" aria-label="Show A cultural day, filmed"><img src="assets/img/photo-f182219186-960.webp" alt="Children in orange bark-cloth dresses perform on an outdoor stage" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Film</span><span class="cf-title">A cultural day,
+    <button type="button" class="cf-card" data-i="0" aria-label="Show A cultural day, filmed"><img src="assets/img/photo-f182219186-960.webp" alt="Children in orange bark-cloth dresses perform on an outdoor stage" draggable="false" decoding="async" data-e="cflow.img1"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t1"><span class="cf-label">Film</span><span class="cf-title">A cultural day,
 filmed</span></span></button>
-    <button type="button" class="cf-card" data-i="1" aria-label="Show Field stories on Lake Victoria"><img src="assets/img/photo-f107307775-960.webp" alt="Fishing boats pulled up on a sandy shore of Lake Victoria under grey cloud" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Film</span><span class="cf-title">Field stories on
+    <button type="button" class="cf-card" data-i="1" aria-label="Show Field stories on Lake Victoria"><img src="assets/img/photo-f107307775-960.webp" alt="Fishing boats pulled up on a sandy shore of Lake Victoria under grey cloud" draggable="false" decoding="async" data-e="cflow.img2"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t2"><span class="cf-label">Film</span><span class="cf-title">Field stories on
 Lake Victoria</span></span></button>
-    <button type="button" class="cf-card" data-i="2" aria-label="Show Events that outlive the catering"><img src="assets/img/photo-f63286416-960.webp" alt="A photographer shoots a line of women in matching dresses at an evening celebration" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Photography</span><span class="cf-title">Events that outlive
+    <button type="button" class="cf-card" data-i="2" aria-label="Show Events that outlive the catering"><img src="assets/img/photo-f63286416-960.webp" alt="A photographer shoots a line of women in matching dresses at an evening celebration" draggable="false" decoding="async" data-e="cflow.img3"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t3"><span class="cf-label">Photography</span><span class="cf-title">Events that outlive
 the catering</span></span></button>
-    <button type="button" class="cf-card" data-i="3" aria-label="Show Two days, no drops"><img src="assets/img/photo-f24890804-960.webp" alt="A production team watches a wall of camera monitors in a control room" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Livestream</span><span class="cf-title">Two days,
+    <button type="button" class="cf-card" data-i="3" aria-label="Show Two days, no drops"><img src="assets/img/photo-f24890804-960.webp" alt="A production team watches a wall of camera monitors in a control room" draggable="false" decoding="async" data-e="cflow.img4"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t4"><span class="cf-label">Livestream</span><span class="cf-title">Two days,
 no drops</span></span></button>
-    <button type="button" class="cf-card" data-i="4" aria-label="Show The whole hall, in one move"><img src="assets/img/photo-f147886481-960.webp" alt="A camera operator on a gimbal films a full conference hall from the aisle" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Conference</span><span class="cf-title">The whole hall,
+    <button type="button" class="cf-card" data-i="4" aria-label="Show The whole hall, in one move"><img src="assets/img/photo-f147886481-960.webp" alt="A camera operator on a gimbal films a full conference hall from the aisle" draggable="false" decoding="async" loading="lazy" data-e="cflow.img5"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t5"><span class="cf-label">Conference</span><span class="cf-title">The whole hall,
 in one move</span></span></button>
-    <button type="button" class="cf-card" data-i="5" aria-label="Show Stories for the classroom"><img src="assets/img/photo-f38608680-960.webp" alt="Schoolchildren in orange uniforms look through new English textbooks" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Content</span><span class="cf-title">Stories for
+    <button type="button" class="cf-card" data-i="5" aria-label="Show Stories for the classroom"><img src="assets/img/photo-f38608680-960.webp" alt="Schoolchildren in orange uniforms look through new English textbooks" draggable="false" decoding="async" loading="lazy" data-e="cflow.img6"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t6"><span class="cf-label">Content</span><span class="cf-title">Stories for
 the classroom</span></span></button>
-    <button type="button" class="cf-card" data-i="6" aria-label="Show Campaign shirts and banners"><img src="assets/img/photo-f115251071-960.webp" alt="A printer lifts a screen off a yellow T-shirt beside a heat press" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Print</span><span class="cf-title">Campaign shirts
+    <button type="button" class="cf-card" data-i="6" aria-label="Show Campaign shirts and banners"><img src="assets/img/photo-f115251071-960.webp" alt="A printer lifts a screen off a yellow T-shirt beside a heat press" draggable="false" decoding="async" loading="lazy" data-e="cflow.img7"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t7"><span class="cf-label">Print</span><span class="cf-title">Campaign shirts
 and banners</span></span></button>
-    <button type="button" class="cf-card" data-i="7" aria-label="Show Crew on the road"><img src="assets/img/photo-f64430123-960.webp" alt="A film crew sets up a camera on location" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">On location</span><span class="cf-title">Crew on
+    <button type="button" class="cf-card" data-i="7" aria-label="Show Crew on the road"><img src="assets/img/photo-f64430123-960.webp" alt="A film crew sets up a camera on location" draggable="false" decoding="async" loading="lazy" data-e="cflow.img8"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t8"><span class="cf-label">On location</span><span class="cf-title">Crew on
 the road</span></span></button>
   </div>
   <button type="button" class="cf-arrow l" id="cfPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
@@ -376,31 +377,31 @@ the road</span></span></button>
   <section class="about" aria-labelledby="about-h">
     <div class="in">
       <div class="ab-stack">
-        <figure><img src="assets/img/geo-poster-700.webp" alt="An editorial portrait poster in warm brown" loading="lazy" width="700" height="875"></figure>
-        <figure><img src="assets/img/geo-bride-700.webp" alt="A bride in a vintage car" loading="lazy" width="700" height="933"></figure>
-        <div class="seal">One crew<br>Kampala</div>
+        <figure><img src="assets/img/geo-poster-700.webp" alt="An editorial portrait poster in warm brown" loading="lazy" width="700" height="875" data-e="about.img1"></figure>
+        <figure><img src="assets/img/geo-bride-700.webp" alt="A bride in a vintage car" loading="lazy" width="700" height="933" data-e="about.img2"></figure>
+        <div class="seal" data-e="about.t1">One crew<br>Kampala</div>
       </div>
       <div>
         
-        <h2 id="about-h">One crew. Every frame.</h2>
-        <p>Most good organisations are badly photographed. We plan, shoot, stream and design under one roof, so nothing gets lost between suppliers and every piece looks like it came from the same idea.</p>
-        <div class="vals"><span>Planned first</span><span>Consent always</span><span>Backup kit, always</span><span>Delivered that week</span></div>
-        <a class="btn btn--big btn--dark" href="about.html">Meet the studio</a>
+        <h2 id="about-h" data-e="about.h1">One crew. Every frame.</h2>
+        <p data-e="about.p1">Most good organisations are badly photographed. We plan, shoot, stream and design under one roof, so nothing gets lost between suppliers and every piece looks like it came from the same idea.</p>
+        <div class="vals" data-e="about.t2"><span>Planned first</span><span>Consent always</span><span>Backup kit, always</span><span>Delivered that week</span></div>
+        <a class="btn btn--big btn--dark" href="about.html" data-e="about.a1">Meet the studio</a>
       </div>
     </div>
   </section>
 
 <section class="proc" id="how" data-tone="dark" aria-labelledby="proc-h">
   <div class="proc-in">
-    <h2 id="proc-h">From first call to final cut</h2>
+    <h2 id="proc-h" data-e="how.h1">From first call to final cut</h2>
     <div class="pr-board">
         <svg class="pr-route" viewBox="0 0 1000 930" preserveAspectRatio="none" aria-hidden="true"><path d="M 290 150 C 500 150, 550 220, 710 220 C 850 220, 500 340, 290 470 C 290 580, 560 530, 760 530 C 950 530, 500 660, 290 765"/></svg>
         <ol class="pr-notes">
-        <li class="pr-note gold"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">01</span><h3>Tell us the feeling</h3><p>Five lines: what it is, where, when, and how people should feel afterwards.</p></div></article></li>
-        <li class="pr-note sage"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">02</span><h3>We plan the shot</h3><p>A call, a plan and a quote within one working day, so nothing is left to chance.</p></div></article></li>
-        <li class="pr-note clay"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">03</span><h3>We arrive ready</h3><p>Crew, kit and the backup kit, early. Your audience only ever sees the calm.</p></div></article></li>
-        <li class="pr-note gold"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">04</span><h3>You shape the cut</h3><p>Photo selects in 48 hours and two review rounds on every film, while it matters.</p></div></article></li>
-        <li class="pr-note sage"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">05</span><h3>It goes everywhere</h3><p>Files sized for social, web, print and broadcast, and the stream recording that week.</p></div></article></li>
+        <li class="pr-note gold"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num" data-e="how.t1">01</span><h3 data-e="how.h2">Tell us the feeling</h3><p data-e="how.p1">Five lines: what it is, where, when, and how people should feel afterwards.</p></div></article></li>
+        <li class="pr-note sage"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num" data-e="how.t2">02</span><h3 data-e="how.h3">We plan the shot</h3><p data-e="how.p2">A call, a plan and a quote within one working day, so nothing is left to chance.</p></div></article></li>
+        <li class="pr-note clay"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num" data-e="how.t3">03</span><h3 data-e="how.h4">We arrive ready</h3><p data-e="how.p3">Crew, kit and the backup kit, early. Your audience only ever sees the calm.</p></div></article></li>
+        <li class="pr-note gold"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num" data-e="how.t4">04</span><h3 data-e="how.h5">You shape the cut</h3><p data-e="how.p4">Photo selects in 48 hours and two review rounds on every film, while it matters.</p></div></article></li>
+        <li class="pr-note sage"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num" data-e="how.t5">05</span><h3 data-e="how.h6">It goes everywhere</h3><p data-e="how.p5">Files sized for social, web, print and broadcast, and the stream recording that week.</p></div></article></li>
         </ol>
   </div>
 </section>
@@ -408,19 +409,19 @@ the road</span></span></button>
 <!-- TESTIMONIALS: placeholders. Replace with real clients' words, used with their permission. -->
 <section class="voices5" aria-labelledby="v5-h">
   <div class="vin">
-    <h2 id="v5-h">Don&rsquo;t take our word for it</h2>
+    <h2 id="v5-h" data-e="voices5.h1">Don&rsquo;t take our word for it</h2>
     <div class="quotes5">
-      <figure class="quote5"><blockquote>The stream ran for two days without a single drop.</blockquote><figcaption>Client name &middot; Livestream</figcaption></figure>
-      <figure class="quote5"><blockquote>They listened to our people first and filmed second.</blockquote><figcaption>Client name &middot; Filmmaking</figcaption></figure>
-      <figure class="quote5"><blockquote>Every piece looked like it belonged to the same campaign.</blockquote><figcaption>Client name &middot; Content</figcaption></figure>
+      <figure class="quote5"><blockquote data-e="voices5.q1">The stream ran for two days without a single drop.</blockquote><figcaption data-e="voices5.c1">Client name &middot; Livestream</figcaption></figure>
+      <figure class="quote5"><blockquote data-e="voices5.q2">They listened to our people first and filmed second.</blockquote><figcaption data-e="voices5.c2">Client name &middot; Filmmaking</figcaption></figure>
+      <figure class="quote5"><blockquote data-e="voices5.q3">Every piece looked like it belonged to the same campaign.</blockquote><figcaption data-e="voices5.c3">Client name &middot; Content</figcaption></figure>
     </div>
   </div>
 </section>
 
 <div class="close5wrap">
   <section class="close5" data-tone="dark" aria-labelledby="close5-h">
-    <h2 id="close5-h">The best ideas turn up in the <em>first</em> conversation</h2>
-    <div class="acts"><a class="b5" href="contact.html">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b5 g" href="about.html">About the studio</a></div>
+    <h2 id="close5-h" data-e="close5.h1">The best ideas turn up in the <em>first</em> conversation</h2>
+    <div class="acts"><a class="b5" href="contact.html" data-e="close5.a1">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b5 g" href="about.html" data-e="close5.a2">About the studio</a></div>
   </section>
 </div>
 </main>
@@ -428,19 +429,19 @@ the road</span></span></button>
 <footer class="sf" data-tone="dark">
   <div class="sf-in">
     <div class="sf-top">
-      <h2>Seen is <span>believed.</span></h2>
-      <a class="sf-cta" href="contact.html">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <h2 data-e="@footer.h1">Seen is <span>believed.</span></h2>
+      <a class="sf-cta" href="contact.html" data-e="@footer.a1">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="sf-cols">
       <div class="sf-brand">
-        <img src="assets/brand/logo-stacked-white.svg" alt="Geo Media Solutions" width="84" height="84">
-        <p>Photography, film, livestreams and design from one crew in Kampala.</p>
+        <img src="assets/brand/logo-stacked-white.svg" alt="Geo Media Solutions" width="84" height="84" data-e="@footer.img1">
+        <p data-e="@footer.p1">Photography, film, livestreams and design from one crew in Kampala.</p>
       </div>
-      <nav aria-label="Studio"><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li><li><a href="credits.html">Photo credits</a></li></ul></nav>
-      <nav aria-label="Services"><h3>Services</h3><ul><li><a href="services.html#photography">Photography</a></li><li><a href="services.html#filmmaking">Filmmaking</a></li><li><a href="services.html#content">Content creation</a></li><li><a href="services.html#livestreaming">Livestreaming</a></li><li><a href="services.html#design">Web &amp; graphic design</a></li></ul></nav>
-      <div><h3>Contact</h3><address><a href="mailto:hello@geomedia.example">hello@geomedia.example</a><span>Kampala, Uganda</span><a href="contact.html">Start a project</a></address></div>
+      <nav aria-label="Studio"><h3 data-e="@footer.h2">Studio</h3><ul><li><a href="about.html" data-e="@footer.a2">About</a></li><li><a href="work.html" data-e="@footer.a3">Work</a></li><li><a href="services.html" data-e="@footer.a4">Services</a></li><li><a href="contact.html" data-e="@footer.a5">Contact</a></li><li><a href="credits.html" data-e="@footer.a6">Photo credits</a></li></ul></nav>
+      <nav aria-label="Services"><h3 data-e="@footer.h3">Services</h3><ul><li><a href="services.html#photography" data-e="@footer.a7">Photography</a></li><li><a href="services.html#filmmaking" data-e="@footer.a8">Filmmaking</a></li><li><a href="services.html#content" data-e="@footer.a9">Content creation</a></li><li><a href="services.html#livestreaming" data-e="@footer.a10">Livestreaming</a></li><li><a href="services.html#design" data-e="@footer.a11">Web &amp; graphic design</a></li></ul></nav>
+      <div><h3 data-e="@footer.h4">Contact</h3><address><a href="mailto:hello@geomedia.example" data-e="@footer.a12">hello@geomedia.example</a><span data-e="@footer.t1">Kampala, Uganda</span><a href="contact.html" data-e="@footer.a13">Start a project</a></address></div>
     </div>
-    <div class="sf-base"><span>&copy; 2026 Geo Media Solutions, Kampala</span><span class="sf-legal"><a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a> &nbsp;·&nbsp; <a href="#top">Back to top</a></span></div>
+    <div class="sf-base"><span data-e="@footer.t2">&copy; 2026 Geo Media Solutions, Kampala</span><span class="sf-legal"><a href="privacy.html" data-e="@footer.a14">Privacy</a> &nbsp;·&nbsp; <a href="terms.html" data-e="@footer.a15">Terms</a> &nbsp;·&nbsp; <a href="#top" data-e="@footer.a16">Back to top</a></span></div>
   </div>
 </footer>
 

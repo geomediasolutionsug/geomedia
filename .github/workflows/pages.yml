@@ -1,0 +1,45 @@
+# Publishes ./site to GitHub Pages so the website editor has a fixed link:
+#   https://geomediasolutionsug.github.io/geomedia/editor/
+# The copy there is marked noindex, so search engines only list the real site.
+# One-time setup: repository Settings > Pages > Build and deployment > Source: "GitHub Actions".
+
+name: Editor link (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}editor/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the site and keep search engines away from this copy
+        run: |
+          mkdir -p _pages
+          rsync -a --exclude 'shots/' --exclude 'image and video/' site/ _pages/
+          find _pages -name '*.html' -exec sed -i '0,/<head>/s//<head>\n<meta name="robots" content="noindex, nofollow">/' {} +
+          printf 'User-agent: *\nDisallow: /\n' > _pages/robots.txt
+          touch _pages/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _pages
+      - id: deployment
+        uses: actions/deploy-pages@v4

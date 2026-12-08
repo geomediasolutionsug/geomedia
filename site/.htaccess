@@ -4,3 +4,17 @@ ErrorDocument 404 /404.html
 Redirect 301 /home5.html /
 RedirectMatch 301 ^/home[1-4]\.html$ /
 Redirect 301 /studio.html /services.html
+
+# Website editor subdomain (editor.<domain>): same folder as the main site, so the editor and
+# the pages it previews share one address. Its front page opens the editor, and search engines
+# are told to ignore everything on it (the real site stays the only indexed copy).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^editor\. [NC]
+  RewriteRule ^$ /editor/ [R=302,L]
+</IfModule>
+<IfModule mod_headers.c>
+  <If "%{HTTP_HOST} =~ /^editor\./i">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </If>
+</IfModule>

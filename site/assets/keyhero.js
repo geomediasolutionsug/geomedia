@@ -359,6 +359,7 @@ async function start() {
   const setGravity = s => bodies.forEach(b => b.setGravityScale(s, true));
   let ent = null;
   onEntrance = () => { ent = { t0: performance.now() + 500, dur: 1500 }; setGravity(-.25); };
+  if (exited) onEntrance();   // the loader left before the 3D finished loading: still rise and drop
   if (RM) { setGravity(1); for (let i = 0; i < 240; i++) world.step(); }
   else setGravity(-.25);
 

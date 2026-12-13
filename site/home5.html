@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home 5 · Geo Media Solutions</title>
+<meta name="description" content="Short, sharp clips of your products, events and people, shot and cut by one crew in Kampala.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F4F4F4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Geo Media Solutions · Captivate crowds with snackable reels">
+<meta property="og:description" content="Short, sharp clips of your products, events and people, shot and cut by one crew in Kampala.">
+<meta property="og:image" content="share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Questrial&display=swap" rel="stylesheet">
+<style>
+/* Home 5: curved reel carousel. Brand: green #16362C, orange #EB9922, charcoal #232323, #F4F4F4, white.
+   Desktop is one 1440 x 1080 frame; every size is in frame units (--u). */
+:root{--green:#16362C;--orange:#EB9922;--ink:#232323;--bg:#F4F4F4;--white:#fff;
+  --display:"Readex Pro",system-ui,sans-serif;--text:"Questrial",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- desktop frame ---------- */
+.frame{--u:min(calc(100vw / 1440),calc(100vh / 1080));position:absolute;left:50%;top:50%;width:calc(1440 * var(--u));height:calc(1080 * var(--u));transform:translate(-50%,-50%);overflow:hidden}
+.abs{position:absolute}
+.logo{left:calc(37*var(--u));top:calc(32*var(--u));display:block}
+.logo img{height:calc(44*var(--u));width:auto;display:block}
+.links{left:calc(505*var(--u));top:calc(37*var(--u));display:flex;gap:calc(31*var(--u));font:400 calc(16.4*var(--u))/calc(24*var(--u)) var(--text)}
+.links a{opacity:.62;transition:opacity .2s}
+.links a:hover,.links a[aria-current]{opacity:1}
+.links a[aria-current]{color:var(--green)}
+.pill{display:inline-grid;place-items:center;height:calc(40*var(--u));border-radius:99px;font:400 calc(15*var(--u)) var(--text);transition:transform .25s var(--ease),background .25s}
+.pill:hover{transform:translateY(-1px)} .pill:active{transform:scale(.97)}
+.p-ghost{left:calc(1191*var(--u));top:calc(29*var(--u));width:calc(108*var(--u));background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(22,54,44,.12)}
+.p-solid{left:calc(1306*var(--u));top:calc(29*var(--u));width:calc(108*var(--u));background:var(--green);color:var(--white)}
+.badge{left:calc(560*var(--u));top:calc(115*var(--u));width:calc(320*var(--u));height:calc(37*var(--u));display:flex;align-items:center;justify-content:center;gap:calc(9*var(--u));border-radius:99px;background:rgba(22,54,44,.08);color:var(--green);font:400 calc(16*var(--u)) var(--text)}
+.badge i{width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:var(--orange)}
+h1{left:0;right:0;top:calc(176*var(--u));margin:0;text-align:center;font:700 calc(88*var(--u))/calc(92*var(--u)) var(--display);letter-spacing:-.035em;color:var(--ink)}
+h1 span{display:block}
+h1 span+span{letter-spacing:-.022em}
+h1 em{font-style:normal;color:var(--orange)}
+.sub{left:0;right:0;top:calc(394*var(--u));margin:0;text-align:center;font:400 calc(20.8*var(--u))/calc(32*var(--u)) var(--text);color:rgba(35,35,35,.72)}
+.note{font:500 calc(30*var(--u))/1 var(--display);color:var(--green);letter-spacing:-.01em;white-space:nowrap;transform-origin:0 0}
+.n-seen{left:calc(1200*var(--u));top:calc(300*var(--u));transform:rotate(16deg)}
+.n-seen span{display:block;margin-top:calc(4*var(--u))}
+.n-quote{left:calc(410*var(--u));top:calc(930*var(--u));transform:rotate(-14deg);font-size:calc(26*var(--u))}
+.doodles{left:0;top:0;width:calc(1440*var(--u));height:calc(1080*var(--u));pointer-events:none;overflow:visible}
+.doodles path{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.doodles .or{stroke:var(--orange)}
+.cta{left:calc(626*var(--u));top:calc(901*var(--u));width:calc(190*var(--u));height:calc(74*var(--u));border-radius:99px;border:calc(1.6*var(--u)) dashed rgba(22,54,44,.55);display:grid;place-items:center}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:calc(8*var(--u));width:calc(172*var(--u));height:calc(58*var(--u));border-radius:99px;background:var(--green);color:var(--white);font:500 calc(17*var(--u)) var(--display);letter-spacing:-.01em;transition:transform .25s var(--ease),background .25s}
+.cta a svg{width:calc(17*var(--u));height:calc(17*var(--u));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cta a:hover{background:#0f2a21;transform:translateY(-1px)} .cta a:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:99px}
+
+/* ---------- curved reel row ---------- */
+.reel{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.reel.drag{cursor:grabbing}
+.card{position:absolute;left:0;top:0;overflow:hidden;background:#DCE5E0;will-change:transform,clip-path}
+.card video,.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.card video{opacity:0;transition:opacity .6s}
+.card video.on{opacity:1}
+.card .play{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);display:grid;place-items:center}
+.card .play::before{content:"";margin-left:3px;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+
+/* ---------- phones ---------- */
+.m{display:none}
+@media (max-width:820px){
+  body{overflow:auto;height:auto}
+  .frame{display:none}
+  .m{--u:1px;display:block;padding:18px 18px 40px}
+  .m-top{display:flex;align-items:center;justify-content:space-between}
+  .m-top img{height:38px;width:auto}
+  .m-top .pill{height:40px;padding:0 18px;font-size:14px;background:var(--green);color:#fff}
+  .m-copy{text-align:center;margin-top:30px}
+  .m-copy .badge{position:static;display:inline-flex;width:auto;height:34px;padding:0 16px;gap:8px;font-size:14px}
+  .m-copy .badge i{width:7px;height:7px}
+  .m-copy h1{position:static;margin-top:18px;font-size:clamp(38px,11vw,56px);line-height:1.04}
+  .m-copy .sub{position:static;margin:16px auto 0;max-width:34ch;font-size:16px;line-height:1.55}
+  .m-band{position:relative;height:250px;margin:26px -18px 0;overflow:hidden}
+  .m-act{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:22px}
+  .m-act .cta{position:static;width:190px;height:74px;border-width:1.6px}
+  .m-act .cta a{width:172px;height:58px;font-size:17px;gap:8px}
+  .m-act .cta a svg{width:17px;height:17px}
+  .m-act .note{position:static;transform:rotate(-4deg);font-size:24px}
+  .m-homes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:30px;font-size:14px}
+  .m-homes a{opacity:.62} .m-homes a[aria-current]{opacity:1;color:var(--green)}
+}
+</style>
+</head>
+<body>
+<main>
+<!-- desktop: one 1440 x 1080 frame -->
+<div class="frame" id="frame">
+  <a class="abs logo" href="index.html" aria-label="Geo Media Solutions, home"><img src="assets/brand/logo-compact-green.svg" alt=""></a>
+  <nav class="links abs" aria-label="Homepage designs"><a href="index.html">Home 1</a><a href="home2.html">Home 2</a><a href="home3.html">Home 3</a><a href="home4.html">Home 4</a><a href="home5.html" aria-current="page">Home 5</a></nav>
+  <a class="abs pill p-ghost" href="studio.html">Studio</a>
+  <a class="abs pill p-solid" href="studio.html#start">Book a shoot</a>
+
+  <p class="abs badge"><i></i>Photo, film and content from Kampala</p>
+  <h1 class="abs"><span>Captivate crowds</span><span>with snackable <em>reels.</em></span></h1>
+  <p class="abs sub">Short, sharp clips of your products, events and people,<br>planned, shot and cut by one crew in Kampala. We are<br>ready to lift your next launch higher.</p>
+
+  <div class="reel" id="reel" aria-hidden="true"></div>
+
+  <svg class="abs doodles" viewBox="0 0 1440 1080" aria-hidden="true">
+    <path class="dd" d="M268 402 L282 378 M284 406 L298 382"/>
+    <path class="dd or" d="M1236 392 C1262 430 1258 470 1222 500 C1200 518 1186 520 1176 536"/>
+    <path class="dd or" d="M1164 522 L1175 538 L1192 528"/>
+    <path class="dd" d="M584 912 C596 912 606 918 614 930"/>
+    <path class="dd" d="M600 924 L615 933 L603 945"/>
+  </svg>
+  <p class="abs note n-seen">Seen is<span>believed.</span></p>
+  <p class="abs note n-quote">Quote in a day</p>
+
+  <div class="abs cta"><a href="studio.html#start">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+
+<!-- phones -->
+<div class="m">
+  <div class="m-top"><a href="index.html" aria-label="Geo Media Solutions, home"><img src="assets/brand/logo-compact-green.svg" alt=""></a><a class="pill" href="studio.html#start">Book a shoot</a></div>
+  <div class="m-copy">
+    <p class="badge"><i></i>Photo, film and content from Kampala</p>
+    <h1>Captivate crowds with snackable <em>reels.</em></h1>
+    <p class="sub">Short, sharp clips of your products, events and people, planned, shot and cut by one crew in Kampala.</p>
+  </div>
+  <div class="m-band reel" id="mreel" aria-hidden="true"></div>
+  <div class="m-act">
+    <div class="cta"><a href="studio.html#start">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <p class="note">Quote in a day</p>
+  </div>
+  <nav class="m-homes" aria-label="Homepage designs"><a href="index.html">Home 1</a><a href="home2.html">Home 2</a><a href="home3.html">Home 3</a><a href="home4.html">Home 4</a><a href="home5.html" aria-current="page">Home 5</a></nav>
+</div>
+</main>
+
+<script>
+(function () {
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MEDIA = [
+    { v: 'assets/video/v-photographer.mp4', p: 'assets/img/photo-v-photographer-960.webp' },
+    { p: 'assets/img/geo-bride-700.webp' },
+    { v: 'assets/video/v-filming.mp4', p: 'assets/img/photo-v-filming-960.webp' },
+    { p: 'assets/img/photo-f63286416-960.webp' },
+    { v: 'assets/video/v-studio.mp4', p: 'assets/img/photo-v-studio-960.webp' },
+    { p: 'assets/img/geo-poster-700.webp' },
+    { v: 'assets/video/v-lens.mp4', p: 'assets/img/photo-v-lens-960.webp' },
+    { p: 'assets/img/photo-f64430123-780x975.webp' },
+    { p: 'assets/img/photo-f147886481-960.webp' },
+    { p: 'assets/img/photo-f182219186-960.webp' }
+  ];
+  var N = MEDIA.length, PITCH = 196, LOOP = N * PITCH, SPEED = 50;
+
+  /* One reel = one row of cards bent like the inside of a cylinder.
+     W: width of the row in units, R: distance from centre to the edge, yc: vertical centre. */
+  function Reel(host, opts) {
+    this.host = host; this.o = opts; this.cards = [];
+    for (var i = 0; i < N; i++) {
+      var m = MEDIA[i], c = document.createElement('div');
+      c.className = 'card';
+      var img = document.createElement('img');
+      img.src = m.p; img.alt = ''; img.decoding = 'async'; img.draggable = false;
+      c.appendChild(img);
+      if (m.v && !RM) {
+        var v = document.createElement('video'); v.dataset.src = m.v;
+        v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+        v.addEventListener('loadeddata', function () { this.classList.add('on'); });
+        c.appendChild(v);
+      }
+      var pl = document.createElement('span'); pl.className = 'play'; c.appendChild(pl);
+      host.appendChild(c);
+      this.cards.push({ el: c, play: pl });
+    }
+  }
+  Reel.prototype.draw = function (s, u) {
+    var o = this.o, cx = o.W / 2, R = o.R;
+    if (!this.live) {                     // load this layout's clips only once it is on screen
+      this.live = true;
+      this.host.querySelectorAll('video').forEach(function (v) { v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    }
+    for (var i = 0; i < N; i++) {
+      var t = ((i * PITCH - s) % LOOP + LOOP) % LOOP - LOOP / 2;       // unpushed offset from centre
+      var x = cx + t * (1 + 0.083 * Math.pow(t / R, 2));                // pushed outward
+      var d = Math.abs(x - cx) / R;
+      var w = 170 + 48 * d * d;
+      var xl = x - w / 2, xr = x + w / 2;
+      var hl = 280 + 92 * Math.pow(Math.abs(xl - cx) / R, 2.6);
+      var hr = 280 + 92 * Math.pow(Math.abs(xr - cx) / R, 2.6);
+      var yc = o.yc(d), H = Math.max(hl, hr);
+      var c = this.cards[i], el = c.el;
+      if (xr < -40 || xl > o.W + 40) { el.style.visibility = 'hidden'; continue; }
+      el.style.visibility = '';
+      var Wp = w * u, Hp = H * u, r = 15 * u;
+      var aL = (H - hl) / 2 * u, bL = (H + hl) / 2 * u, aR = (H - hr) / 2 * u, bR = (H + hr) / 2 * u;
+      el.style.width = Wp.toFixed(1) + 'px'; el.style.height = Hp.toFixed(1) + 'px';
+      el.style.transform = 'translate(' + (xl * u).toFixed(1) + 'px,' + ((yc - H / 2) * u).toFixed(1) + 'px)';
+      // rounded quad: left edge from aL to bL, right edge from aR to bR
+      var kl = (aR - aL) / Wp, kb = (bR - bL) / Wp; // slopes of top and bottom
+      el.style.clipPath = 'path("M' + f(r) + ' ' + f(aL + kl * r) +
+        ' L' + f(Wp - r) + ' ' + f(aR - kl * r) + ' Q' + f(Wp) + ' ' + f(aR) + ' ' + f(Wp) + ' ' + f(aR + r) +
+        ' L' + f(Wp) + ' ' + f(bR - r) + ' Q' + f(Wp) + ' ' + f(bR) + ' ' + f(Wp - r) + ' ' + f(bR - kb * r) +
+        ' L' + f(r) + ' ' + f(bL + kb * r) + ' Q0 ' + f(bL) + ' 0 ' + f(bL - r) +
+        ' L0 ' + f(aL + r) + ' Q0 ' + f(aL) + ' ' + f(r) + ' ' + f(aL + kl * r) + 'Z")';
+      c.play.style.left = (12 * u).toFixed(1) + 'px';
+      c.play.style.top = (bL - 12 * u - 34).toFixed(1) + 'px';
+    }
+  };
+  function f(n) { return n.toFixed(1); }
+
+  var desk = new Reel(document.getElementById('reel'), { W: 1440, R: 706, yc: function (d) { return 687 - 12 * d * d; } });
+  var mob = new Reel(document.getElementById('mreel'), { W: 640, R: 306, yc: function (d) { return 250 / (innerWidth / 640) / 2 - 12 * d * d; } });
+
+  /* time-based scroll from a long-running Web Animations clock, plus drag with momentum */
+  var clock = document.documentElement.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1e9 });
+  var s = 0, fling = 0, last = null, drag = null;
+  function unit() {
+    if (innerWidth <= 820) return innerWidth / 640;
+    return Math.min(innerWidth / 1440, innerHeight / 1080);
+  }
+  function tick() {
+    var now = clock.currentTime || 0, dt = last === null ? 0 : Math.min(.05, (now - last) / 1000);
+    last = now;
+    if (!drag) {
+      s += ((RM ? 0 : SPEED) + fling) * dt;
+      fling *= Math.pow(0.05, dt);              // loses about 95% of its speed every second
+      if (Math.abs(fling) < 1) fling = 0;
+    }
+    var u = unit();
+    if (innerWidth <= 820) mob.draw(s, u); else desk.draw(s, u);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  [desk.host, mob.host].forEach(function (host) {
+    host.addEventListener('pointerdown', function (e) {
+      drag = { x: e.clientX, t: performance.now(), v: 0 };
+      host.setPointerCapture(e.pointerId); host.classList.add('drag');
+    });
+    host.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var now = performance.now(), dx = (e.clientX - drag.x) / unit();
+      s -= dx;                                   // follows the pointer 1:1
+      var dtt = Math.max(1, now - drag.t);
+      drag.v = drag.v * 0.6 + (-dx / dtt * 1000) * 0.4;
+      drag.x = e.clientX; drag.t = now;
+    });
+    function end() {
+      if (!drag) return;
+      fling = performance.now() - drag.t < 80 ? drag.v : 0;
+      drag = null; host.classList.remove('drag');
+    }
+    host.addEventListener('pointerup', end);
+    host.addEventListener('pointercancel', end);
+  });
+
+  /* keep every clip on the same timestamp */
+  if (!RM) setInterval(function () {
+    var vids = document.querySelectorAll('.card video'), base = null;
+    vids.forEach(function (v) { if (base === null && v.readyState > 1) base = v.currentTime; });
+    if (base === null) return;
+    vids.forEach(function (v) {
+      if (v.readyState > 1 && v.duration && Math.abs(v.currentTime - base % v.duration) > .25) v.currentTime = base % v.duration;
+      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }, 1500);
+
+  /* doodles draw themselves in */
+  document.querySelectorAll('.dd').forEach(function (p) {
+    var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = RM ? 0 : L;
+  });
+
+  /* entrance, once */
+  if (!RM && innerWidth > 820) {
+    var E = 'cubic-bezier(.22,1,.36,1)';
+    function play(sel, kf, delay, dur) {
+      document.querySelectorAll(sel).forEach(function (el, i) {
+        el.animate(kf, { duration: dur || 900, delay: delay + i * 90, easing: E, fill: 'backwards' });
+      });
+    }
+    play('.frame .links, .frame .logo, .frame .pill', [{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], 60, 700);
+    play('.frame .badge', [{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'none' }], 220, 600);
+    play('.frame h1 span', [{ opacity: 0, transform: 'translateY(28px)', filter: 'blur(10px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], 320, 1000);
+    play('.frame .sub', [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 620, 800);
+    play('#reel', [{ opacity: 0, transform: 'translateY(60px)' }, { opacity: 1, transform: 'none' }], 760, 1200);
+    play('.frame .cta', [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], 1050, 700);
+    document.querySelectorAll('.dd').forEach(function (p, i) {
+      p.animate([{ strokeDashoffset: p.style.strokeDashoffset }, { strokeDashoffset: 0 }], { duration: 900, delay: 1250 + i * 160, easing: 'ease-out', fill: 'forwards' });
+    });
+    play('.frame .note', [{ opacity: 0 }, { opacity: 1 }], 1500, 700);
+  } else {
+    document.querySelectorAll('.dd').forEach(function (p) { p.style.strokeDashoffset = 0; });
+  }
+})();
+</script>
+</body>
+</html>

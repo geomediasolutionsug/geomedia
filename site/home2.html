@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="assets/live-edit.js"></script>
 <title>Home 2 · Geo Media Solutions</title>
 <meta name="description" content="Seen is believed. Photography, film, livestreams and design from one crew in Kampala.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -45,8 +44,38 @@ img,svg{display:block}
 body.dark-nav .nav{color:var(--white)} body.dark-nav .logo .lg{opacity:0} body.dark-nav .logo .lw{opacity:1}
 body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 @media (max-width:820px){.links{display:none}}
-@media (min-width:821px){.nav{width:min(920px,calc(100vw - 40px));justify-content:space-between;padding-left:22px}.links{gap:clamp(22px,2.6vw,34px);font-size:14px}}
 
+/* ---------- the story ---------- */
+#story{position:relative;height:1000vh}
+.hero{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
+.hl{position:absolute;left:0;right:0;top:41%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--ink)}
+.hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;white-space:nowrap}
+.letters{display:flex;align-items:center}
+.ch{display:inline-block;white-space:pre}
+.ch.sp{width:.26em}
+.icons{display:flex;align-items:center;gap:calc(var(--ic)*.2);margin-left:calc(var(--ic)*.32)}
+.icons:empty{margin:0}
+.icon{width:var(--ic);height:var(--ic);flex:none;opacity:0;shape-rendering:crispEdges}
+.ghost{position:absolute;pointer-events:none;shape-rendering:crispEdges}
+.flier{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform;shape-rendering:crispEdges;z-index:2}
+
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;z-index:1}
+.process{position:absolute;z-index:4;left:0;right:0;top:20%;padding:0 16px;text-align:center;opacity:0;pointer-events:none}
+.process.on{pointer-events:auto}
+.ph{margin:0;font:500 var(--pfs)/1.12 var(--display);letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.ph .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .55s cubic-bezier(.215,.61,.355,1),transform .55s cubic-bezier(.215,.61,.355,1),filter .55s cubic-bezier(.215,.61,.355,1);transition-delay:calc(var(--i)*.11s)}
+.process.in .ph .w{opacity:1;transform:none;filter:none}
+.ph .g{color:var(--muted)}
+.chip{display:inline-block;width:1.05em;height:.92em;border-radius:.16em;vertical-align:-.12em;margin:0 .14em;background:url(assets/img/geo-bride-700.webp) center 30%/cover;box-shadow:0 .06em .18em rgba(35,35,35,.18)}
+.psub{margin:calc(var(--pfs)*.42) auto 0;max-width:32ch;font-size:calc(var(--pfs)*.27);line-height:1.4;color:rgba(35,35,35,.72);opacity:0;transform:translateY(8px);transition:opacity .5s .7s,transform .5s .7s}
+.pbtn{display:inline-flex;align-items:center;gap:calc(var(--pfs)*.12);margin-top:calc(var(--pfs)*.38);height:calc(var(--pfs)*.64);padding:0 calc(var(--pfs)*.28) 0 calc(var(--pfs)*.32);border-radius:calc(var(--pfs)*.2);background:var(--ink);color:var(--bg);font-size:calc(var(--pfs)*.25);opacity:0;transform:translateY(8px);transition:opacity .5s .85s,transform .5s .85s,background .2s}
+.pbtn:hover{background:var(--green)}
+.pbtn svg{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.process.in .psub,.process.in .pbtn{opacity:1;transform:none}
+
+.cards{position:absolute;inset:0;z-index:2;pointer-events:none}
+.card img{width:100%;height:100%;object-fit:cover}
+.card{position:absolute;left:0;top:0;width:calc(var(--cw)*1px);height:calc(var(--cw)*1.32px);margin:calc(var(--cw)*-.66px) 0 0 calc(var(--cw)*-.5px);border-radius:calc(var(--cw)*.075px);background:var(--ink);overflow:hidden;box-shadow:0 calc(var(--cw)*.03px) calc(var(--cw)*.09px) rgba(35,35,35,.16),inset 0 0 0 1px rgba(255,255,255,.35);will-change:transform,opacity;opacity:0}
 
 
 footer{background:var(--black);color:rgba(255,255,255,.7);padding:28px clamp(20px,4vw,64px);display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;font-size:14px}
@@ -58,6 +87,16 @@ footer a:hover{color:var(--white)}
 .btn{display:inline-flex;align-items:center;height:56px;padding:0 28px;border-radius:99px;background:var(--black);color:var(--white);font:400 16px var(--text);transition:transform .25s var(--ease)}
 .btn:hover{transform:translateY(-2px)} .btn--g{background:transparent;color:var(--black);border:1.5px solid var(--black)}
 
+/* ---------- reduced motion: one complete static composition ---------- */
+body.rm #story{height:auto}
+/* phones and tablets: a short hero scroll instead of the long desktop one, then straight on to the next section */
+@media (hover:none) and (pointer:coarse) and (max-width:1100px){#story{height:300vh;height:300svh}}
+body.rm .hero{position:relative;height:auto;padding:130px 0 20px}
+body.rm .hl{position:relative;top:auto;height:auto;padding:0 16px}
+body.rm .hrow{position:relative;transform:none;white-space:normal;flex-wrap:wrap}
+body.rm .stage{position:relative;height:auto;min-height:100svh;padding:20px 0 60px}
+body.rm .process{position:relative;top:auto;opacity:1;padding-top:40px}
+body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 /* ---------- feature band ---------- */
 .band{position:relative;padding:72px max(20px,6vw) 64px;
   background:radial-gradient(80% 120% at 50% 0%,#16362C,#16362C 45%,#16362C);
@@ -116,8 +155,8 @@ footer a:hover{color:var(--white)}
 .cf-card.on .cf-grad{opacity:1}
 .cf-text{position:absolute;left:30px;right:30px;bottom:27px;z-index:3;pointer-events:none;opacity:0;transform:translateY(15px);transition:opacity 220ms ease,transform 300ms cubic-bezier(.22,1,.36,1)}
 .cf-card.on .cf-text{opacity:1;transform:none;transition:opacity 380ms ease 120ms,transform 520ms cubic-bezier(.22,1,.36,1) 80ms}
-.cf-label{display:block;margin-bottom:10px;font:400 14px/1 var(--text);opacity:.8}
-.cf-title{display:block;white-space:pre-line;font:700 clamp(28px,3.4vw,42px)/1 var(--display);letter-spacing:-.03em;text-wrap:balance;text-shadow:0 4px 24px rgba(22,54,44,.45)}
+.cf-label{display:block;margin-bottom:10px;font:400 10px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.cf-title{display:block;white-space:pre-line;font:700 clamp(31px,4vw,48px)/.9 var(--display);letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 5px 28px rgba(0,0,0,.5)}
 .cf-arrow{position:absolute;top:50%;z-index:1000;width:54px;height:54px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:99px;color:#000;background:rgba(255,255,255,.94);box-shadow:0 13px 35px rgba(0,0,0,.35);transform:translateY(-50%);cursor:pointer;transition:transform .22s ease,background-color .22s ease}
 .cf-arrow:hover{transform:translateY(-50%) scale(1.06);background:#fff}
 .cf-arrow:active{transform:translateY(-50%) scale(.96)}
@@ -154,7 +193,7 @@ footer a:hover{color:var(--white)}
 .ab-stack figure:nth-child(2){right:0;bottom:0;width:52%;height:62%;transform:rotate(5deg);border:8px solid #F4F4F4}
 .ab-stack .seal{position:absolute;left:52%;top:6%;z-index:2;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:14px;
   background:linear-gradient(160deg,#16362C,#16362C);color:#F4F4F4;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
-
+.about .k{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#232323}
 .about h2{margin:0;font-weight:600;font-size:clamp(34px,3.8vw,56px);line-height:1.04;letter-spacing:-.02em;color:#000000}
 .about p{margin:20px 0 0;max-width:46ch;font-size:16px;line-height:1.75;color:rgba(0,0,0,.78)}
 .vals{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 34px}
@@ -195,16 +234,14 @@ footer a:hover{color:var(--white)}
 @media (prefers-reduced-motion:reduce){.pr-route path{animation:none}}
 
 /* ---------- testimonials and the close, from Home 1 ---------- */
-.voices5{background:#FFFFFF;color:#232323;padding:clamp(72px,10vw,140px) clamp(20px,4vw,64px) clamp(72px,11vw,150px)}
+.voices5{background:#000;color:#F4F4F4;padding:0 clamp(20px,4vw,64px) clamp(72px,11vw,150px)}
 .voices5 .vin{max-width:1280px;margin:0 auto}
 .voices5 h2{margin:0 0 clamp(32px,4vw,56px);font:700 clamp(38px,5.4vw,80px)/1 var(--display);letter-spacing:-.035em}
-.quotes5{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px) clamp(28px,5vw,72px);align-items:start}
-.quote5{margin:0;display:flex;flex-direction:column;gap:18px;padding-top:22px;border-top:2px solid #EB9922;color:#232323}
-.quote5:first-child{grid-row:span 2;color:#16362C}
-.quote5:first-child blockquote{font-size:clamp(30px,3.6vw,52px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
-.quote5 blockquote{margin:0;font:500 clamp(19px,1.6vw,23px)/1.35 var(--display);letter-spacing:-.015em;text-wrap:pretty}
-.quote5 figcaption{font:400 15px/1.5 var(--text);color:rgba(35,35,35,.7)}
-.close5wrap{background:#FFFFFF;padding:0 clamp(20px,4vw,64px) clamp(20px,4vw,64px)}
+.quotes5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.quote5{margin:0;display:flex;flex-direction:column;gap:28px;padding:30px;border-radius:24px;background:#16362C}
+.quote5 blockquote{margin:0;font:500 clamp(19px,1.6vw,23px)/1.4 var(--display);letter-spacing:-.02em}
+.quote5 figcaption{margin-top:auto;padding-top:18px;border-top:1px solid #EB9922;font:400 10.5px/1.5 var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,244,244,.74)}
+.close5wrap{background:#000;padding:0 clamp(20px,4vw,64px) clamp(20px,4vw,64px)}
 .close5{padding:clamp(64px,10vw,140px) clamp(20px,4vw,64px);border-radius:32px;background:#16362C;color:#F4F4F4;text-align:center}
 .close5 h2{margin:0 auto;max-width:14ch;font:700 clamp(40px,6vw,92px)/1 var(--display);letter-spacing:-.04em;text-wrap:balance}
 .close5 h2 em{font-style:normal;color:#EB9922}
@@ -212,10 +249,10 @@ footer a:hover{color:var(--white)}
 .close5 .b5{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:99px;background:#F4F4F4;color:#16362C;font:400 16px var(--text);transition:transform .25s var(--ease)}
 .close5 .b5:hover{transform:translateY(-2px)} .close5 .b5 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .close5 .b5.g{background:transparent;color:#F4F4F4;border:1px solid rgba(244,244,244,.3)}
-@media (max-width:900px){.quotes5{grid-template-columns:1fr}.quote5:first-child{grid-row:auto}}
+@media (max-width:900px){.quotes5{grid-template-columns:1fr}}
 
 /* ---------- footer ---------- */
-.sf{background:#232323;color:#F4F4F4;padding:clamp(56px,8vw,110px) clamp(20px,4vw,64px) 28px;border-top:1px solid rgba(244,244,244,.12)}
+.sf{background:#000;color:#F4F4F4;padding:clamp(56px,8vw,110px) clamp(20px,4vw,64px) 28px;border-top:1px solid rgba(244,244,244,.12)}
 .sf-in{max-width:1280px;margin:0 auto}
 .sf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(40px,6vw,80px);border-bottom:1px solid rgba(244,244,244,.12)}
 .sf-top h2{margin:0;max-width:12ch;font:700 clamp(40px,6.4vw,96px)/.95 var(--display);letter-spacing:-.04em;text-wrap:balance}
@@ -262,147 +299,141 @@ footer a:hover{color:var(--white)}
 .pr-note .pr-panel{background:#F4F4F4;border-color:rgba(22,54,44,.12)}
 .pr-note.gold,.pr-note.clay,.pr-note.sage{--ink:#EB9922}
 .pr-note .pr-pin{color:#EB9922}
-/* services: a plain index, the names do the work */
-.svx{background:#FFFFFF;color:#232323;padding:clamp(72px,9vw,128px) max(20px,6vw)}
-.svx-in{max-width:1180px;margin:0 auto}
-.svx h2{margin:0 0 clamp(28px,4vw,48px);max-width:16ch;font:700 clamp(36px,4.6vw,64px)/1.02 var(--display);letter-spacing:-.035em;color:#16362C;text-wrap:balance}
-.svx-list{margin:0;padding:0;list-style:none;border-top:1px solid rgba(22,54,44,.16)}
-.svx-list li{border-bottom:1px solid rgba(22,54,44,.16)}
-.svx-list a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 28px;gap:24px;align-items:center;padding:clamp(18px,2.4vw,30px) 0;transition:color .3s var(--ease)}
-.svx-n{font:600 clamp(28px,3.6vw,50px)/1.05 var(--display);letter-spacing:-.03em;color:#16362C;transition:transform .45s var(--ease)}
-.svx-d{max-width:38ch;font-size:16px;line-height:1.5;color:rgba(35,35,35,.72)}
-.svx-list svg{width:26px;height:26px;fill:none;stroke:#EB9922;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
-@media (hover:hover){.svx-list a:hover .svx-n{transform:translateX(10px)}.svx-list a:hover svg{transform:translateX(4px)}}
-.svx-list a:focus-visible{outline:2px solid #EB9922;outline-offset:4px}
-@media (max-width:700px){.svx-list a{grid-template-columns:1fr 24px;gap:6px 16px}.svx-d{grid-column:1;grid-row:2}.svx-list svg{grid-row:1 / span 2;grid-column:2}}
-::selection{background:#EB9922;color:#232323}
 </style>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/glass-nav.css">
-<link rel="stylesheet" href="assets/nav-menu.css">
 <script src="assets/glass-nav.js" defer></script>
-<script src="assets/nav-menu.js" defer></script>
-<link rel="stylesheet" href="assets/keyhero.css">
-<link rel="stylesheet" href="assets/timeline.css">
-<script src="assets/timeline.js" defer></script>
-<script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js","three/addons/":"./assets/vendor/three/addons/","rapier":"https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/rapier.es.js"}}</script>
-<script type="module" src="assets/keyhero.js"></script>
 </head>
 <body>
-<div class="kh-loader" id="khLoader" aria-hidden="true"><p><span>Every frame tells <em>your</em> story.</span></p></div>
 
 <header class="nav">
-  <a class="logo" href="#top" aria-label="Geo Media Solutions, home" data-e="@nav.a1"><img class="lg" src="assets/brand/logo-compact-green.svg" alt="" height="34" data-e="@nav.img1"><img class="lw" src="assets/brand/logo-compact-white.svg" alt="" height="34" data-e="@nav.img2"></a>
-  <nav class="links" aria-label="Homepage designs"><a href="index.html">Home 1</a><a href="home2.html" aria-current="page">Home 2</a><a href="home3.html">Home 3</a><a href="home4.html">Home 4</a></nav>
-  <a class="pillbtn" href="studio.html#start" data-e="@nav.a7">Book a shoot<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-  <button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Menu"><span></span><span></span></button>
+  <a class="logo" href="#top" aria-label="Geo Media Solutions, home"><img class="lg" src="assets/brand/logo-compact-green.svg" alt="" height="34"><img class="lw" src="assets/brand/logo-compact-white.svg" alt="" height="34"></a>
+  <nav class="links" aria-label="Homepage designs"><a href="index.html"><span class="hl2">Home&nbsp;</span>1</a><a href="home2.html" aria-current="page"><span class="hl2">Home&nbsp;</span>2</a><a href="home3.html"><span class="hl2">Home&nbsp;</span>3</a><a href="home4.html"><span class="hl2">Home&nbsp;</span>4</a><a href="home5.html"><span class="hl2">Home&nbsp;</span>5</a></nav>
+  <a class="pillbtn" href="studio.html#start">Book a shoot<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 </header>
-<div class="mpanel" id="mpanel"><a href="index.html">Home 1</a><a href="home2.html" aria-current="page">Home 2</a><a href="home3.html">Home 3</a><a href="home4.html">Home 4</a><div class="mp-sub"><a href="privacy.html" data-e="@menu.a6">Privacy</a><a href="terms.html" data-e="@menu.a7">Terms</a></div></div>
 
 <main id="top">
-<!-- first: the keychain hero (Geo mark and camera charms); second: the edit timeline whose clips fly into the sentence -->
-<section class="kh" id="kh" aria-labelledby="kh-h">
-  <canvas class="kh-canvas" id="khCanvas" aria-hidden="true"></canvas>
-  <img class="kh-still" src="assets/brand/logo-mark-green.svg" alt="" width="90" height="86" data-e="kh.img1">
-  <div class="kh-content">
-    <h1 class="kh-h" id="kh-h" data-e="kh.h1"><span class="m"><span>Trusted</span></span><span class="m"><span>on <em>sight.</em></span></span></h1>
-    <div class="kh-side">
-      <p class="kh-sub" data-e="kh.p1">People decide in a glance.<br>We make yours the obvious choice.</p>
-      <a class="kh-btn" href="studio.html#start" data-e="kh.a1">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<section id="story" aria-label="Geo Media Solutions">
+  <header class="hero" id="hero">
+    <h1 class="hl" id="hl" aria-label="Seen is believed.">
+      <div class="hrow" id="hrow" aria-hidden="true"><div class="letters" id="letters"></div><div class="icons" id="icons"></div></div>
+    </h1>
+    <svg class="flier" id="flier" viewBox="0 0 9 9" aria-hidden="true"></svg>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="process" id="process">
+      <p class="ph" id="ph">
+        <span class="w g" style="--i:0">Same</span> <span class="w" style="--i:1">product</span> <span class="w" style="--i:2"><span class="chip" role="img" aria-label="A bride in a vintage car"></span></span> <span class="w g" style="--i:3">new</span> <span class="w" style="--i:4">picture</span><br>
+        <span class="w" style="--i:5">priced</span> <span class="w g" style="--i:6">by</span> <span class="w" style="--i:7">what</span> <span class="w" style="--i:8">people</span> <span class="w" style="--i:9">see.</span>
+      </p>
+      <p class="psub">People rarely pay for the thing itself. They pay for the picture of it in their head.</p>
+      <a class="pbtn" href="studio.html#work">See how we frame it<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
+
+    <div class="cards" id="cards" aria-hidden="true">
+      <div class="card"><img src="assets/hero-cards/geo-frame.webp" alt="A smiling woman framing the camera with her fingers" decoding="async"></div>
+      <div class="card"><img src="assets/hero-cards/geo-bride-700.webp" alt="A bride in a vintage car" decoding="async"></div>
+      <div class="card"><img src="assets/hero-cards/portrait-glasses.jpg" alt="A young man in round glasses lit by a golden spotlight" decoding="async"></div>
+      <div class="card"><img src="assets/img/photo-f107307775-500.webp" alt="A lake shore at Kampala" decoding="async"></div>
+      <div class="card"><img src="assets/img/geo-poster-700.webp" alt="A poster of a family portrait session" decoding="async"></div>
+      <div class="card"><img src="assets/img/photo-f182219186-500.webp" alt="Dancers in orange at an outdoor event" decoding="async"></div>
+      <div class="card"><img src="assets/hero-cards/photo-v-filming-500.webp" alt="A camera monitor on set" decoding="async"></div>
+      <div class="card"><img src="assets/img/photo-f147886481-500.webp" alt="An operator filming a crowd" decoding="async"></div>
+      <div class="card"><img src="assets/hero-cards/geo-vision.webp" alt="A poster: Your vision, our creativity" decoding="async"></div>
+      <div class="card"><img src="assets/img/photo-v-photographer-500.webp" alt="A photographer at work" decoding="async"></div>
+      <div class="card"><img src="assets/img/photo-f64430123-500.webp" alt="Two videographers filming outdoors" decoding="async"></div>
+      <div class="card"><img src="assets/img/photo-f63286416-500.webp" alt="A stage event in a marquee" decoding="async"></div>
+    </div>
+
   </div>
 </section>
-<section class="tl" id="tl" aria-labelledby="tl-h">
-  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="tlSquircle" clipPathUnits="objectBoundingBox"><path id="tlSquirclePath" d=""/></clipPath></defs></svg>
-  <div class="tl-block">
-    <div class="tl-box" data-tone="dark">
-      <div class="tl-panel"></div>
-      <button class="tl-pause" type="button" aria-label="Pause the timeline" aria-pressed="false"><svg class="i-pause" viewBox="0 0 11 12" aria-hidden="true"><rect x="0" y="0" width="3.6" height="12" rx="1"/><rect x="7.4" y="0" width="3.6" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 .8v10.4c0 .6.7 1 1.2.7l8.3-5.2c.5-.3.5-1 0-1.3L2.2.1C1.7-.2 1 .2 1 .8z"/></svg></button>
-      <div class="tl-ruler" aria-hidden="true"></div>
-      <div class="tl-lane tl-v1" aria-hidden="true"></div><div class="tl-lane tl-v2" aria-hidden="true"></div>
-      <span class="tl-lab tl-lab1" aria-hidden="true">V1</span><span class="tl-lab tl-lab2" aria-hidden="true">V2</span>
-      <div class="tl-slot" data-i="0" style="left:9.5%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-photographer-500.webp" data-src="assets/video/v-photographer.mp4" aria-hidden="true"></video></div></div></div>
-      <div class="tl-slot" data-i="1" style="left:22.9%;top:58.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-filming-500.webp" data-src="assets/video/v-filming.mp4" aria-hidden="true"></video></div></div></div>
-      <div class="tl-slot" data-i="2" style="left:34.1%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-studio-500.webp" data-src="assets/video/v-studio.mp4" aria-hidden="true"></video></div></div></div>
-      <div class="tl-slot" data-i="3" style="left:50.6%;top:58.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-lens-500.webp" data-src="assets/video/v-lens.mp4" aria-hidden="true"></video></div></div></div>
-      <div class="tl-slot" data-i="4" style="left:66.2%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-shapes-500.webp" data-src="assets/video/v-shapes.mp4" aria-hidden="true"></video></div></div></div>
-      <div class="tl-head" aria-hidden="true"><span class="tl-tc">00:02.40</span></div>
+
+  <section class="band" aria-label="How we work">
+    <div class="panel">
+      <div class="feat">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="5"/><path d="M44 20l10-10M50 10h4v4"/></svg>
+        <h3>Planned</h3><p>A call, a shot list and a quote in one working day.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="22" width="36" height="26" rx="4"/><path d="M46 30l10-6v20l-10-6"/><circle cx="22" cy="16" r="5"/><circle cx="36" cy="16" r="5"/></svg>
+        <h3>Shot</h3><p>Crew, kit and the backup kit, early. You only see the calm.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50L40 24"/><path d="M40 24l6-12 6 6-12 6z"/><path d="M14 50c-4 0-6 3-6 6 4 0 9-1 9-5"/></svg>
+        <h3>Crafted</h3><p>Edits, grades and graphics with two review rounds.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M32 32V16M32 32l14 8M32 32l-14 8"/></svg>
+        <h3>Everywhere</h3><p>Sized for social, web, print and broadcast, the same week.</p>
+      </div>
     </div>
-  </div>
-  <div class="tl-say">
-    <h2 class="tl-h" id="tl-h" data-e="tl.h1">We make <span class="tl-gap"></span> the photos, films <span class="tl-gap"></span> and livestreams <span class="tl-gap"></span> that get you <span class="tl-gap"></span> <em>chosen</em> before <span class="tl-gap"></span> anyone reads a word.</h2>
-  </div>
-  <div class="tl-spacer"></div>
-</section>
+  </section>
 
-  
-
-  <section class="svx" aria-labelledby="svc-h">
-    <div class="svx-in">
-      <h2 id="svc-h" data-e="svx.h1">Five ways to be taken seriously.</h2>
-      <ul class="svx-list">
-        <li><a href="studio.html" data-e="svx.a1"><span class="svx-n" data-e="svx.t1">Photography</span><span class="svx-d" data-e="svx.t2">The only part of the event that outlives the catering.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="studio.html" data-e="svx.a2"><span class="svx-n" data-e="svx.t3">Filmmaking</span><span class="svx-d" data-e="svx.t4">A report gets skimmed. A three-minute film gets forwarded.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="studio.html" data-e="svx.a3"><span class="svx-n" data-e="svx.t5">Content creation</span><span class="svx-d" data-e="svx.t6">Posting once is a whisper. Every week is a reputation.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="studio.html" data-e="svx.a4"><span class="svx-n" data-e="svx.t7">Livestreaming</span><span class="svx-d" data-e="svx.t8">An audience forgives a slow speaker, never a frozen screen.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="studio.html" data-e="svx.a5"><span class="svx-n" data-e="svx.t9">Web &amp; graphic design</span><span class="svx-d" data-e="svx.t10">Consistency looks expensive. One look across page, poster and film.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      </ul>
+  <section class="tiles" aria-labelledby="svc-h">
+    <h2 id="svc-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Services</h2>
+    <div class="grid">
+      <a class="tile t-green" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.8 2.8M15.2 15.2L18 18M6 18l2.8-2.8M15.2 8.8L18 6"/></svg></span><h3>Photography</h3><p>The only part of the event that outlives the catering.</p></a>
+      <a class="tile t-brown" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg></span><h3>Filmmaking</h3><p>A report gets skimmed. A three-minute film gets forwarded.</p></a>
+      <a class="tile t-clay" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-3-6-6-6-9a6 6 0 0 1 12 0c0 3-2 6-6 9z"/><path d="M12 21V9M12 13l-3-3M12 15l3-3"/></svg></span><h3>Content creation</h3><p>Posting once is a whisper. Every week is a reputation.</p></a>
+      <a class="tile t-dark" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg></span><h3>Livestreaming</h3><p>An audience forgives a slow speaker, never a frozen screen.</p></a>
+      <a class="tile t-tan" href="studio.html#services"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h9"/></svg></span><h3>Web &amp; graphic design</h3><p>Consistency looks expensive. One look across page, poster and film.</p></a>
     </div>
   </section>
 
 
 <section class="cflow" id="cflow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects">
   <div class="cf-stage">
-    <button type="button" class="cf-card" data-i="0" aria-label="Show A cultural day, filmed"><img src="assets/img/photo-f182219186-960.webp" alt="Children in orange bark-cloth dresses perform on an outdoor stage" draggable="false" decoding="async" data-e="cflow.img1"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t1"><span class="cf-label">Film</span><span class="cf-title">A cultural day,
-filmed</span></span></button>
-    <button type="button" class="cf-card" data-i="1" aria-label="Show Field stories on Lake Victoria"><img src="assets/img/photo-f107307775-960.webp" alt="Fishing boats pulled up on a sandy shore of Lake Victoria under grey cloud" draggable="false" decoding="async" data-e="cflow.img2"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t2"><span class="cf-label">Film</span><span class="cf-title">Field stories on
-Lake Victoria</span></span></button>
-    <button type="button" class="cf-card" data-i="2" aria-label="Show Events that outlive the catering"><img src="assets/img/photo-f63286416-960.webp" alt="A photographer shoots a line of women in matching dresses at an evening celebration" draggable="false" decoding="async" data-e="cflow.img3"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t3"><span class="cf-label">Photography</span><span class="cf-title">Events that outlive
-the catering</span></span></button>
-    <button type="button" class="cf-card" data-i="3" aria-label="Show Two days, no drops"><img src="assets/img/photo-f24890804-960.webp" alt="A production team watches a wall of camera monitors in a control room" draggable="false" decoding="async" data-e="cflow.img4"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t4"><span class="cf-label">Livestream</span><span class="cf-title">Two days,
-no drops</span></span></button>
-    <button type="button" class="cf-card" data-i="4" aria-label="Show The whole hall, in one move"><img src="assets/img/photo-f147886481-960.webp" alt="A camera operator on a gimbal films a full conference hall from the aisle" draggable="false" decoding="async" loading="lazy" data-e="cflow.img5"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t5"><span class="cf-label">Conference</span><span class="cf-title">The whole hall,
-in one move</span></span></button>
-    <button type="button" class="cf-card" data-i="5" aria-label="Show Stories for the classroom"><img src="assets/img/photo-f38608680-960.webp" alt="Schoolchildren in orange uniforms look through new English textbooks" draggable="false" decoding="async" loading="lazy" data-e="cflow.img6"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t6"><span class="cf-label">Content</span><span class="cf-title">Stories for
-the classroom</span></span></button>
-    <button type="button" class="cf-card" data-i="6" aria-label="Show Campaign shirts and banners"><img src="assets/img/photo-f115251071-960.webp" alt="A printer lifts a screen off a yellow T-shirt beside a heat press" draggable="false" decoding="async" loading="lazy" data-e="cflow.img7"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t7"><span class="cf-label">Print</span><span class="cf-title">Campaign shirts
-and banners</span></span></button>
-    <button type="button" class="cf-card" data-i="7" aria-label="Show Crew on the road"><img src="assets/img/photo-f64430123-960.webp" alt="A film crew sets up a camera on location" draggable="false" decoding="async" loading="lazy" data-e="cflow.img8"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text" data-e="cflow.t8"><span class="cf-label">On location</span><span class="cf-title">Crew on
-the road</span></span></button>
+    <button type="button" class="cf-card" data-i="0" aria-label="Show Silent Geometry"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1600&q=88" alt="Minimal contemporary house" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 01</span><span class="cf-title">Silent
+Geometry</span></span></button>
+    <button type="button" class="cf-card" data-i="1" aria-label="Show Blue Interval"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=88" alt="Modern glass building against the sky" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 02</span><span class="cf-title">Blue
+Interval</span></span></button>
+    <button type="button" class="cf-card" data-i="2" aria-label="Show Warm Horizons"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=88" alt="Warm contemporary residence" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 03</span><span class="cf-title">Warm
+Horizons</span></span></button>
+    <button type="button" class="cf-card" data-i="3" aria-label="Show Living Grid"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=88" alt="Open modern workspace" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 04</span><span class="cf-title">Living
+Grid</span></span></button>
+    <button type="button" class="cf-card" data-i="4" aria-label="Show Concrete Rhythm"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1600&q=88" alt="Geometric concrete building" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 05</span><span class="cf-title">Concrete
+Rhythm</span></span></button>
+    <button type="button" class="cf-card" data-i="5" aria-label="Show Parallel Light"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=88" alt="Repeating architectural facade" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 06</span><span class="cf-title">Parallel
+Light</span></span></button>
+    <button type="button" class="cf-card" data-i="6" aria-label="Show Open Circuit"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=88" alt="Modern high-rise architecture" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 07</span><span class="cf-title">Open
+Circuit</span></span></button>
+    <button type="button" class="cf-card" data-i="7" aria-label="Show Night Structure"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1600&q=88" alt="City architecture at night" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 08</span><span class="cf-title">Night
+Structure</span></span></button>
   </div>
   <button type="button" class="cf-arrow l" id="cfPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
   <button type="button" class="cf-arrow r" id="cfNext" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-  
+  <div class="cf-count" aria-hidden="true"><span id="cfNow">01</span><span class="cf-line"><i id="cfBar"></i></span><span>08</span></div>
 </section>
 
   <section class="about" aria-labelledby="about-h">
     <div class="in">
       <div class="ab-stack">
-        <figure><img src="assets/img/geo-poster-700.webp" alt="An editorial portrait poster in warm brown" loading="lazy" width="700" height="875" data-e="about.img1"></figure>
-        <figure><img src="assets/img/geo-bride-700.webp" alt="A bride in a vintage car" loading="lazy" width="700" height="933" data-e="about.img2"></figure>
-        <div class="seal" data-e="about.t1">One crew<br>Kampala</div>
+        <figure><img src="assets/img/geo-poster-700.webp" alt="An editorial portrait poster in warm brown" loading="lazy" width="700" height="875"></figure>
+        <figure><img src="assets/img/geo-bride-700.webp" alt="A bride in a vintage car" loading="lazy" width="700" height="933"></figure>
+        <div class="seal">One crew<br>Kampala</div>
       </div>
       <div>
-        
-        <h2 id="about-h" data-e="about.h1">One crew. Every frame.</h2>
-        <p data-e="about.p1">Most good organisations are badly photographed. We plan, shoot, stream and design under one roof, so nothing gets lost between suppliers and every piece looks like it came from the same idea.</p>
-        <div class="vals" data-e="about.t2"><span>Planned first</span><span>Consent always</span><span>Backup kit, always</span><span>Delivered that week</span></div>
-        <a class="btn btn--big btn--dark" href="studio.html" data-e="about.a1">Meet the studio</a>
+        <p class="k">About Geo Media</p>
+        <h2 id="about-h">One crew. Every frame.</h2>
+        <p>Most good organisations are badly photographed. We plan, shoot, stream and design under one roof, so nothing gets lost between suppliers and every piece looks like it came from the same idea.</p>
+        <div class="vals"><span>Planned first</span><span>Consent always</span><span>Backup kit, always</span><span>Delivered that week</span></div>
+        <a class="btn btn--big btn--dark" href="studio.html">Meet the studio</a>
       </div>
     </div>
   </section>
 
-<section class="proc" id="how" data-tone="dark" aria-labelledby="proc-h">
+<section class="proc" id="how" aria-labelledby="proc-h">
   <div class="proc-in">
-    <h2 id="proc-h" data-e="how.h1">From first call to final cut</h2>
+    <h2 id="proc-h">From first call to final cut</h2>
     <div class="pr-board">
         <svg class="pr-route" viewBox="0 0 1000 930" preserveAspectRatio="none" aria-hidden="true"><path d="M 290 150 C 500 150, 550 220, 710 220 C 850 220, 500 340, 290 470 C 290 580, 560 530, 760 530 C 950 530, 500 660, 290 765"/></svg>
         <ol class="pr-notes">
-        <li class="pr-note gold"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num" data-e="how.t1">01</span><h3 data-e="how.h2">Tell us the feeling</h3><p data-e="how.p1">Five lines: what it is, where, when, and how people should feel afterwards.</p></div></article></li>
-        <li class="pr-note sage"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num" data-e="how.t2">02</span><h3 data-e="how.h3">We plan the shot</h3><p data-e="how.p2">A call, a plan and a quote within one working day, so nothing is left to chance.</p></div></article></li>
-        <li class="pr-note clay"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num" data-e="how.t3">03</span><h3 data-e="how.h4">We arrive ready</h3><p data-e="how.p3">Crew, kit and the backup kit, early. Your audience only ever sees the calm.</p></div></article></li>
-        <li class="pr-note gold"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num" data-e="how.t4">04</span><h3 data-e="how.h5">You shape the cut</h3><p data-e="how.p4">Photo selects in 48 hours and two review rounds on every film, while it matters.</p></div></article></li>
-        <li class="pr-note sage"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num" data-e="how.t5">05</span><h3 data-e="how.h6">It goes everywhere</h3><p data-e="how.p5">Files sized for social, web, print and broadcast, and the stream recording that week.</p></div></article></li>
+        <li class="pr-note gold"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">01</span><h3>Tell us the feeling</h3><p>Five lines: what it is, where, when, and how people should feel afterwards.</p></div></article></li>
+        <li class="pr-note sage"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">02</span><h3>We plan the shot</h3><p>A call, a plan and a quote within one working day, so nothing is left to chance.</p></div></article></li>
+        <li class="pr-note clay"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">03</span><h3>We arrive ready</h3><p>Crew, kit and the backup kit, early. Your audience only ever sees the calm.</p></div></article></li>
+        <li class="pr-note gold"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">04</span><h3>You shape the cut</h3><p>Photo selects in 48 hours and two review rounds on every film, while it matters.</p></div></article></li>
+        <li class="pr-note sage"><article class="pr-card"><svg class="pr-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .117 1.993L16 5v4.764l1.894 3.789c.054.108.088.22.1.331L18 14v2a1 1 0 0 1-.883.993L17 17h-4v4a1 1 0 0 1-1.993.117L11 21v-4H7a1 1 0 0 1-.993-.883L6 16v-2c0-.117.02-.23.06-.34l.046-.107L8 9.762V5a1 1 0 0 1-.117-1.993L8 3h8Z"/></svg><div class="pr-panel"><span class="pr-num">05</span><h3>It goes everywhere</h3><p>Files sized for social, web, print and broadcast, and the stream recording that week.</p></div></article></li>
         </ol>
   </div>
 </section>
@@ -410,42 +441,336 @@ the road</span></span></button>
 <!-- TESTIMONIALS: placeholders. Replace with real clients' words, used with their permission. -->
 <section class="voices5" aria-labelledby="v5-h">
   <div class="vin">
-    <h2 id="v5-h" data-e="voices5.h1">Don&rsquo;t take our word for it</h2>
+    <h2 id="v5-h">Don&rsquo;t take our word for it</h2>
     <div class="quotes5">
-      <figure class="quote5"><blockquote data-e="voices5.q1">The stream ran for two days without a single drop.</blockquote><figcaption data-e="voices5.c1">Client name &middot; Livestream</figcaption></figure>
-      <figure class="quote5"><blockquote data-e="voices5.q2">They listened to our people first and filmed second.</blockquote><figcaption data-e="voices5.c2">Client name &middot; Filmmaking</figcaption></figure>
-      <figure class="quote5"><blockquote data-e="voices5.q3">Every piece looked like it belonged to the same campaign.</blockquote><figcaption data-e="voices5.c3">Client name &middot; Content</figcaption></figure>
+      <figure class="quote5"><blockquote>The stream ran for two days without a single drop.</blockquote><figcaption>Client name &middot; Livestream</figcaption></figure>
+      <figure class="quote5"><blockquote>They listened to our people first and filmed second.</blockquote><figcaption>Client name &middot; Filmmaking</figcaption></figure>
+      <figure class="quote5"><blockquote>Every piece looked like it belonged to the same campaign.</blockquote><figcaption>Client name &middot; Content</figcaption></figure>
     </div>
   </div>
 </section>
 
 <div class="close5wrap">
-  <section class="close5" data-tone="dark" aria-labelledby="close5-h">
-    <h2 id="close5-h" data-e="close5.h1">The best ideas turn up in the <em>first</em> conversation</h2>
-    <div class="acts"><a class="b5" href="studio.html#start" data-e="close5.a1">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b5 g" href="studio.html" data-e="close5.a2">About the studio</a></div>
+  <section class="close5" aria-labelledby="close5-h">
+    <h2 id="close5-h">The best ideas turn up in the <em>first</em> conversation</h2>
+    <div class="acts"><a class="b5" href="studio.html#start">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b5 g" href="studio.html">See the studio</a></div>
   </section>
 </div>
 </main>
 
-<footer class="sf" data-tone="dark">
+<footer class="sf">
   <div class="sf-in">
     <div class="sf-top">
-      <h2 data-e="@footer.h1">Seen is <span>believed.</span></h2>
-      <a class="sf-cta" href="studio.html#start" data-e="@footer.a1">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <h2>Seen is <span>believed.</span></h2>
+      <a class="sf-cta" href="studio.html#start">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="sf-cols">
       <div class="sf-brand">
-        <img src="assets/brand/logo-stacked-white.svg" alt="Geo Media Solutions" width="84" height="84" data-e="@footer.img1">
-        <p data-e="@footer.p1">Photography, film, livestreams and design from one crew in Kampala.</p>
+        <img src="assets/brand/logo-stacked-white.svg" alt="Geo Media Solutions" width="84" height="84">
+        <p>Photography, film, livestreams and design from one crew in Kampala.</p>
       </div>
-      <nav aria-label="Studio"><h3 data-e="@footer.h2">Studio</h3><ul><li><a href="studio.html" data-e="@footer.a2">About</a></li><li><a href="studio.html#work" data-e="@footer.a3">Work</a></li><li><a href="studio.html" data-e="@footer.a4">Services</a></li><li><a href="studio.html#start" data-e="@footer.a5">Contact</a></li><li><a href="credits.html" data-e="@footer.a6">Photo credits</a></li></ul></nav>
-      <nav aria-label="Services"><h3 data-e="@footer.h3">Services</h3><ul><li><a href="studio.html" data-e="@footer.a7">Photography</a></li><li><a href="studio.html" data-e="@footer.a8">Filmmaking</a></li><li><a href="studio.html" data-e="@footer.a9">Content creation</a></li><li><a href="studio.html" data-e="@footer.a10">Livestreaming</a></li><li><a href="studio.html" data-e="@footer.a11">Web &amp; graphic design</a></li></ul></nav>
-      <div><h3 data-e="@footer.h4">Contact</h3><address><a href="mailto:hello@geomedia.example" data-e="@footer.a12">hello@geomedia.example</a><span data-e="@footer.t1">Kampala, Uganda</span><a href="studio.html#start" data-e="@footer.a13">Start a project</a></address></div>
+      <nav aria-label="Studio"><h3>Studio</h3><ul><li><a href="studio.html">About the studio</a></li><li><a href="studio.html#work">Work</a></li><li><a href="studio.html#on-air">On air</a></li><li><a href="credits.html">Credits</a></li></ul></nav>
+      <nav aria-label="Services"><h3>Services</h3><ul><li><a href="studio.html#services">Photography</a></li><li><a href="studio.html#services">Filmmaking</a></li><li><a href="studio.html#services">Content creation</a></li><li><a href="studio.html#services">Livestreaming</a></li><li><a href="studio.html#services">Web &amp; graphic design</a></li></ul></nav>
+      <div><h3>Contact</h3><address><a href="mailto:hello@geomedia.example">hello@geomedia.example</a><span>Kampala, Uganda</span><a href="studio.html#start">Start a project</a></address></div>
     </div>
-    <div class="sf-base"><span data-e="@footer.t2">&copy; 2026 Geo Media Solutions, Kampala</span><span class="sf-legal"><a href="privacy.html" data-e="@footer.a14">Privacy</a> &nbsp;·&nbsp; <a href="terms.html" data-e="@footer.a15">Terms</a> &nbsp;·&nbsp; <a href="#top" data-e="@footer.a16">Back to top</a></span></div>
+    <div class="sf-base"><span>&copy; 2026 Geo Media Solutions, Kampala</span><a href="#top">Back to top</a></div>
   </div>
 </footer>
 
+<script>
+(function () {
+  'use strict';
+  var D = document, R = D.documentElement, B = D.body;
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  if (rm) B.classList.add('rm');
+
+  /* ---------- helpers ---------- */
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var seg = function (v, a, b) { return clamp((v - a) / (b - a), 0, 1); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var eOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var eInOut = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var back = function (t) { var c1 = 1.15, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+  function bez(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var lo = 0, hi = 1, t = x;
+      for (var i = 0; i < 24; i++) {
+        var cx = 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t;
+        if (cx < x) lo = t; else hi = t; t = (lo + hi) / 2;
+      }
+      return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t;
+    };
+  }
+  var eGlide = bez(.25, .75, .2, 1);
+  var $ = function (id) { return D.getElementById(id); };
+
+  /* ---------- measure ---------- */
+  var W, H, mobile, cw;
+  var story = $('story'), stage = $('stage');
+  function measure() {
+    W = innerWidth; H = innerHeight;
+    mobile = W < 820 && W < H * 1.1;
+    var n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
+    var u = Math.min(W / 1440, H / 800);
+    var hfs = mobile ? Math.min(W * .12, H * .09) : Math.min(W * .074, H * .135);
+    cw = mobile ? Math.min(W * .30, H * .2) : Math.min(W / 1440, H / 780) * 218;
+    var s = R.style;
+    s.setProperty('--u', u + 'px'); s.setProperty('--n', n);
+    s.setProperty('--hfs', hfs + 'px'); s.setProperty('--ic', (hfs * .62) + 'px');
+    s.setProperty('--pfs', (mobile ? Math.min(W * .085, 40) : Math.min(W * .0335, H * .062)) + 'px');
+    s.setProperty('--sfs', (mobile ? Math.min(W * .09, 44) : Math.min(W * .042, H * .078)) + 'px');
+    s.setProperty('--mfs', (mobile ? Math.min(W * .11, H * .075) : Math.min(W * .05, H * .1)) + 'px');
+    s.setProperty('--camw', (mobile ? Math.min(W * .62, H * .34) : Math.min(W * .19, H * .36)) + 'px');
+    s.setProperty('--cw', cw);
+    $('process').style.top = mobile ? '17%' : '20%';
+  }
+
+  /* ---------- pixel icons (9 x 9). k ink, g green, o orange, w white ---------- */
+  var PAL = { k: '#000000', g: '#16362C', o: '#EB9922', w: '#FFFFFF' };
+  function wedgeGrid() {
+    var rows = ['kkkkkkkkk'];
+    for (var r = 1; r <= 4; r++) {
+      var pad = Array(r).join('.'), inner = Array(9 - 2 * r + 1).join('o');
+      rows.push(pad + 'k' + inner + 'k' + pad);
+    }
+    rows.push('....k....', '.........', '.........');
+    return rows;
+  }
+  var ICONS = [
+    wedgeGrid(),
+    ['...kkk...', 'kkkkkkkkk', 'kwwwwwwok', 'kwwkkkwwk', 'kwkgggkwk', 'kwkgwgkwk', 'kwkgggkwk', 'kwwkkkwwk', 'kkkkkkkkk'],
+    ['..kkkkk..', '.kgggggk.', 'kggwwwggk', 'kgwooowgk', 'kgwooowgk', 'kgwooowgk', 'kggwwwggk', '.kgggggk.', '..kkkkk..'],
+    ['kokokokok', 'kkkkkkkkk', 'kwwwwwwwk', 'kwwwwwwwk', 'kwkkkwwwk', 'kwwwwwwwk', 'kwkkkkkwk', 'kwwwwwwwk', 'kkkkkkkkk'],
+    ['...kkk...', '.kk...kk.', 'k..kkk..k', 'k.k...k.k', 'k.k.o.k.k', 'k.k...k.k', 'k..kkk..k', '.kk...kk.', '...kkk...'],
+    ['.......kk', '......kok', '.....kook', '....kook.', '...kook..', '..kook...', '.kkok....', 'kwkk.....', 'kk.......'],
+    ['kkk...kkk', 'k.......k', 'k...o...k', '...ooo...', '..ooooo..', '...ooo...', 'k...o...k', 'k.......k', 'kkk...kkk']
+  ];
+  function iconSVG(grid) {
+    var s = '';
+    grid.forEach(function (row, y) {
+      for (var x = 0; x < 9; x++) { var c = row.charAt(x); if (c !== '.' && PAL[c]) s += '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02" fill="' + PAL[c] + '"/>'; }
+    });
+    return s;
+  }
+
+  /* ---------- the hero headline: icons turn into letters ---------- */
+  var TEXT = 'Seen is believed.', N = TEXT.length;
+  var lettersEl = $('letters'), iconsEl = $('icons'), flier = $('flier'), hl = $('hl');
+  var icons = ICONS.map(function (g) {
+    var s = D.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 9 9'); s.setAttribute('class', 'icon'); s.innerHTML = iconSVG(g); iconsEl.appendChild(s); return s;
+  });
+  flier.innerHTML = iconSVG(ICONS[0]);
+  var chars = [], shown = 0;
+  function showLetter(animate) {
+    var c = TEXT.charAt(shown), sp = c === ' ';
+    var el = D.createElement('span'); el.className = 'ch' + (sp ? ' sp' : ''); el.textContent = sp ? '' : c;
+    lettersEl.appendChild(el); chars.push(el); shown++;
+    if (animate && !sp) el.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', offset: .32 }, { clipPath: 'inset(0 0 0 0)', offset: .9 }, { clipPath: 'inset(0 0 0 0)' }], { duration: 220, easing: 'ease-out' });
+  }
+  var iconsLeft = icons.slice();
+  function step() {
+    // positions before
+    var els = chars.concat(iconsLeft), before = els.map(function (e) { return e.getBoundingClientRect().left; });
+    var lead = iconsLeft[0], hr = hl.getBoundingClientRect(), lr = lead && lead.getBoundingClientRect();
+    var want = Math.min(7, Math.ceil(7 * (N - (shown + 1)) / 13));
+    showLetter(true);
+    var consumed = null;
+    while (iconsLeft.length > want) { consumed = iconsLeft.shift(); consumed.style.display = 'none'; }
+    if (consumed && lr) { // the consumed icon squashes into an ink stroke where it stood
+      var g = D.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      g.setAttribute('viewBox', '0 0 9 9'); g.setAttribute('class', 'ghost'); g.innerHTML = consumed.innerHTML;
+      g.style.cssText = 'left:' + (lr.left - hr.left) + 'px;top:' + (lr.top - hr.top) + 'px;width:' + lr.width + 'px;height:' + lr.height + 'px';
+      hl.appendChild(g);
+      var a = g.animate([
+        { transform: 'scale(1,1) rotate(0)', opacity: 1, filter: 'brightness(1)' },
+        { transform: 'scale(1.25,.16) rotate(-28deg)', opacity: 1, filter: 'brightness(0)', offset: .45 },
+        { transform: 'scale(1.25,.16) rotate(-90deg)', opacity: 0, filter: 'brightness(0)' }], { duration: 480, easing: 'ease-out' });
+      a.onfinish = function () { g.remove(); };
+    }
+    // slide everything that stays to its new place, one glide per step
+    els.forEach(function (e, i) {
+      if (e.style.display === 'none') return;
+      var dx = before[i] - e.getBoundingClientRect().left;
+      if (Math.abs(dx) > .5) e.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.25,.75,.2,1)' });
+    });
+  }
+  function finishHeadline() {
+    while (shown < N) showLetter(false);
+    iconsLeft.forEach(function (i) { i.style.display = 'none'; }); iconsLeft = [];
+  }
+
+  /* ---------- cards ---------- */
+  var cardsEl = $('cards'), cards = [].slice.call(cardsEl.querySelectorAll('.card')).map(function (el) { return { el: el, d: null }; });
+  var step_ = function (Rr) { return 2 * Math.asin(clamp(1.05 * cw / (2 * Rr), 0, 1)); };
+  var P = function (x, y, r, s, o) { return { x: x, y: y, r: r, s: s, o: o }; };
+  function mix(a, b, t) { return P(lerp(a.x, b.x, t), lerp(a.y, b.y, t), lerp(a.r, b.r, t), lerp(a.s, b.s, t), lerp(a.o, b.o, t)); }
+  function waitPose() { return P(W * .5, H * 1.4, 0, 1, 0); }
+  function fanPose(i) {
+    if (i > 5) return waitPose();
+    var Rr = mobile ? W * 1.35 : 1250 * W / 1440, th = (i - 2.5) * step_(Rr);
+    var cx = mobile ? W * .5 : W * .55, cy = H * .86 + Rr;
+    var x = cx + Rr * Math.sin(th) - (mobile ? 0 : W * .02), y = cy - Rr * Math.cos(th) + (mobile ? cw * .2 : 0);
+    return P(x, y, th * 180 / Math.PI, 1, 1);
+  }
+  var SC_D = [[.08, .46, -20], [.20, .86, -12], [.80, .84, 14], [.38, 1.04, -8], [.92, .42, 16], [.62, 1.04, 9]];
+  var SC_M = [[.06, .60, -20], [.45, .66, 12], [.94, .60, 16], [.22, .93, -14], [.72, .96, 9], [.5, 1.3, 0]];
+  function scatterPose(i) {
+    if (i > 5) return waitPose();
+    var a = (mobile ? SC_M : SC_D)[i], y = a[1];
+    if (H < 500 && y < .1) y += .08;
+    return P(W * a[0], H * y, a[2], 1, 1);
+  }
+  function pilePose(i) {
+    var sg = i % 2 ? 1 : -1;
+    return P(W * .5 + ((i % 3) - 1) * cw * .08, H * .62 + (((i * 7) % 5) - 2) * cw * .04, sg * (4 + i * 1.3), 1, 1);
+  }
+  function wheelPose(i, rot) {
+    var Rr = mobile ? W * 1.2 : 900 * W / 1440, cx = W * .5, cy = (mobile ? H * .76 : H * .82) + Rr;
+    var slot = (((i + rot) % 12) + 12) % 12 - 5.5, ang = slot * step_(Rr), lim = 62 * Math.PI / 180;
+    return P(cx + Rr * Math.sin(ang), cy - Rr * Math.cos(ang), ang * 180 / Math.PI, 1, clamp((lim - Math.abs(ang)) / (6 * Math.PI / 180), 0, 1));
+  }
+  function targetPose(i, p) {
+    if (p < .004) return fanPose(i);
+    if (p < .085) return mix(fanPose(i), scatterPose(i), eInOut((p - .004) / .081));
+    if (p < .21) return scatterPose(i);
+    if (p < .31) { var q = eInOut((p - .21) / .10), pl = pilePose(i); if (i > 5) { var st = waitPose(); return mix(st, pl, q); } return mix(scatterPose(i), pl, q); }
+    if (p < .41) return mix(pilePose(i), wheelPose(i, 0), eGlide((p - .31) / .10));
+    return wheelPose(i, -3 * eInOut(seg(p, .41, .57)));
+  }
+  var INTRO = [[5, .53], [2, .60], [0, .63], [1, .70], [3, .80], [4, .86]], introT = {};
+  INTRO.forEach(function (a) { introT[a[0]] = a[1]; });
+
+  /* ---------- state ---------- */
+  var T0 = performance.now(), last = T0, sy = scrollY, ty = scrollY, lastWheel = -1e9;
+  var processIn = false, wheelRest = false;
+  var plane = null, planeDone = false, popped = [], nextStep = 0, headlineDone = false;
+  var processEl = $('process');
+  var introEnd = 1.9 + 0.22 * N + .6;
+
+  // the wedge's flight: (t, x% of W, y% of H), landing on the first icon slot
+  var PATH = [[.33, -3, 73], [.45, 4, 71], [.60, 13, 65], [.70, 22, 55], [.80, 31, 44], [.87, 32.5, 47.5], [.93, 26, 48], [1.00, 21.5, 45], [1.07, 22.5, 51.5], [1.15, 27, 52]];
+  function planePoints() {
+    var hr = hl.getBoundingClientRect(), ir = icons[0].getBoundingClientRect();
+    var pts = PATH.map(function (a) { return { t: a[0], x: a[1] * W / 100, y: a[2] * H / 100 }; });
+    pts.push({ t: 1.27, x: ir.left + ir.width / 2 - hr.left, y: ir.top + ir.height / 2 - hr.top + (hr.top) }); // hero is at the top of the page
+    return pts;
+  }
+  function crom(p0, p1, p2, p3, u) { var u2 = u * u, u3 = u2 * u; return .5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u2 + (-p0 + 3 * p1 - 3 * p2 + p3) * u3); }
+  function planeAt(t) {
+    var k = 0; while (k < plane.length - 2 && t >= plane[k + 1].t) k++;
+    var a = plane[Math.max(k - 1, 0)], b = plane[k], c = plane[k + 1], d = plane[Math.min(k + 2, plane.length - 1)];
+    var u = clamp((t - b.t) / (c.t - b.t), 0, 1);
+    return { x: crom(a.x, b.x, c.x, d.x, u), y: crom(a.y, b.y, c.y, d.y, u) };
+  }
+
+  function layoutPose(c, t, p) {
+    var tg = targetPose(c.i, p);
+    var intro = !rm && p < .0005 && introT[c.i] !== undefined && t < introEnd;
+    if (intro) {
+      var f = fanPose(c.i), st = P(f.x, H + cw * 1.2, f.r + 8, 1, 1), pr = clamp((t - introT[c.i]) / .7, 0, 1);
+      if (t < introT[c.i]) return P(f.x, H + cw * 1.2, f.r + 8, 1, 0);
+      var m = mix(st, f, back(pr)); m.o = clamp(pr * 4, 0, 1); return m;
+    }
+    return tg;
+  }
+
+  function frame(now) {
+    var dt = now - last; last = now;
+    var t = (now - T0) / 1000;
+    var kf = 1 - Math.pow(1 - .06, dt / 16.67);
+    if (fine && !rm) { if (now - lastWheel > 250) ty = scrollY; sy += (ty - sy) * kf; } else { sy = scrollY; }
+
+    // ---- load sequence ----
+    if (!rm) {
+      if (plane === null) plane = planePoints();
+      if (t >= .33 && t < 1.34) {
+        var tt = Math.min(t, 1.27), pos = planeAt(tt), pos2 = planeAt(Math.min(tt + .02, 1.27)), ang = Math.atan2(pos2.y - pos.y, pos2.x - pos.x) * 180 / Math.PI + 18;
+        var sc = t > 1.27 ? lerp(1, .6, (t - 1.27) / .06) : 1;
+        var ic = parseFloat(getComputedStyle(R).getPropertyValue('--ic')) || 60;
+        flier.style.opacity = t > 1.27 ? 1 - (t - 1.27) / .06 : Math.min(1, (t - .33) / .08);
+        flier.style.transform = 'translate3d(' + (pos.x - ic / 2) + 'px,' + (pos.y - ic / 2) + 'px,0) rotate(' + ang + 'deg) scale(' + sc + ')';
+      } else if (t >= 1.34) flier.style.opacity = 0;
+      if (t >= 1.27 && !popped[0]) { popped[0] = 1; icons[0].style.opacity = 1; }
+      for (var j = 1; j < 7; j++) if (!popped[j] && t >= 1.27 + .03 + (j - 1) * .07) {
+        popped[j] = 1; var el = icons[j]; el.style.opacity = 1;
+        el.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+      }
+      while (nextStep < N && t >= 1.9 + .22 * nextStep) { step(); nextStep++; }
+      // nav entrance
+      var nv = document.querySelector('.nav');
+      nv.style.opacity = clamp((t - .15) / .2, 0, 1);
+    }
+
+    // ---- progress ----
+    var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1) * .6;   // the story now ends once the card wheel has settled
+    if (rm) p = 0;
+
+    // hero headline fades out before it reaches the nav
+    var hr = hl.getBoundingClientRect(), fs = parseFloat(getComputedStyle(hl).fontSize), navH = 86 * parseFloat(getComputedStyle(R).getPropertyValue('--n'));
+    var fade = rm ? 1 : clamp((hr.top - (navH + .55 * fs)) / (1.35 * fs), 0, 1);
+    $('hrow').style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
+
+    // ---- cards, each with its own inertia ----
+    var settled = true;
+    cards.forEach(function (c) {
+      c.i = c.i === undefined ? cards.indexOf(c) : c.i;
+      var tg = layoutPose(c, t, p);
+      if (!c.d || rm || p < .0005 && introT[c.i] !== undefined && t < introEnd) c.d = P(tg.x, tg.y, tg.r, tg.s, tg.o);
+      else {
+        var w = .055 + (c.i % 4) * .008, k = 1 - Math.pow(1 - w, dt / 16.67);
+        c.d = P(lerp(c.d.x, tg.x, k), lerp(c.d.y, tg.y, k), lerp(c.d.r, tg.r, k), lerp(c.d.s, tg.s, k), lerp(c.d.o, tg.o, k));
+        if (Math.abs(c.d.x - tg.x) > 3 || Math.abs(c.d.y - tg.y) > 3 || Math.abs(c.d.r - tg.r) > 1) settled = false;
+      }
+      c.el.style.transform = 'translate3d(' + c.d.x.toFixed(1) + 'px,' + c.d.y.toFixed(1) + 'px,0) rotate(' + c.d.r.toFixed(2) + 'deg) scale(' + c.d.s.toFixed(3) + ')';
+      c.el.style.opacity = c.d.o.toFixed(3);
+    });
+
+    // ---- the process headline ----
+    if (!rm) {
+      var po = clamp((p - .05) / .025, 0, 1);
+      processEl.style.opacity = po; processEl.classList.toggle('on', po > .5);
+      if (p > .078 && !processIn) { processIn = true; processEl.classList.add('in'); }
+      if (p < .05 && processIn) { processIn = false; processEl.classList.remove('in'); }
+    } else processEl.classList.add('in');
+
+    // ---- nav colour: dark once the story has finished, and for the rest of the page ----
+    var dark = rm ? false : (story.getBoundingClientRect().bottom < 90);
+    if (dark !== B.classList.contains('dark-nav')) {
+      B.classList.toggle('dark-nav', dark);
+      R.style.setProperty('--glass-tint', dark ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.3)');
+      R.style.setProperty('--glass-edge', dark ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.6)');
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function stagger(root, delays) {
+    [].slice.call(root.querySelectorAll('.w')).forEach(function (w, i) { w.style.transitionDelay = (delays[i] || 0) + 's'; });
+  }
+
+  /* ---------- boot ---------- */
+  measure();
+  if (rm) { finishHeadline(); icons.forEach(function (i) { i.style.display = 'none'; }); }
+  addEventListener('resize', function () { measure(); plane = null; });
+  if (fine && !rm) {
+    addEventListener('wheel', function (e) {
+      if (e.ctrlKey) return; e.preventDefault();
+      var dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      ty = clamp((now_ty()) + dy * .75, 0, R.scrollHeight - innerHeight); lastWheel = performance.now(); scrollTo(0, ty);
+    }, { passive: false });
+  }
+  function now_ty() { return performance.now() - lastWheel < 250 ? ty : scrollY; }
+  // anchor and keyboard jumps re-sync on their own after 250ms of no wheel
+  if (history.scrollRestoration) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+  // phones and tablets open on the finished hero (headline typed, cards fanned); the scroll takes it from there
+  var skipIntro = matchMedia('(hover: none) and (pointer: coarse) and (max-width: 1100px)').matches;
+  if (skipIntro && !rm) { finishHeadline(); nextStep = N; for (var q = 0; q < 7; q++) popped[q] = 1; icons.forEach(function (i) { i.style.display = 'none'; }); }
+  requestAnimationFrame(function (n) { T0 = skipIntro ? n - 10000 : n; last = n; requestAnimationFrame(frame); });
+})();
+</script>
 <script>
 /* featured projects: infinite editorial coverflow. Every card moves, resizes, dims and swaps its text in one transition. */
 (function () {
@@ -453,7 +778,7 @@ the road</span></span></button>
   var cards = [].slice.call(root.querySelectorAll('.cf-card')), N = cards.length;
   var DUR = 560, DELAY = 2400, pos = 0, active = 0, W = 1100, paused = false, offscreen = false, startX = null, noClick = false, prevRel = [];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  
+  var now = document.getElementById('cfNow'), bar = document.getElementById('cfBar');
   root.style.setProperty('--dur', DUR + 'ms');
   var clamp = function (v, lo, hi) { return Math.min(Math.max(v, lo), hi); };
   var wrap = function (v) { return ((v % N) + N) % N; };
@@ -481,7 +806,7 @@ the road</span></span></button>
       if (jump) { void c.offsetWidth; c.style.transition = ''; }
       prevRel[i] = rel;
     });
-    
+    now.textContent = String(active + 1).padStart(2, '0'); bar.style.transform = 'scaleX(' + (active + 1) / N + ')';
   }
   function go(step) { pos += step; active = wrap(pos); layout(); }
   function toIndex(i) {

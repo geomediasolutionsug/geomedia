@@ -233,7 +233,8 @@ async function boot() {
     sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = 10; sc.far = 4000; sc.updateProjectionMatrix();
     fill.position.set(c.x + 900, c.y + 200, 900); fill.target.position.set(c.x, c.y, 0);
 
-    const railScreen = Math.max(73 * k, 73 * n);
+    const navEl = document.querySelector('header.nav');
+    const railScreen = Math.max(73 * k, 73 * n, (navEl ? navEl.offsetHeight : 0) + 8);   // the rail hangs just below the top bar
     railY = toWorld(0, railScreen).y;
     rail.position.set(c.x, railY, -10);
     const m4 = new THREE.Matrix4();

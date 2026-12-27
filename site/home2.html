@@ -358,7 +358,7 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
   </div>
 </section>
 
-  <section class="band" aria-label="How we work">
+  <section class="band" data-tone="dark" aria-label="How we work">
     <div class="panel">
       <div class="feat">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="5"/><path d="M44 20l10-10M50 10h4v4"/></svg>
@@ -432,7 +432,7 @@ Structure</span></span></button>
     </div>
   </section>
 
-<section class="proc" id="how" aria-labelledby="proc-h">
+<section class="proc" data-tone="dark" id="how" aria-labelledby="proc-h">
   <div class="proc-in">
     <h2 id="proc-h">From first call to final cut</h2>
     <div class="pr-board">
@@ -448,7 +448,7 @@ Structure</span></span></button>
 </section>
 
 <!-- TESTIMONIALS: placeholders. Replace with real clients' words, used with their permission. -->
-<section class="voices5" aria-labelledby="v5-h">
+<section class="voices5" data-tone="dark" aria-labelledby="v5-h">
   <div class="vin">
     <h2 id="v5-h">Don&rsquo;t take our word for it</h2>
     <div class="quotes5">
@@ -460,14 +460,14 @@ Structure</span></span></button>
 </section>
 
 <div class="close5wrap">
-  <section class="close5" aria-labelledby="close5-h">
+  <section class="close5" data-tone="dark" aria-labelledby="close5-h">
     <h2 id="close5-h">The best ideas turn up in the <em>first</em> conversation</h2>
     <div class="acts"><a class="b5" href="studio.html#start">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b5 g" href="studio.html">See the studio</a></div>
   </section>
 </div>
 </main>
 
-<footer class="sf">
+<footer class="sf" data-tone="dark">
   <div class="sf-in">
     <div class="sf-top">
       <h2>Seen is <span>believed.</span></h2>
@@ -738,8 +738,8 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
       if (p < .05 && processIn) { processIn = false; processEl.classList.remove('in'); }
     } else processEl.classList.add('in');
 
-    // ---- nav colour: dark over the hero picture, and again once the story has finished ----
-    var dark = rm ? $('hero').getBoundingClientRect().bottom > 90 : (p < .042 || story.getBoundingClientRect().bottom < 90);
+    // ---- nav colour: white over the hero picture, then by section (data-tone) once the story has finished ----
+    var dark = rm ? $('hero').getBoundingClientRect().bottom > 90 : (p < .042 || (story.getBoundingClientRect().bottom < 44 && !!window.gmToneDark && window.gmToneDark()));
     if (dark !== B.classList.contains('dark-nav')) {
       B.classList.toggle('dark-nav', dark);
       R.style.setProperty('--glass-tint', dark ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.3)');

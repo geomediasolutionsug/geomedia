@@ -1,29 +1,35 @@
-/* The top bar, shared by every page: full width, black, with the Geo doodles showing faintly through.
+/* The top bar, shared by every page: full width with no background. Its text is dark over light sections and
+   white over dark ones (body.dark-nav, set by nav-menu.js), and it slides away while the page scrolls down.
    Pages carry their own older .nav rules inline, which is why some declarations here are !important. */
 :root{--bar:88px;--nav:var(--bar)}
 @media (max-width:980px){:root{--bar:68px}}
 html{scroll-padding-top:var(--bar)}
 header.nav{
-  position:fixed !important;z-index:50;top:0 !important;left:0 !important;right:0;transform:none !important;
+  --nt:#232323;--halo:rgba(244,244,244,.95);
+  position:fixed !important;z-index:50;top:0 !important;left:0 !important;right:0;transform:none;
   width:100% !important;max-width:none !important;height:var(--bar) !important;margin:0;padding:0 clamp(20px,4vw,72px) !important;
   display:flex;align-items:center;justify-content:space-between;gap:24px;border:0;border-radius:0;white-space:nowrap;
-  color:#FFFFFF !important;background:#000000 url(brand/doodle-bar.svg) 50% 0 repeat-x;
+  color:var(--nt) !important;background:none;transition:transform .45s cubic-bezier(.22,1,.36,1);
 }
+body.dark-nav header.nav,header.nav.is-open,body:has(#mpanel.open) header.nav{--nt:#FFFFFF;--halo:rgba(0,0,0,.45)}
+header.nav.is-open,body:has(#mpanel.open) header.nav{background:#000000}
+header.nav.nav-away{transform:translateY(-110%)}
 header.nav .logo{flex:none;width:84px;height:50px}
 header.nav .logo img{height:50px}
-header.nav .logo .lg{opacity:0 !important} header.nav .logo .lw{opacity:1 !important}
+body:has(#mpanel.open) header.nav .lg{opacity:0} body:has(#mpanel.open) header.nav .lw{opacity:1}
 header.nav .links{gap:clamp(22px,3vw,48px);font:600 16px/1 "Readex Pro",system-ui,sans-serif;letter-spacing:-.01em}
-header.nav .links a{opacity:1;padding:10px 0;transition:color .2s}
+header.nav .links a,header.nav .nav__link{text-shadow:0 0 3px var(--halo),0 0 7px var(--halo),0 0 14px var(--halo)}
+header.nav .links a{opacity:1;padding:10px 0;transition:none}
 header.nav .links a:hover,header.nav .links a[aria-current]{color:#EB9922}
 /* the button: an outline with its solid shadow showing at the lower left; pressing it closes the gap */
 header.nav .pillbtn,header.nav.nav--centre .btn--primary{
-  flex:none;height:46px;min-height:0;margin-left:5px;padding:0 26px;border:2.5px solid #FFFFFF;border-radius:99px;background:#000000 !important;color:#FFFFFF !important;
-  font:600 16px/1 "Readex Pro",system-ui,sans-serif;letter-spacing:-.01em;box-shadow:-5px 5px 0 #FFFFFF;
-  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s cubic-bezier(.22,1,.36,1),color .2s;
+  flex:none;height:46px;min-height:0;margin-left:5px;padding:0 26px;border:2.5px solid var(--nt);border-radius:99px;background:transparent !important;color:var(--nt) !important;
+  font:600 16px/1 "Readex Pro",system-ui,sans-serif;letter-spacing:-.01em;box-shadow:-5px 5px 0 var(--nt);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s cubic-bezier(.22,1,.36,1);
 }
 header.nav .pillbtn svg{display:none}
-header.nav .pillbtn:hover,header.nav.nav--centre .btn--primary:hover{transform:translate(-2px,2px);box-shadow:-3px 3px 0 #FFFFFF;color:#EB9922 !important}
-header.nav .pillbtn:active,header.nav.nav--centre .btn--primary:active{transform:translate(-5px,5px);box-shadow:0 0 0 #FFFFFF}
+header.nav .pillbtn:hover,header.nav.nav--centre .btn--primary:hover{transform:translate(-2px,2px);box-shadow:-3px 3px 0 var(--nt);color:#EB9922 !important}
+header.nav .pillbtn:active,header.nav.nav--centre .btn--primary:active{transform:translate(-5px,5px);box-shadow:0 0 0 var(--nt)}
 header.nav a:focus-visible,header.nav button:focus-visible{outline:2px solid #EB9922;outline-offset:4px}
 
 /* phones and tablets: logo, button and a menu that opens under the bar */
@@ -31,7 +37,7 @@ header.nav a:focus-visible,header.nav button:focus-visible{outline:2px solid #EB
   header.nav{gap:14px}
   header.nav .links{display:none}
   header.nav .logo{width:67px;height:40px;margin-right:auto} header.nav .logo img{height:40px}
-  header.nav .pillbtn{height:40px;padding:0 18px;font-size:14px;box-shadow:-4px 4px 0 #FFFFFF}
+  header.nav .pillbtn{height:40px;padding:0 18px;font-size:14px;box-shadow:-4px 4px 0 var(--nt)}
   header.nav .mbtn{display:block;margin:0 -8px 0 0}
 }
 #mpanel.mpanel{top:var(--bar);left:0;width:100%;max-height:calc(100vh - var(--bar));overflow:auto;padding:10px clamp(12px,4vw,64px) 20px;border-radius:0;background:#000000;-webkit-backdrop-filter:none;backdrop-filter:none;transform:translateY(-10px)}
@@ -41,14 +47,20 @@ header.nav a:focus-visible,header.nav button:focus-visible{outline:2px solid #EB
 #mpanel .mp-sub{padding:14px 8px 0}
 @media (max-width:980px){#mpanel.mpanel{display:grid}}
 @media (min-width:981px){#mpanel.mpanel{display:none}}
+@media (prefers-reduced-motion:reduce){header.nav{transition:none}}
 @media print{header.nav{position:static !important}}
 
-/* studio and credits are built on assets/system.css: same bar, its own parts in white */
-header.nav.nav--centre{--ink:#FFFFFF;--ink-2:#FFFFFF;--muted:#FFFFFF;--bg:#000000;--surface:#000000;--line:rgba(255,255,255,.2)}
+/* studio and credits are built on assets/system.css: same bar, its own parts */
+header.nav.nav--centre{--ink:var(--nt);--line:rgba(255,255,255,.2)}
+header.nav.nav--centre.is-open{--bg:#000000}
 header.nav--centre .nav__bar{width:100%;max-width:none;margin:0;padding:0}
-header.nav--centre .nav__link{color:#FFFFFF;font:600 16px/1 "Readex Pro",system-ui,sans-serif;letter-spacing:-.01em}
+header.nav--centre .nav__link{color:var(--nt);transition:none;font:600 16px/1 "Readex Pro",system-ui,sans-serif;letter-spacing:-.01em}
 header.nav--centre .nav__link:hover{color:#EB9922}
 header.nav--centre .nav__logo img{height:50px}
-header.nav--centre .nav__logo .lm-light{display:none !important} header.nav--centre .nav__logo .lm-dark{display:block !important}
-header.nav--centre .lights,header.nav--centre .nav__toggle{color:#FFFFFF}
+header.nav--centre .nav__logo .lm-light{display:block !important} header.nav--centre .nav__logo .lm-dark{display:none !important}
+:is(body.dark-nav header.nav--centre,header.nav--centre.is-open) .lm-light{display:none !important}
+:is(body.dark-nav header.nav--centre,header.nav--centre.is-open) .lm-dark{display:block !important}
+header.nav--centre .lights,header.nav--centre .nav__toggle{color:var(--nt)}
 @media (max-width:1023px){header.nav--centre .nav__logo img{height:40px}}
+/* studio opens on a bright photograph: shade its top edge so the white bar text holds */
+.hero--photo .hero__bg::after{content:"";position:absolute;inset:0 0 auto 0;height:190px;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.35) 45%,transparent);pointer-events:none}

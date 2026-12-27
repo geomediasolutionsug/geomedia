@@ -56,6 +56,8 @@
 </style>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/bar-nav.css">
+<style>main{padding:calc(var(--bar) + 32px) clamp(20px,4vw,72px) 72px}</style>
+<script src="assets/nav-menu.js" defer></script>
 </head>
 <body>
 <!-- type: service
@@ -67,7 +69,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top" data-e="nav.a1">Skip to content</a>
-    <a class="nav__logo" href="index.html" data-e="nav.a2"><img src="assets/brand/logo-compact-white.svg" alt="Geo Media Solutions" height="36" data-e="nav.img1"></a>
+    <a class="nav__logo" href="index.html" data-e="nav.a2"><img class="lm-light" src="assets/brand/logo-compact-green.svg" alt="Geo Media Solutions" height="36" data-e="nav.img1"><img class="lm-dark" src="assets/brand/logo-compact-white.svg" alt="" height="36" data-e-skip></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="studio.html" data-e="nav.a3">About</a></div>
       <div class="nav__item"><a class="nav__link" href="studio.html" data-e="nav.a4">Services</a></div>

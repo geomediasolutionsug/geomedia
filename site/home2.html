@@ -49,7 +49,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 /* ---------- the story ---------- */
 #story{position:relative;height:390vh}
 .hero{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
-.hl{position:absolute;left:0;right:0;top:35%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--white)}
+.hl{position:absolute;left:0;right:0;top:37%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--white)}
 .hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
 .hline{display:flex;justify-content:center;align-items:center;height:.83em}   /* one word to a line, stacked tight */
 .letters{display:flex;align-items:center}
@@ -65,8 +65,8 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .flier{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform;shape-rendering:crispEdges;z-index:2}
 
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;z-index:1}
-/* the hero picture, a quarter taller than the screen so its frame sits below the headline; the script fades it to white as the next headline arrives */
-.herobg{position:absolute;left:0;top:0;z-index:0;width:100%;height:126%;max-width:none;object-fit:cover;object-position:50% 50%;background:#0B1F33;pointer-events:none}
+/* the hero picture; the script fades it to white as the next headline arrives */
+.herobg{position:absolute;left:0;top:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#04142E;pointer-events:none}
 /* photography doodles drawn over the picture; they start below the top bar and fade away with the picture */
 .herodoodles{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.05;background:url(assets/img/hero-doodles-2.png) 50% 50%/max(82vw,146vh) auto repeat;-webkit-mask-image:linear-gradient(transparent 76px,#000 150px);mask-image:linear-gradient(transparent 76px,#000 150px)}
 @media (max-width:819px) and (orientation:portrait){.herodoodles{background:url(assets/img/hero-doodles-2.png) 50% 64px/auto 34% no-repeat,url(assets/img/hero-doodles-2.png) 50% 100%/auto 38% no-repeat;-webkit-mask-image:linear-gradient(transparent 70px,#000 120px,#000 31%,transparent 40%,transparent 63%,#000 74%);mask-image:linear-gradient(transparent 70px,#000 120px,#000 31%,transparent 40%,transparent 63%,#000 74%)}}
@@ -102,9 +102,8 @@ body.rm #story{height:auto}
 /* phones and tablets: a short hero scroll instead of the long desktop one, then straight on to the next section */
 @media (hover:none) and (pointer:coarse) and (max-width:1100px){#story{height:190vh;height:190svh}}
 body.rm .hero{position:relative;height:auto;padding:130px 0 20px}
-body.rm .hero{min-height:100svh;background:#0B1F33}
-body.rm .hero{overflow:hidden}
-body.rm .hero::before{content:"";position:absolute;inset:0 0 -26%;z-index:-1;background:url(assets/img/hero-dusk-frame.jpg) 50% 50%/cover}
+body.rm .hero{min-height:100svh;background:#04142E}
+body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hero-portal-dusk.jpg) 50% 50%/cover}
 body.rm .herobg,body.rm .herodoodles{display:none}
 body.rm .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.05;background:url(assets/img/hero-doodles-2.png) 50% 50%/max(82vw,146vh) auto repeat;-webkit-mask-image:linear-gradient(transparent 76px,#000 150px);mask-image:linear-gradient(transparent 76px,#000 150px)}
 body.rm .hl{position:relative;top:auto;height:auto;padding:0 16px}
@@ -207,12 +206,12 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 .ab-stack figure:nth-child(1){left:0;top:0;width:62%;height:82%;transform:rotate(-4deg)}
 .ab-stack figure:nth-child(2){right:0;bottom:0;width:52%;height:62%;transform:rotate(5deg);border:8px solid #F4F4F4}
 .ab-stack .seal{position:absolute;left:52%;top:6%;z-index:2;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:14px;
-  background:linear-gradient(160deg,#16362C,#16362C);color:#F4F4F4;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
-.about .k{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#232323}
+  background:linear-gradient(160deg,#16362C,#16362C);color:#F4F4F4;font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
+.about .k{margin:0 0 14px;font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:#232323}
 .about h2{margin:0;font-weight:600;font-size:clamp(34px,3.8vw,56px);line-height:1.04;letter-spacing:-.02em;color:#000000}
 .about p{margin:20px 0 0;max-width:46ch;font-size:16px;line-height:1.75;color:rgba(0,0,0,.78)}
 .vals{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 34px}
-.vals span{padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid rgba(35,35,35,.25);font-size:13px;font-weight:600;color:#000000}
+.vals span{padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid rgba(35,35,35,.25);font-size:13px;font-weight:400;color:#000000}
 .btn--dark{color:#F4F4F4;background:linear-gradient(180deg,#16362C,var(--g3));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 22px -10px rgba(22,54,44,.7)}
 .about h2{font-family:var(--display);font-weight:700;letter-spacing:-.03em}
 .about .btn--big{height:54px;padding:0 34px;font-size:15px}
@@ -240,7 +239,7 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 .pr-card{padding:8px;border-radius:25px;background:#16362C;border:1px solid rgba(244,244,244,.14)}
 .pr-pin{display:block;width:32px;height:32px;margin:6px auto 24px;color:var(--ink)}
 .pr-panel{border-radius:15px;padding:15px;background:var(--bg);border:1px solid var(--line)}
-.pr-num{display:block;margin:0 0 20px;font:800 40px/1 var(--display);color:var(--ink)}
+.pr-num{display:block;margin:0 0 20px;font:700 40px/1 var(--display);color:var(--ink)}
 .pr-note h3{margin:0 0 10px;font:700 24px/1.05 var(--display);letter-spacing:-.035em}
 .pr-note p{margin:0;font-size:14px;line-height:20px;color:rgba(244,244,244,.74)}
 .pr-note.gold,.pr-note.clay{--bg:rgba(235,153,34,.1);--line:rgba(235,153,34,.24);--ink:#EB9922}
@@ -340,7 +339,7 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
   </header>
 
   <div class="stage" id="stage">
-    <img class="herobg" id="herobg" src="assets/img/hero-dusk-frame.jpg" width="1672" height="941" alt="" fetchpriority="high" decoding="async">
+    <img class="herobg" id="herobg" src="assets/img/hero-portal-dusk.jpg" width="1672" height="941" alt="" fetchpriority="high" decoding="async">
     <div class="herodoodles" id="herodoodles" aria-hidden="true"></div>
     <div class="process" id="process">
       <p class="ph" id="ph">
@@ -698,8 +697,8 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
 
     // hero headline fades out before it reaches the nav
     var hr = hl.getBoundingClientRect(), fs = parseFloat(getComputedStyle(hl).fontSize), navH = 86 * parseFloat(getComputedStyle(R).getPropertyValue('--n'));
-    var lo = Math.min(navH + .7 * fs, .2 * H);   // the headline starts at 35% of the screen, in the sky of the picture
-    var fade = rm ? 1 : clamp((hr.top - lo) / ((.35 * H - lo) * .7), 0, 1);
+    var lo = Math.min(navH + .7 * fs, .2 * H);   // the headline starts at 37% of the screen, in the sky of the picture
+    var fade = rm ? 1 : clamp((hr.top - lo) / ((.37 * H - lo) * .7), 0, 1);
     if (!rm) fade *= 1 - seg(p, .02, .04);   // the white headline leaves before the picture turns white
     $('hrow').style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
 

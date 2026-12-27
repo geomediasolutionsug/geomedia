@@ -71,18 +71,18 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;z-index:1}
 /* the hero picture; the script fades it to white as the next headline arrives */
 .herobg{position:absolute;left:0;top:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#04142E;pointer-events:none}
-.process{position:absolute;z-index:4;left:0;right:0;top:20%;padding:0 16px;text-align:center;opacity:0;pointer-events:none}
+/* #The Geo Culture: a big heading and small paragraphs above the photo wheel; the script sizes them to the room there */
+.process{position:absolute;z-index:4;left:0;right:0;top:12%;padding:0 clamp(20px,6vw,96px);opacity:0;pointer-events:none}
 .process.on{pointer-events:auto}
-.ph{margin:0;font:500 var(--pfs)/1.12 var(--display);letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.ph{margin:0;font:640 var(--pfs)/1 var(--display);letter-spacing:-.04em;color:#16362C;text-align:center;white-space:nowrap}
 .ph .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .55s cubic-bezier(.215,.61,.355,1),transform .55s cubic-bezier(.215,.61,.355,1),filter .55s cubic-bezier(.215,.61,.355,1);transition-delay:calc(var(--i)*.11s)}
 .process.in .ph .w{opacity:1;transform:none;filter:none}
-.ph .g{color:var(--muted)}
-.chip{display:inline-block;width:1.05em;height:.92em;border-radius:.16em;vertical-align:-.12em;margin:0 .14em;background:url(assets/img/geo-bride-700.webp) center 30%/cover;box-shadow:0 .06em .18em rgba(35,35,35,.18)}
-.psub{margin:calc(var(--pfs)*.42) auto 0;max-width:32ch;font-size:calc(var(--pfs)*.27);line-height:1.4;color:rgba(35,35,35,.72);opacity:0;transform:translateY(8px);transition:opacity .5s .7s,transform .5s .7s}
-.pbtn{display:inline-flex;align-items:center;gap:calc(var(--pfs)*.12);margin-top:calc(var(--pfs)*.38);height:calc(var(--pfs)*.64);padding:0 calc(var(--pfs)*.28) 0 calc(var(--pfs)*.32);border-radius:calc(var(--pfs)*.2);background:var(--ink);color:var(--bg);font-size:calc(var(--pfs)*.25);opacity:0;transform:translateY(8px);transition:opacity .5s .85s,transform .5s .85s,background .2s}
-.pbtn:hover{background:var(--green)}
-.pbtn svg{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.process.in .psub,.process.in .pbtn{opacity:1;transform:none}
+.ph i{font-style:normal;color:var(--orange)}
+.culture{max-width:62ch;margin:calc(var(--pfs)*.3) auto 0;font-size:var(--cfs,16px);line-height:1.45;text-align:center;color:rgba(35,35,35,.82)}
+.culture p{margin:0 0 .75em;text-wrap:balance;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;transition-delay:calc(.35s + var(--i)*.14s)}
+.culture p:last-child{margin-bottom:0}
+.culture strong{font:600 1em/1.45 var(--display);letter-spacing:-.01em;color:#16362C}
+.process.in .culture p{opacity:1;transform:none}
 
 .cards{position:absolute;inset:0;z-index:2;pointer-events:none}
 .card img{width:100%;height:100%;object-fit:cover}
@@ -341,12 +341,12 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
   <div class="stage" id="stage">
     <img class="herobg" id="herobg" src="assets/img/hero-portal-sunset.jpg" width="1280" height="721" alt="" fetchpriority="high" decoding="async">
     <div class="process" id="process">
-      <p class="ph" id="ph">
-        <span class="w g" style="--i:0">Same</span> <span class="w" style="--i:1">product</span> <span class="w" style="--i:2"><span class="chip" role="img" aria-label="A bride in a vintage car"></span></span> <span class="w g" style="--i:3">new</span> <span class="w" style="--i:4">picture</span><br>
-        <span class="w" style="--i:5">priced</span> <span class="w g" style="--i:6">by</span> <span class="w" style="--i:7">what</span> <span class="w" style="--i:8">people</span> <span class="w" style="--i:9">see.</span>
-      </p>
-      <p class="psub">People rarely pay for the thing itself. They pay for the picture of it in their head.</p>
-      <a class="pbtn" href="studio.html#work">See how we frame it<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <h2 class="ph" id="ph"><span class="w" style="--i:0"><i>#</i>The</span> <span class="w" style="--i:1">Geo</span> <span class="w" style="--i:2">Culture</span></h2>
+      <div class="culture">
+        <p style="--i:0">At Geo Media, we believe that great work begins with the way we see things.</p>
+        <p style="--i:1">We believe every idea has potential, every story has meaning and every experience offers a new perspective. Our strength lies in bringing different minds, talents and ways of thinking together to explore possibilities beyond the obvious.</p>
+        <p style="--i:2"><strong>This is our thinking. This is our culture. This is #TheGeoCulture.</strong></p>
+      </div>
     </div>
 
     <div class="cards" id="cards" aria-hidden="true">
@@ -526,13 +526,23 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     var s = R.style;
     s.setProperty('--u', u + 'px'); s.setProperty('--n', n);
     s.setProperty('--hfs', hfs + 'px'); s.setProperty('--ic', (hfs * (mobile ? .42 : .62)) + 'px');
-    s.setProperty('--pfs', (mobile ? Math.min(W * .085, 40) : Math.min(W * .0335, H * .062)) + 'px');
+    s.setProperty('--pfs', (mobile ? Math.min(W * .108, H * .075) : Math.min(W * .088, H * .16)) + 'px');
     s.setProperty('--sfs', (mobile ? Math.min(W * .09, 44) : Math.min(W * .042, H * .078)) + 'px');
     s.setProperty('--mfs', (mobile ? Math.min(W * .11, H * .075) : Math.min(W * .05, H * .1)) + 'px');
     s.setProperty('--camw', (mobile ? Math.min(W * .62, H * .34) : Math.min(W * .19, H * .36)) + 'px');
     s.setProperty('--cw', cw);
-    $('process').style.top = mobile ? '17%' : '20%';
+    fitCulture();
   }
+  // the culture text sits between the top bar and the photo wheel, as large as fits there
+  function fitCulture() {
+    var el = $('process');
+    if (rm) { el.style.top = ''; return; }
+    var bar = H < 480 ? 18 : W > 980 ? 88 : 68, room = H * (mobile ? .9 : .82) - cw * .66 - 22 - bar;
+    var fs = mobile ? 16 : clamp(W * .0122, 14, 20);
+    do { R.style.setProperty('--cfs', fs + 'px'); } while (el.offsetHeight > room && (fs -= .5) >= 11);
+    el.style.top = (bar + Math.max(0, (room - el.offsetHeight) / 2)).toFixed(0) + 'px';
+  }
+  if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { fitCulture(); });
 
   // media kit, thin outlines on a 36 x 36 grid (class o is the orange detail); the ones at the end stay longest and turn into "OBVIOUS."
   var ICONS = [
@@ -615,7 +625,8 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     return P(x, y, th * 180 / Math.PI, 1, 1);
   }
   function wheelPose(i, rot) {
-    var Rr = mobile ? W * 1.2 : 900 * W / 1440, cx = W * .5, cy = (mobile ? H * .76 : H * .82) + Rr;
+    var Rr = mobile ? W * 1.2 : 900 * W / 1440, cx = W * .5, cy = (mobile ? H * .9 : H * .82) + Rr;   // lower on phones, to leave room for the culture text
+   
     var slot = (((i + rot) % 12) + 12) % 12 - 5.5, ang = slot * step_(Rr), lim = 62 * Math.PI / 180;
     return P(cx + Rr * Math.sin(ang), cy - Rr * Math.cos(ang), ang * 180 / Math.PI, 1, clamp((lim - Math.abs(ang)) / (6 * Math.PI / 180), 0, 1));
   }
@@ -687,7 +698,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     // the hero headline drifts up and away with the scroll, slowly, over the whole time the cards are coming up
     var out = rm ? 0 : seg(p, .002, .052), fade = 1 - out * out;
     $('hrow').style.transform = out ? 'translateY(calc(-50% - ' + (out * H * .1).toFixed(1) + 'px)) scale(' + (1 - out * .1).toFixed(4) + ')' : '';
-    $('hrow').style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
+    hl.style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
 
     // ---- cards, each with its own inertia ----
     var settled = true;

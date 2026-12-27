@@ -46,7 +46,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 @media (max-width:820px){.links{display:none}}
 
 /* ---------- the story ---------- */
-#story{position:relative;height:600vh}
+#story{position:relative;height:390vh}
 .hero{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
 .hl{position:absolute;left:0;right:0;top:49.5%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--white)}
 .hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
@@ -100,7 +100,7 @@ footer a:hover{color:var(--white)}
 /* ---------- reduced motion: one complete static composition ---------- */
 body.rm #story{height:auto}
 /* phones and tablets: a short hero scroll instead of the long desktop one, then straight on to the next section */
-@media (hover:none) and (pointer:coarse) and (max-width:1100px){#story{height:210vh;height:210svh}}
+@media (hover:none) and (pointer:coarse) and (max-width:1100px){#story{height:190vh;height:190svh}}
 body.rm .hero{position:relative;height:auto;padding:130px 0 20px}
 body.rm .hero{min-height:100svh;background:#2E2627}
 body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hero-beyond-dark.jpg) 50% 50%/cover}
@@ -639,7 +639,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     if (p < .002) return hiddenPose(i);
     if (p < .03) return mix(hiddenPose(i), fanPose(i), eOut((p - .002) / .028));
     if (p < .085) return mix(i > 5 ? risePose(i) : fanPose(i), wheelPose(i, 3), eInOut((p - .03) / .055));
-    return wheelPose(i, 3 - 6 * eInOut(seg(p, .10, .31)));
+    var t = seg(p, .092, .183); return wheelPose(i, 3 - 6 * t * t * (3 - 2 * t));   // an even turn, with no slow start or end
   }
 
   /* ---------- state ---------- */
@@ -692,7 +692,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     }
 
     // ---- progress ----
-    var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1) * .33;   // the story now ends once the card wheel has settled
+    var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1) * .19;   // the story now ends once the card wheel has settled
     if (rm) p = 0;
 
     // hero headline fades out before it reaches the nav

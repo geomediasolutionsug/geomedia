@@ -48,7 +48,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 /* ---------- the story ---------- */
 #story{position:relative;height:390vh}
 .hero{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
-.hl{position:absolute;left:0;right:0;top:49.5%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--white)}
+.hl{position:absolute;left:0;right:0;top:34%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--white)}
 .hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
 .hline{display:flex;justify-content:center;align-items:center;height:1.02em}
 .letters{display:flex;align-items:center}
@@ -66,7 +66,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;z-index:1}
 /* the hero picture; the script fades it to white as the next headline arrives */
-.herobg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#2E2627;pointer-events:none}
+.herobg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#5F7288;pointer-events:none}
 /* photography doodles drawn over the picture; they start below the top bar and fade away with the picture */
 .herodoodles{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.05;background:url(assets/img/hero-doodles-2.png) 50% 50%/max(82vw,146vh) auto repeat;-webkit-mask-image:linear-gradient(transparent 76px,#000 150px);mask-image:linear-gradient(transparent 76px,#000 150px)}
 @media (max-width:819px) and (orientation:portrait){.herodoodles{background:url(assets/img/hero-doodles-2.png) 50% 64px/auto 34% no-repeat,url(assets/img/hero-doodles-2.png) 50% 100%/auto 38% no-repeat;-webkit-mask-image:linear-gradient(transparent 70px,#000 120px,#000 31%,transparent 40%,transparent 63%,#000 74%);mask-image:linear-gradient(transparent 70px,#000 120px,#000 31%,transparent 40%,transparent 63%,#000 74%)}}
@@ -102,8 +102,8 @@ body.rm #story{height:auto}
 /* phones and tablets: a short hero scroll instead of the long desktop one, then straight on to the next section */
 @media (hover:none) and (pointer:coarse) and (max-width:1100px){#story{height:190vh;height:190svh}}
 body.rm .hero{position:relative;height:auto;padding:130px 0 20px}
-body.rm .hero{min-height:100svh;background:#2E2627}
-body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hero-beyond-dark.jpg) 50% 50%/cover}
+body.rm .hero{min-height:100svh;background:#5F7288}
+body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hero-calm-water.jpg) 50% 50%/cover}
 body.rm .herobg,body.rm .herodoodles{display:none}
 body.rm .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.05;background:url(assets/img/hero-doodles-2.png) 50% 50%/max(82vw,146vh) auto repeat;-webkit-mask-image:linear-gradient(transparent 76px,#000 150px);mask-image:linear-gradient(transparent 76px,#000 150px)}
 body.rm .hl{position:relative;top:auto;height:auto;padding:0 16px}
@@ -339,7 +339,7 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
   </header>
 
   <div class="stage" id="stage">
-    <img class="herobg" id="herobg" src="assets/img/hero-beyond-dark.jpg" width="783" height="400" alt="" fetchpriority="high" decoding="async">
+    <img class="herobg" id="herobg" src="assets/img/hero-calm-water.jpg" width="2048" height="1152" alt="" fetchpriority="high" decoding="async">
     <div class="herodoodles" id="herodoodles" aria-hidden="true"></div>
     <div class="process" id="process">
       <p class="ph" id="ph">
@@ -652,7 +652,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   var PATH = [[.33, -3, 73], [.45, 4, 71], [.60, 13, 65], [.70, 22, 55], [.80, 31, 44], [.87, 32.5, 47.5], [.93, 26, 48], [1.00, 21.5, 45], [1.07, 22.5, 51.5], [1.15, 27, 52]];
   function planePoints() {
     var hr = hl.getBoundingClientRect(), ir = icons[0].getBoundingClientRect();
-    var pts = PATH.map(function (a) { return { t: a[0], x: a[1] * W / 100, y: a[2] * H / 100 }; });
+    var pts = PATH.map(function (a) { return { t: a[0], x: a[1] * W / 100, y: (a[2] - 15.5) * H / 100 }; });
     pts.push({ t: 1.27, x: ir.left + ir.width / 2 - hr.left, y: ir.top + ir.height / 2 - hr.top + (hr.top) }); // hero is at the top of the page
     return pts;
   }
@@ -697,7 +697,8 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
 
     // hero headline fades out before it reaches the nav
     var hr = hl.getBoundingClientRect(), fs = parseFloat(getComputedStyle(hl).fontSize), navH = 86 * parseFloat(getComputedStyle(R).getPropertyValue('--n'));
-    var fade = rm ? 1 : clamp((hr.top - (navH + 1.05 * fs)) / (1.35 * fs), 0, 1);
+    var lo = Math.min(navH + .7 * fs, .2 * H);   // the headline starts at 34% of the screen, in the sky of the picture
+    var fade = rm ? 1 : clamp((hr.top - lo) / ((.34 * H - lo) * .7), 0, 1);
     if (!rm) fade *= 1 - seg(p, .02, .04);   // the white headline leaves before the picture turns white
     $('hrow').style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
 

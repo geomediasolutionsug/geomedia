@@ -48,8 +48,9 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 /* ---------- the story ---------- */
 #story{position:relative;height:1000vh}
 .hero{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
-.hl{position:absolute;left:0;right:0;top:56%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--white)}
-.hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;white-space:nowrap}
+.hl{position:absolute;left:0;right:0;top:49.5%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--white)}
+.hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.hline{display:flex;justify-content:center;align-items:center;height:1.02em}
 .letters{display:flex;align-items:center}
 .ch{display:inline-block;white-space:pre}
 .ch.sp{width:.26em}
@@ -324,7 +325,7 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 <section id="story" aria-label="Geo Media Solutions">
   <header class="hero" id="hero">
     <h1 class="hl" id="hl" aria-label="Beyond the obvious.">
-      <div class="hrow" id="hrow" aria-hidden="true"><div class="letters" id="letters"></div><div class="icons" id="icons"></div></div>
+      <div class="hrow" id="hrow" aria-hidden="true"><div class="hline"><div class="letters" id="letters"></div><div class="icons" id="icons"></div></div><div class="hline" id="hline2"><div class="letters" id="letters2"></div></div></div>
     </h1>
     <svg class="flier" id="flier" viewBox="0 0 9 9" aria-hidden="true"></svg>
   </header>
@@ -524,11 +525,11 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     mobile = W < 820 && W < H * 1.1;
     var n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
     var u = Math.min(W / 1440, H / 800);
-    var hfs = mobile ? Math.min(W * .092, H * .09) : Math.min(W * .074, H * .135);
+    var hfs = mobile ? Math.min(W * .13, H * .09) : Math.min(W * .074, H * .135);
     cw = mobile ? Math.min(W * .30, H * .2) : Math.min(W / 1440, H / 780) * 218;
     var s = R.style;
     s.setProperty('--u', u + 'px'); s.setProperty('--n', n);
-    s.setProperty('--hfs', hfs + 'px'); s.setProperty('--ic', (hfs * .62) + 'px');
+    s.setProperty('--hfs', hfs + 'px'); s.setProperty('--ic', (hfs * (mobile ? .42 : .62)) + 'px');
     s.setProperty('--pfs', (mobile ? Math.min(W * .085, 40) : Math.min(W * .0335, H * .062)) + 'px');
     s.setProperty('--sfs', (mobile ? Math.min(W * .09, 44) : Math.min(W * .042, H * .078)) + 'px');
     s.setProperty('--mfs', (mobile ? Math.min(W * .11, H * .075) : Math.min(W * .05, H * .1)) + 'px');
@@ -566,7 +567,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   }
 
   /* ---------- the hero headline: icons turn into letters ---------- */
-  var TEXT = 'Beyond the obvious.', N = TEXT.length;
+  var TEXT = 'Beyond the obvious.', N = TEXT.length, BREAK = TEXT.indexOf(' ');   // "Beyond" on the first line, "the obvious." on the second
   var lettersEl = $('letters'), iconsEl = $('icons'), flier = $('flier'), hl = $('hl');
   var icons = ICONS.map(function (g) {
     var s = D.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -577,13 +578,15 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   function showLetter(animate) {
     var c = TEXT.charAt(shown), sp = c === ' ';
     var el = D.createElement('span'); el.className = 'ch' + (sp ? ' sp' : ''); el.textContent = sp ? '' : c;
-    lettersEl.appendChild(el); chars.push(el); shown++;
+    if (shown === BREAK) $('hline2').appendChild(iconsEl);   // the icons still waiting drop to the second line
+    else (shown > BREAK ? $('letters2') : lettersEl).appendChild(el);
+    chars.push(el); shown++;
     if (animate && !sp) el.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', offset: .32 }, { clipPath: 'inset(0 0 0 0)', offset: .9 }, { clipPath: 'inset(0 0 0 0)' }], { duration: 220, easing: 'ease-out' });
   }
   var iconsLeft = icons.slice();
   function step() {
     // positions before
-    var els = chars.concat(iconsLeft), before = els.map(function (e) { return e.getBoundingClientRect().left; });
+    var els = chars.concat(iconsLeft), before = els.map(function (e) { return e.getBoundingClientRect(); });
     var lead = iconsLeft[0], hr = hl.getBoundingClientRect(), lr = lead && lead.getBoundingClientRect();
     var want = Math.min(7, Math.ceil(7 * (N - (shown + 1)) / 13));
     showLetter(true);
@@ -603,8 +606,8 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     // slide everything that stays to its new place, one glide per step
     els.forEach(function (e, i) {
       if (e.style.display === 'none') return;
-      var dx = before[i] - e.getBoundingClientRect().left;
-      if (Math.abs(dx) > .5) e.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.25,.75,.2,1)' });
+      var now = e.getBoundingClientRect(), dx = before[i].left - now.left, dy = Math.abs(before[i].top - now.top) > now.height * .5 ? before[i].top - now.top : 0;
+      if (Math.abs(dx) > .5 || dy) e.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.25,.75,.2,1)' });
     });
   }
   function finishHeadline() {
@@ -710,7 +713,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
 
     // hero headline fades out before it reaches the nav
     var hr = hl.getBoundingClientRect(), fs = parseFloat(getComputedStyle(hl).fontSize), navH = 86 * parseFloat(getComputedStyle(R).getPropertyValue('--n'));
-    var fade = rm ? 1 : clamp((hr.top - (navH + .55 * fs)) / (1.35 * fs), 0, 1);
+    var fade = rm ? 1 : clamp((hr.top - (navH + 1.05 * fs)) / (1.35 * fs), 0, 1);
     if (!rm) fade *= 1 - seg(p, .02, .04);   // the white headline leaves before the picture turns white
     $('hrow').style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
 

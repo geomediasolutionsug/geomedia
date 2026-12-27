@@ -48,7 +48,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 /* ---------- the story ---------- */
 #story{position:relative;height:1000vh}
 .hero{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
-.hl{position:absolute;left:0;right:0;top:41%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--ink)}
+.hl{position:absolute;left:0;right:0;top:41%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--white)}
 .hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;white-space:nowrap}
 .letters{display:flex;align-items:center}
 .ch{display:inline-block;white-space:pre}
@@ -60,8 +60,8 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .flier{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform;shape-rendering:crispEdges;z-index:2}
 
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;z-index:1}
-/* the hero picture, at 70% over white; the script fades it out as the next headline arrives */
-.herobg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.7;pointer-events:none}
+/* the hero picture; the script fades it to white as the next headline arrives */
+.herobg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#2E2627;pointer-events:none}
 .process{position:absolute;z-index:4;left:0;right:0;top:20%;padding:0 16px;text-align:center;opacity:0;pointer-events:none}
 .process.on{pointer-events:auto}
 .ph{margin:0;font:500 var(--pfs)/1.12 var(--display);letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
@@ -94,8 +94,8 @@ body.rm #story{height:auto}
 /* phones and tablets: a short hero scroll instead of the long desktop one, then straight on to the next section */
 @media (hover:none) and (pointer:coarse) and (max-width:1100px){#story{height:300vh;height:300svh}}
 body.rm .hero{position:relative;height:auto;padding:130px 0 20px}
-body.rm .hero{min-height:100svh;background:#FFFFFF}
-body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hero-beyond.jpg) 50% 50%/cover;opacity:.7}
+body.rm .hero{min-height:100svh;background:#2E2627}
+body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hero-beyond-dark.jpg) 50% 50%/cover}
 body.rm .herobg{display:none}
 body.rm .hl{position:relative;top:auto;height:auto;padding:0 16px}
 body.rm .hrow{position:relative;transform:none;white-space:normal;flex-wrap:wrap}
@@ -327,7 +327,7 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
   </header>
 
   <div class="stage" id="stage">
-    <img class="herobg" id="herobg" src="assets/img/hero-beyond.jpg" width="843" height="472" alt="" fetchpriority="high" decoding="async">
+    <img class="herobg" id="herobg" src="assets/img/hero-beyond-dark.jpg" width="783" height="455" alt="" fetchpriority="high" decoding="async">
     <div class="process" id="process">
       <p class="ph" id="ph">
         <span class="w g" style="--i:0">Same</span> <span class="w" style="--i:1">product</span> <span class="w" style="--i:2"><span class="chip" role="img" aria-label="A bride in a vintage car"></span></span> <span class="w g" style="--i:3">new</span> <span class="w" style="--i:4">picture</span><br>
@@ -533,8 +533,8 @@ Structure</span></span></button>
     $('process').style.top = mobile ? '17%' : '20%';
   }
 
-  /* ---------- pixel icons (9 x 9). k ink, g green, o orange, w white ---------- */
-  var PAL = { k: '#000000', g: '#16362C', o: '#EB9922', w: '#FFFFFF' };
+  /* ---------- pixel icons (9 x 9), light lines for the dark picture. k line, g green, o orange, w fill ---------- */
+  var PAL = { k: '#FFFFFF', g: '#16362C', o: '#EB9922', w: '#232323' };
   function wedgeGrid() {
     var rows = ['kkkkkkkkk'];
     for (var r = 1; r <= 4; r++) {
@@ -585,15 +585,15 @@ Structure</span></span></button>
     showLetter(true);
     var consumed = null;
     while (iconsLeft.length > want) { consumed = iconsLeft.shift(); consumed.style.display = 'none'; }
-    if (consumed && lr) { // the consumed icon squashes into an ink stroke where it stood
+    if (consumed && lr) { // the consumed icon squashes into a white stroke where it stood
       var g = D.createElementNS('http://www.w3.org/2000/svg', 'svg');
       g.setAttribute('viewBox', '0 0 9 9'); g.setAttribute('class', 'ghost'); g.innerHTML = consumed.innerHTML;
       g.style.cssText = 'left:' + (lr.left - hr.left) + 'px;top:' + (lr.top - hr.top) + 'px;width:' + lr.width + 'px;height:' + lr.height + 'px';
       hl.appendChild(g);
       var a = g.animate([
-        { transform: 'scale(1,1) rotate(0)', opacity: 1, filter: 'brightness(1)' },
-        { transform: 'scale(1.25,.16) rotate(-28deg)', opacity: 1, filter: 'brightness(0)', offset: .45 },
-        { transform: 'scale(1.25,.16) rotate(-90deg)', opacity: 0, filter: 'brightness(0)' }], { duration: 480, easing: 'ease-out' });
+        { transform: 'scale(1,1) rotate(0)', opacity: 1, filter: 'brightness(1) invert(0)' },
+        { transform: 'scale(1.25,.16) rotate(-28deg)', opacity: 1, filter: 'brightness(0) invert(1)', offset: .45 },
+        { transform: 'scale(1.25,.16) rotate(-90deg)', opacity: 0, filter: 'brightness(0) invert(1)' }], { duration: 480, easing: 'ease-out' });
       a.onfinish = function () { g.remove(); };
     }
     // slide everything that stays to its new place, one glide per step
@@ -717,6 +717,7 @@ Structure</span></span></button>
     // hero headline fades out before it reaches the nav
     var hr = hl.getBoundingClientRect(), fs = parseFloat(getComputedStyle(hl).fontSize), navH = 86 * parseFloat(getComputedStyle(R).getPropertyValue('--n'));
     var fade = rm ? 1 : clamp((hr.top - (navH + .55 * fs)) / (1.35 * fs), 0, 1);
+    if (!rm) fade *= 1 - seg(p, .02, .04);   // the white headline leaves before the picture turns white
     $('hrow').style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
 
     // ---- cards, each with its own inertia ----
@@ -736,15 +737,15 @@ Structure</span></span></button>
 
     // ---- the process headline ----
     if (!rm) {
-      heroBg.style.opacity = (.7 * (1 - seg(p, .025, .06))).toFixed(3);
+      heroBg.style.opacity = (1 - seg(p, .025, .06)).toFixed(3);
       var po = clamp((p - .05) / .025, 0, 1);
       processEl.style.opacity = po; processEl.classList.toggle('on', po > .5);
       if (p > .078 && !processIn) { processIn = true; processEl.classList.add('in'); }
       if (p < .05 && processIn) { processIn = false; processEl.classList.remove('in'); }
     } else processEl.classList.add('in');
 
-    // ---- nav colour: dark once the story has finished, and for the rest of the page ----
-    var dark = rm ? false : (story.getBoundingClientRect().bottom < 90);
+    // ---- nav colour: dark over the hero picture, and again once the story has finished ----
+    var dark = rm ? $('hero').getBoundingClientRect().bottom > 90 : (p < .042 || story.getBoundingClientRect().bottom < 90);
     if (dark !== B.classList.contains('dark-nav')) {
       B.classList.toggle('dark-nav', dark);
       R.style.setProperty('--glass-tint', dark ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.3)');

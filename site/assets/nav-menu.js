@@ -14,7 +14,7 @@
     panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     D.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     D.addEventListener('click', function (e) { if (!e.target.closest('.nav') && !e.target.closest('#mpanel')) set(false); });
-    addEventListener('resize', function () { if (innerWidth > 820) set(false); });
+    addEventListener('resize', function () { if (innerWidth > 980) set(false); });
   }
 
   /* true when the nav is sitting over a dark section */

@@ -18,7 +18,7 @@ h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.03em}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:99px;background:var(--green);color:#fff}
 .skip:focus{top:12px}
 
-/* ---------- nav (glass lives in assets/glass-nav.css) ---------- */
+/* ---------- nav (the bar itself lives in assets/bar-nav.css) ---------- */
 .nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:calc(22*var(--n)*1px);height:54px;padding:0 7px 0 18px;border-radius:99px;white-space:nowrap;max-width:calc(100vw - 20px);color:var(--ink);transition:color .4s}
 .logo{position:relative;display:block;height:34px;width:57px}
 .logo img{position:absolute;inset:0;height:34px;width:auto;transition:opacity .4s}

@@ -201,10 +201,9 @@ ${robots ? robots + '\n' : ''}<meta name="viewport" content="width=device-width,
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&family=Questrial&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/glass-nav.css">
+<link rel="stylesheet" href="assets/bar-nav.css">
 <link rel="stylesheet" href="assets/nav-menu.css">
 <link rel="stylesheet" href="assets/gallery.css">
-<script src="assets/glass-nav.js" defer></script>
 <script src="assets/nav-menu.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/gallery.js" defer></script>

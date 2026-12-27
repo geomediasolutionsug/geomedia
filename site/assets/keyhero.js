@@ -45,7 +45,7 @@ function entrance() {
   hero.querySelectorAll('.kh-h .m>span').forEach((el, i) => el.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 1200, delay: 350 + i * 60, easing: ease, fill: 'backwards' }));
   [hero.querySelector('.kh-sub'), hero.querySelector('.kh-btn')].forEach((el, i) => el.animate([{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1000, delay: 550 + i * 100, easing: ease, fill: 'backwards' }));
   const nav = D.querySelector('.nav');
-  if (nav) nav.animate([{ transform: 'translate(-50%,-20px)', opacity: 0 }, { transform: 'translate(-50%,0)', opacity: 1 }], { duration: 900, delay: 400, easing: ease, fill: 'backwards' });
+  if (nav) nav.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 400, easing: ease, fill: 'backwards' });
   if (onEntrance) onEntrance();
 }
 loaderIn();

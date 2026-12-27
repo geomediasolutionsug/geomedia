@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none}
 img,svg{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- nav (glass lives in assets/glass-nav.css) ---------- */
+/* ---------- nav (the bar itself lives in assets/bar-nav.css) ---------- */
 .nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:calc(22*var(--n)*1px);height:54px;padding:0 7px 0 18px;border-radius:99px;white-space:nowrap;max-width:calc(100vw - 20px);color:var(--ink);transition:color .4s}
 .logo{position:relative;display:block;height:34px;width:57px}
 .logo img{position:absolute;inset:0;height:34px;width:auto;transition:opacity .4s}
@@ -278,9 +278,8 @@ footer a:hover{color:var(--white)}
 ::selection{background:#EB9922;color:#232323}
 </style>
 <link rel="stylesheet" href="assets/brand.css">
-<link rel="stylesheet" href="assets/glass-nav.css">
+<link rel="stylesheet" href="assets/bar-nav.css">
 <link rel="stylesheet" href="assets/nav-menu.css">
-<script src="assets/glass-nav.js" defer></script>
 <script src="assets/nav-menu.js" defer></script>
 <link rel="stylesheet" href="assets/keyhero.css">
 <link rel="stylesheet" href="assets/timeline.css">
@@ -293,11 +292,11 @@ footer a:hover{color:var(--white)}
 
 <header class="nav">
   <a class="logo" href="#top" aria-label="Geo Media Solutions, home" data-e="@nav.a1"><img class="lg" src="assets/brand/logo-compact-green.svg" alt="" height="34" data-e="@nav.img1"><img class="lw" src="assets/brand/logo-compact-white.svg" alt="" height="34" data-e="@nav.img2"></a>
-  <nav class="links" aria-label="Homepage designs"><a href="home2.html">Home 2</a><a href="home3.html" aria-current="page">Home 3</a></nav>
+  <nav class="links" aria-label="Main"><a href="home2.html">Home 2</a><a href="home3.html" aria-current="page">Home 3</a><a href="studio.html">Studio</a><a href="studio.html#services">Services</a><a href="studio.html#work">Work</a><a href="studio.html#on-air">On air</a></nav>
   <a class="pillbtn" href="studio.html#start" data-e="@nav.a7">Book a shoot<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   <button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Menu"><span></span><span></span></button>
 </header>
-<div class="mpanel" id="mpanel"><a href="home2.html">Home 2</a><a href="home3.html" aria-current="page">Home 3</a><div class="mp-sub"><a href="privacy.html" data-e="@menu.a6">Privacy</a><a href="terms.html" data-e="@menu.a7">Terms</a></div></div>
+<div class="mpanel" id="mpanel"><a href="home2.html">Home 2</a><a href="home3.html" aria-current="page">Home 3</a><a href="studio.html">Studio</a><a href="studio.html#services">Services</a><a href="studio.html#work">Work</a><a href="studio.html#on-air">On air</a><div class="mp-sub"><a href="privacy.html" data-e="@menu.a6">Privacy</a><a href="terms.html" data-e="@menu.a7">Terms</a></div></div>
 
 <main id="top">
 <!-- first: the keychain hero (Geo mark and camera charms); second: the edit timeline whose clips fly into the sentence -->

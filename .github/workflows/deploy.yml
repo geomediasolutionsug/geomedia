@@ -32,7 +32,63 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
 
+      # The host sometimes stops answering ("Timeout (control socket)"), so a failed upload is tried
+      # again, up to three times in all. Only the third failure fails the run.
+      # The three upload steps must keep the same settings.
       - name: Upload changed files over FTPS
+        id: try1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./site/
+          server-dir: ./
+          # only files that changed since the last deploy are sent (it keeps
+          # .ftp-deploy-sync-state.json on the server to know)
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            shots/**
+            assets/image and video/**
+
+      - name: Wait before try 2
+        if: steps.try1.outcome == 'failure'
+        run: sleep 20
+
+      - name: Upload changed files over FTPS (try 2)
+        id: try2
+        if: steps.try1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./site/
+          server-dir: ./
+          # only files that changed since the last deploy are sent (it keeps
+          # .ftp-deploy-sync-state.json on the server to know)
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            shots/**
+            assets/image and video/**
+
+      - name: Wait before try 3
+        if: steps.try2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Upload changed files over FTPS (try 3)
+        id: try3
+        if: steps.try2.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}

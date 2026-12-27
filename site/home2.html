@@ -62,6 +62,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .ch.sp{width:.26em}
 .icons{display:flex;align-items:center;gap:calc(var(--ic)*.2);margin-left:calc(var(--ic)*.32)}
 .icons:empty{margin:0}
+.icon,.ghost,.flier{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible} .icon .o,.ghost .o,.flier .o{stroke:#EB9922}
 .icon{width:var(--ic);height:var(--ic);flex:none;opacity:0}
 .ghost{position:absolute;pointer-events:none}
 .flier{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform;z-index:2}
@@ -532,22 +533,22 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     $('process').style.top = mobile ? '17%' : '20%';
   }
 
-  // media kit, drawn on a 36 x 36 grid; the ones at the end stay longest and turn into "OBVIOUS."
+  // media kit, thin outlines on a 36 x 36 grid (class o is the orange detail); the ones at the end stay longest and turn into "OBVIOUS."
   var ICONS = [
     // play button
-    '<rect x="1" y="4" width="34" height="28" rx="8" fill="#fff"/><path d="M14 11.2v13.6a1.2 1.2 0 0 0 1.8 1l11-6.8a1.2 1.2 0 0 0 0-2l-11-6.8a1.2 1.2 0 0 0-1.8 1z" fill="#EB9922"/>',
+    '<rect x="2" y="5" width="32" height="26" rx="7"/><path class="o" d="M14.5 12.500v11l9-5.500z"/>',
     // clapperboard
-    '<path d="M2 15h32v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#fff"/><path d="M2.6 8.2 32 2.4l1.3 6.4L3.9 14.6z" fill="#EB9922"/><path d="M9 7l4.6 5.7 5-1L14 6zM19 5l4.6 5.7 5-1L24 4z" fill="#fff"/><path d="M8 21h20M8 27h13" stroke="#16362C" stroke-width="2.4" stroke-linecap="round"/>',
+    '<path d="M3 15h30v14.500a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 15 2 9.8 31 3.500l1.2 5.200z"/><path class="o" d="M10.5 8l4.5 4.400M20 6l4.5 4.400M9 21.500h18M9 26.500h11"/>',
     // microphone
-    '<rect x="11.5" y="1.5" width="13" height="20" rx="6.5" fill="#fff"/><path d="M15 8.5h6M15 12.5h6" stroke="#EB9922" stroke-width="2.2" stroke-linecap="round"/><path d="M6.500 16a11.500 11.500 0 0 0 23 0M18 27.500V33M11.500 33.500h13" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/>',
+    '<rect x="12" y="2.5" width="12" height="19" rx="6"/><path d="M7 16.500a11 11 0 0 0 22 0M18 27.500v6M12 33.500h12"/><path class="o" d="M16 9h4M16 13h4"/>',
     // film strip
-    '<rect x="1" y="5" width="34" height="26" rx="3.5" fill="#fff"/><rect x="9" y="8.500" width="18" height="19" rx="1.500" fill="#EB9922"/><path d="M3.700 9h2.800v3.200H3.700zM3.700 16.400h2.800v3.200H3.700zM3.700 23.800h2.800V27H3.700zM29.500 9h2.800v3.200h-2.800zM29.500 16.400h2.800v3.200h-2.800zM29.500 23.800h2.800V27h-2.800z" fill="#16362C"/>',
+    '<rect x="2" y="5.5" width="32" height="25" rx="3"/><path d="M9 5.500v25M27 5.500v25M2 13.800h7M2 22.200h7M27 13.800h7M27 22.200h7"/><path class="o" d="M9 18h18"/>',
     // video camera
-    '<circle cx="8.500" cy="7.500" r="5.500" fill="#EB9922"/><circle cx="19.500" cy="6.500" r="6" fill="#EB9922"/><circle cx="8.500" cy="7.500" r="1.900" fill="#16362C"/><circle cx="19.500" cy="6.500" r="2.100" fill="#16362C"/><rect x="1" y="13.500" width="24" height="18.500" rx="4" fill="#fff"/><path d="M27 20.500l6.400-4a1.100 1.100 0 0 1 1.600 1v10.500a1.100 1.100 0 0 1-1.600 1L27 25z" fill="#fff"/>',
+    '<rect x="2" y="14.5" width="22.5" height="17.5" rx="3.5"/><path d="M24.5 21l9.5-4.500v13.500l-9.5-4.5"/><circle class="o" cx="8.5" cy="8.8" r="4.3"/><circle class="o" cx="19" cy="8" r="5.2"/>',
     // photo camera
-    '<path d="M12.500 4h11l2.500 4.500h5A4 4 0 0 1 35 12.500V28a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V12.500a4 4 0 0 1 4-4h5z" fill="#fff"/><circle cx="18" cy="20" r="8.800" fill="#16362C"/><circle cx="18" cy="20" r="5.400" fill="#EB9922"/><circle cx="16.200" cy="18.200" r="1.500" fill="#fff"/><circle cx="30" cy="13.500" r="1.600" fill="#EB9922"/>',
+    '<path d="M12.8 5h10.400l2.6 4.500H30a4 4 0 0 1 4 4V27a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V13.500a4 4 0 0 1 4-4h4.200z"/><circle cx="18" cy="19.5" r="7.5"/><circle class="o" cx="18" cy="19.5" r="3.4"/><path class="o" d="M28.5 14.500h.5"/>',
     // lens, with its aperture blades
-    '<circle cx="18" cy="18" r="17" fill="#fff"/><circle cx="18" cy="18" r="13.200" fill="#16362C"/><path d="M18 4.800 24 14.500M29.400 11.400 23.900 21.500M29.400 24.600H18M18 31.200 12 21.500M6.600 24.600 12.100 14.500M6.600 11.400H18" stroke="#fff" stroke-width="1.700"/><path d="M14.100 11.400h7.800l3.900 6.600-3.900 6.600h-7.800L10.200 18z" fill="#EB9922"/><circle cx="15.600" cy="15.400" r="1.700" fill="#fff"/>'
+    '<circle cx="18" cy="18" r="16"/><circle cx="18" cy="18" r="12"/><path class="o" d="M18 6l5.2 9M28.4 12l-5.2 9M28.4 24H18M18 30l-5.2-9M7.6 24l5.2-9M7.6 12H18"/>'
   ];
 
   /* ---------- the hero headline: icons turn into letters ---------- */

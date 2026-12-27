@@ -68,9 +68,6 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;z-index:1}
 /* the hero picture; the script fades it to white as the next headline arrives */
 .herobg{position:absolute;left:0;top:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#04142E;pointer-events:none}
-/* photography doodles drawn over the picture; they start below the top bar and fade away with the picture */
-.herodoodles{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.05;background:url(assets/img/hero-doodles-2.png) 50% 50%/max(82vw,146vh) auto repeat;-webkit-mask-image:linear-gradient(transparent 76px,#000 150px);mask-image:linear-gradient(transparent 76px,#000 150px)}
-@media (max-width:819px) and (orientation:portrait){.herodoodles{background:url(assets/img/hero-doodles-2.png) 50% 64px/auto 34% no-repeat,url(assets/img/hero-doodles-2.png) 50% 100%/auto 38% no-repeat;-webkit-mask-image:linear-gradient(transparent 70px,#000 120px,#000 31%,transparent 40%,transparent 63%,#000 74%);mask-image:linear-gradient(transparent 70px,#000 120px,#000 31%,transparent 40%,transparent 63%,#000 74%)}}
 .process{position:absolute;z-index:4;left:0;right:0;top:20%;padding:0 16px;text-align:center;opacity:0;pointer-events:none}
 .process.on{pointer-events:auto}
 .ph{margin:0;font:500 var(--pfs)/1.12 var(--display);letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
@@ -105,8 +102,7 @@ body.rm #story{height:auto}
 body.rm .hero{position:relative;height:auto;padding:130px 0 20px}
 body.rm .hero{min-height:100svh;background:#04142E}
 body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hero-portal-sunset.jpg) 50% 50%/cover}
-body.rm .herobg,body.rm .herodoodles{display:none}
-body.rm .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.05;background:url(assets/img/hero-doodles-2.png) 50% 50%/max(82vw,146vh) auto repeat;-webkit-mask-image:linear-gradient(transparent 76px,#000 150px);mask-image:linear-gradient(transparent 76px,#000 150px)}
+body.rm .herobg{display:none}
 body.rm .hl{position:relative;top:auto;height:auto;padding:0 16px}
 body.rm .hrow{position:relative;transform:none;white-space:normal;flex-wrap:wrap}
 body.rm .stage{position:relative;height:auto;min-height:100svh;padding:20px 0 60px}
@@ -341,7 +337,6 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 
   <div class="stage" id="stage">
     <img class="herobg" id="herobg" src="assets/img/hero-portal-sunset.jpg" width="1280" height="721" alt="" fetchpriority="high" decoding="async">
-    <div class="herodoodles" id="herodoodles" aria-hidden="true"></div>
     <div class="process" id="process">
       <p class="ph" id="ph">
         <span class="w g" style="--i:0">Same</span> <span class="w" style="--i:1">product</span> <span class="w" style="--i:2"><span class="chip" role="img" aria-label="A bride in a vintage car"></span></span> <span class="w g" style="--i:3">new</span> <span class="w" style="--i:4">picture</span><br>
@@ -647,7 +642,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   var T0 = performance.now(), last = T0, sy = scrollY, ty = scrollY, lastWheel = -1e9;
   var processIn = false, wheelRest = false;
   var plane = null, planeDone = false, popped = [], nextStep = 0, headlineDone = false;
-  var processEl = $('process'), heroBg = $('herobg'), doodles = $('herodoodles');
+  var processEl = $('process'), heroBg = $('herobg');
 
   // the wedge's flight: (t, x% of W, y% of H), landing on the first icon slot
   var PATH = [[.33, -3, 73], [.45, 4, 71], [.60, 13, 65], [.70, 22, 55], [.80, 31, 44], [.87, 32.5, 47.5], [.93, 26, 48], [1.00, 21.5, 45], [1.07, 22.5, 51.5], [1.15, 27, 52]];
@@ -721,7 +716,6 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     // ---- the process headline ----
     if (!rm) {
       heroBg.style.opacity = (1 - seg(p, .025, .06)).toFixed(3);
-      doodles.style.opacity = (.05 * (1 - seg(p, .02, .045))).toFixed(3);
       var po = clamp((p - .05) / .025, 0, 1);
       processEl.style.opacity = po; processEl.classList.toggle('on', po > .5);
       if (p > .078 && !processIn) { processIn = true; processEl.classList.add('in'); }

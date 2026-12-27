@@ -49,13 +49,14 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 /* ---------- the story ---------- */
 #story{position:relative;height:390vh}
 .hero{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
-.hl{position:absolute;left:0;right:0;top:37%;height:0;margin:0;font:560 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--white)}
+.hl{position:absolute;left:0;right:0;top:40%;height:0;margin:0;font:640 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--white)}
 .hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
-.hline{display:flex;justify-content:center;align-items:center;height:.83em}   /* one word to a line, stacked tight */
+.hline{display:flex;justify-content:center;align-items:center;height:.95em}
 .letters{display:flex;align-items:center}
-.hline{letter-spacing:-.04em}
-.hline:nth-child(2){position:relative;left:-.35em}   /* "the" sits left so the tail of the "y" drops in beside its "h" */
-#letters3{color:var(--orange)}   /* "OBVIOUS." in Geo orange */
+.hline{text-transform:uppercase;letter-spacing:-.01em}
+.hline:first-child{font-size:.8em}   /* "BEYOND THE" a little smaller than "OBVIOUS." */
+.hline:nth-child(2){position:relative;left:.12em}
+#letters2{color:var(--orange)}   /* "OBVIOUS." in Geo orange */
 .ch{display:inline-block;white-space:pre}
 .ch.sp{width:.26em}
 .icons{display:flex;align-items:center;gap:calc(var(--ic)*.2);margin-left:calc(var(--ic)*.32)}
@@ -103,7 +104,7 @@ body.rm #story{height:auto}
 @media (hover:none) and (pointer:coarse) and (max-width:1100px){#story{height:190vh;height:190svh}}
 body.rm .hero{position:relative;height:auto;padding:130px 0 20px}
 body.rm .hero{min-height:100svh;background:#04142E}
-body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hero-portal-dusk.jpg) 50% 50%/cover}
+body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hero-portal-sunset.jpg) 50% 50%/cover}
 body.rm .herobg,body.rm .herodoodles{display:none}
 body.rm .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.05;background:url(assets/img/hero-doodles-2.png) 50% 50%/max(82vw,146vh) auto repeat;-webkit-mask-image:linear-gradient(transparent 76px,#000 150px);mask-image:linear-gradient(transparent 76px,#000 150px)}
 body.rm .hl{position:relative;top:auto;height:auto;padding:0 16px}
@@ -333,13 +334,13 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 <section id="story" aria-label="Geo Media Solutions">
   <header class="hero" id="hero">
     <h1 class="hl" id="hl" aria-label="Beyond the obvious.">
-      <div class="hrow" id="hrow" aria-hidden="true"><div class="hline"><div class="letters" id="letters"></div><div class="icons" id="icons"></div></div><div class="hline"><div class="letters"></div></div><div class="hline"><div class="letters" id="letters3"></div></div></div>
+      <div class="hrow" id="hrow" aria-hidden="true"><div class="hline"><div class="letters" id="letters"></div><div class="icons" id="icons"></div></div><div class="hline"><div class="letters" id="letters2"></div></div></div>
     </h1>
     <svg class="flier" id="flier" viewBox="0 0 9 9" aria-hidden="true"></svg>
   </header>
 
   <div class="stage" id="stage">
-    <img class="herobg" id="herobg" src="assets/img/hero-portal-dusk.jpg" width="1672" height="941" alt="" fetchpriority="high" decoding="async">
+    <img class="herobg" id="herobg" src="assets/img/hero-portal-sunset.jpg" width="1280" height="721" alt="" fetchpriority="high" decoding="async">
     <div class="herodoodles" id="herodoodles" aria-hidden="true"></div>
     <div class="process" id="process">
       <p class="ph" id="ph">
@@ -522,7 +523,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     mobile = W < 820 && W < H * 1.1;
     var n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
     var u = Math.min(W / 1440, H / 800);
-    var hfs = mobile ? Math.min(W * .225, H * .125) : Math.min(W * .118, H * .183);
+    var hfs = mobile ? Math.min(W * .165, H * .1) : Math.min(W * .081, H * .144);
     cw = mobile ? Math.min(W * .30, H * .2) : Math.min(W / 1440, H / 780) * 218;
     var s = R.style;
     s.setProperty('--u', u + 'px'); s.setProperty('--n', n);
@@ -564,7 +565,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   }
 
   /* ---------- the hero headline: icons turn into letters ---------- */
-  var TEXT = 'beyond the obvious.', N = TEXT.length, rows = $('hrow').children, row = 0;   // each word has a line of its own
+  var TEXT = 'beyond the obvious.', N = TEXT.length, BREAK = TEXT.lastIndexOf(' '), rows = $('hrow').children, row = 0;   // the last word has a line of its own
   var iconsEl = $('icons'), flier = $('flier'), hl = $('hl');
   var icons = ICONS.map(function (g) {
     var s = D.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -575,7 +576,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   function showLetter(animate) {
     var c = TEXT.charAt(shown), sp = c === ' ';
     var el = D.createElement('span'); el.className = 'ch' + (sp ? ' sp' : ''); el.textContent = sp ? '' : c;
-    if (sp) rows[++row].appendChild(iconsEl);   // the icons still waiting drop to the next line
+    if (shown === BREAK) rows[++row].appendChild(iconsEl);   // the icons still waiting drop to the next line
     else rows[row].firstElementChild.appendChild(el);
     chars.push(el); shown++;
     if (animate && !sp) el.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', offset: .32 }, { clipPath: 'inset(0 0 0 0)', offset: .9 }, { clipPath: 'inset(0 0 0 0)' }], { duration: 220, easing: 'ease-out' });
@@ -652,7 +653,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   var PATH = [[.33, -3, 73], [.45, 4, 71], [.60, 13, 65], [.70, 22, 55], [.80, 31, 44], [.87, 32.5, 47.5], [.93, 26, 48], [1.00, 21.5, 45], [1.07, 22.5, 51.5], [1.15, 27, 52]];
   function planePoints() {
     var hr = hl.getBoundingClientRect(), ir = icons[0].getBoundingClientRect();
-    var pts = PATH.map(function (a) { return { t: a[0], x: a[1] * W / 100, y: (a[2] - 15.5) * H / 100 }; });
+    var pts = PATH.map(function (a) { return { t: a[0], x: a[1] * W / 100, y: (a[2] - 9.5) * H / 100 }; });
     pts.push({ t: 1.27, x: ir.left + ir.width / 2 - hr.left, y: ir.top + ir.height / 2 - hr.top + (hr.top) }); // hero is at the top of the page
     return pts;
   }
@@ -697,8 +698,8 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
 
     // hero headline fades out before it reaches the nav
     var hr = hl.getBoundingClientRect(), fs = parseFloat(getComputedStyle(hl).fontSize), navH = 86 * parseFloat(getComputedStyle(R).getPropertyValue('--n'));
-    var lo = Math.min(navH + .7 * fs, .2 * H);   // the headline starts at 37% of the screen, in the sky of the picture
-    var fade = rm ? 1 : clamp((hr.top - lo) / ((.37 * H - lo) * .7), 0, 1);
+    var lo = Math.min(navH + .7 * fs, .2 * H);   // the headline starts at 40% of the screen, in the sky of the picture
+    var fade = rm ? 1 : clamp((hr.top - lo) / ((.4 * H - lo) * .7), 0, 1);
     if (!rm) fade *= 1 - seg(p, .02, .04);   // the white headline leaves before the picture turns white
     $('hrow').style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
 

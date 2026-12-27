@@ -22,7 +22,7 @@
     { id: "theme", label: "Fonts & colours", kind: "Whole site" },
     { id: "site", label: "Header, menu & footer", kind: "On every page" },
     { group: "Pages" },
-    { id: "index", label: "Home" },
+    { id: "home3", label: "Home" },
     { id: "about", label: "About" },
     { id: "work", label: "Work" },
     { id: "work-photography", label: "Work · Photography" },
@@ -635,7 +635,7 @@
     document.querySelectorAll("#pages button").forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-page") === p ? "page" : "false"); });
     $("filter").value = "";
     if (p !== "site" && p !== "theme" && shown !== p && !fromPreview) loadPreview(p);
-    if (!shown) loadPreview("index");
+    if (!shown) loadPreview("home3");
     render();
   }
 
@@ -738,7 +738,7 @@
     work = clone(pub);
     buildNav();
     var last = load("gmEditorPage");
-    setPage(last && PAGE_BY_ID[last] ? last : "index");
+    setPage(last && PAGE_BY_ID[last] ? last : "home3");
   }
 
   $("signin-form").addEventListener("submit", async function (ev) {
@@ -764,7 +764,7 @@
   });
   $("history-btn").addEventListener("click", openHistory);
   $("filter").addEventListener("input", applyFilter);
-  $("reload-btn").addEventListener("click", function () { loadPreview(shown || "index"); });
+  $("reload-btn").addEventListener("click", function () { loadPreview(shown || "home3"); });
   document.querySelectorAll("[data-mode]").forEach(function (b) {
     b.addEventListener("click", function () {
       pickMode = b.getAttribute("data-mode") === "pick";

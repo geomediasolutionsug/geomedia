@@ -48,7 +48,8 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 
 /* ---------- the story ---------- */
 #story{position:relative;height:390vh}
-.hero{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:9;pointer-events:none}
+/* the headline layer stays put over the stage while the page scrolls; the script fades it once the cards are up */
+.hero{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:9;pointer-events:none}
 .hl{position:absolute;left:0;right:0;top:40%;height:0;margin:0;font:640 var(--hfs)/1 var(--display);letter-spacing:-.035em;text-align:center;color:var(--white)}
 .hrow{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
 .hline{display:flex;justify-content:center;align-items:center;height:.95em}
@@ -99,7 +100,7 @@ footer a:hover{color:var(--white)}
 body.rm #story{height:auto}
 /* phones and tablets: a short hero scroll instead of the long desktop one, then straight on to the next section */
 @media (hover:none) and (pointer:coarse) and (max-width:1100px){#story{height:190vh;height:190svh}}
-body.rm .hero{position:relative;height:auto;padding:130px 0 20px}
+body.rm .hero{position:relative;height:auto;margin-bottom:0;padding:130px 0 20px}
 body.rm .hero{min-height:100svh;background:#04142E}
 body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hero-portal-sunset.jpg) 50% 50%/cover}
 body.rm .herobg{display:none}
@@ -691,11 +692,9 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1) * .19;   // the story now ends once the card wheel has settled
     if (rm) p = 0;
 
-    // hero headline fades out before it reaches the nav
-    var hr = hl.getBoundingClientRect(), fs = parseFloat(getComputedStyle(hl).fontSize), navH = 86 * parseFloat(getComputedStyle(R).getPropertyValue('--n'));
-    var lo = Math.min(navH + .7 * fs, .2 * H);   // the headline starts at 40% of the screen, in the sky of the picture
-    var fade = rm ? 1 : clamp((hr.top - lo) / ((.4 * H - lo) * .7), 0, 1);
-    if (!rm) fade *= 1 - seg(p, .02, .04);   // the white headline leaves before the picture turns white
+    // the hero headline waits while the cards come up, then lifts a little and fades before the picture turns white
+    var out = rm ? 0 : seg(p, .027, .045), fade = 1 - out;
+    $('hrow').style.transform = out ? 'translateY(calc(-50% - ' + (out * H * .07).toFixed(1) + 'px))' : '';
     $('hrow').style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
 
     // ---- cards, each with its own inertia ----
@@ -715,7 +714,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
 
     // ---- the process headline ----
     if (!rm) {
-      heroBg.style.opacity = (1 - seg(p, .025, .06)).toFixed(3);
+      heroBg.style.opacity = (1 - seg(p, .034, .064)).toFixed(3);
       var po = clamp((p - .05) / .025, 0, 1);
       processEl.style.opacity = po; processEl.classList.toggle('on', po > .5);
       if (p > .078 && !processIn) { processIn = true; processEl.classList.add('in'); }
@@ -723,7 +722,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     } else processEl.classList.add('in');
 
     // ---- nav colour: white over the hero picture, then by section (data-tone) once the story has finished ----
-    var dark = rm ? $('hero').getBoundingClientRect().bottom > 90 : (p < .042 || (story.getBoundingClientRect().bottom < 44 && !!window.gmToneDark && window.gmToneDark()));
+    var dark = rm ? $('hero').getBoundingClientRect().bottom > 90 : (p < .049 || (story.getBoundingClientRect().bottom < 44 && !!window.gmToneDark && window.gmToneDark()));
     if (dark !== B.classList.contains('dark-nav')) {
       B.classList.toggle('dark-nav', dark);
       R.style.setProperty('--glass-tint', dark ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.3)');

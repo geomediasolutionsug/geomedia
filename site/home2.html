@@ -62,9 +62,9 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .ch.sp{width:.26em}
 .icons{display:flex;align-items:center;gap:calc(var(--ic)*.2);margin-left:calc(var(--ic)*.32)}
 .icons:empty{margin:0}
-.icon{width:var(--ic);height:var(--ic);flex:none;opacity:0;shape-rendering:crispEdges}
-.ghost{position:absolute;pointer-events:none;shape-rendering:crispEdges}
-.flier{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform;shape-rendering:crispEdges;z-index:2}
+.icon{width:var(--ic);height:var(--ic);flex:none;opacity:0}
+.ghost{position:absolute;pointer-events:none}
+.flier{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform;z-index:2}
 
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;z-index:1}
 /* the hero picture; the script fades it to white as the next headline arrives */
@@ -333,7 +333,7 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
     <h1 class="hl" id="hl" aria-label="Beyond the obvious.">
       <div class="hrow" id="hrow" aria-hidden="true"><div class="hline"><div class="letters" id="letters"></div><div class="icons" id="icons"></div></div><div class="hline"><div class="letters" id="letters2"></div></div></div>
     </h1>
-    <svg class="flier" id="flier" viewBox="0 0 9 9" aria-hidden="true"></svg>
+    <svg class="flier" id="flier" viewBox="0 0 36 36" aria-hidden="true"></svg>
   </header>
 
   <div class="stage" id="stage">
@@ -532,42 +532,32 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     $('process').style.top = mobile ? '17%' : '20%';
   }
 
-  /* ---------- pixel icons (9 x 9), light lines for the dark picture. k line, g green, o orange, w fill ---------- */
-  var PAL = { k: '#FFFFFF', g: '#16362C', o: '#EB9922', w: '#232323' };
-  function wedgeGrid() {
-    var rows = ['kkkkkkkkk'];
-    for (var r = 1; r <= 4; r++) {
-      var pad = Array(r).join('.'), inner = Array(9 - 2 * r + 1).join('o');
-      rows.push(pad + 'k' + inner + 'k' + pad);
-    }
-    rows.push('....k....', '.........', '.........');
-    return rows;
-  }
+  // media kit, drawn on a 36 x 36 grid; the ones at the end stay longest and turn into "OBVIOUS."
   var ICONS = [
-    wedgeGrid(),
-    ['...kkk...', 'kkkkkkkkk', 'kwwwwwwok', 'kwwkkkwwk', 'kwkgggkwk', 'kwkgwgkwk', 'kwkgggkwk', 'kwwkkkwwk', 'kkkkkkkkk'],
-    ['..kkkkk..', '.kgggggk.', 'kggwwwggk', 'kgwooowgk', 'kgwooowgk', 'kgwooowgk', 'kggwwwggk', '.kgggggk.', '..kkkkk..'],
-    ['kokokokok', 'kkkkkkkkk', 'kwwwwwwwk', 'kwwwwwwwk', 'kwkkkwwwk', 'kwwwwwwwk', 'kwkkkkkwk', 'kwwwwwwwk', 'kkkkkkkkk'],
-    ['...kkk...', '.kk...kk.', 'k..kkk..k', 'k.k...k.k', 'k.k.o.k.k', 'k.k...k.k', 'k..kkk..k', '.kk...kk.', '...kkk...'],
-    ['.......kk', '......kok', '.....kook', '....kook.', '...kook..', '..kook...', '.kkok....', 'kwkk.....', 'kk.......'],
-    ['kkk...kkk', 'k.......k', 'k...o...k', '...ooo...', '..ooooo..', '...ooo...', 'k...o...k', 'k.......k', 'kkk...kkk']
+    // play button
+    '<rect x="1" y="4" width="34" height="28" rx="8" fill="#fff"/><path d="M14 11.2v13.6a1.2 1.2 0 0 0 1.8 1l11-6.8a1.2 1.2 0 0 0 0-2l-11-6.8a1.2 1.2 0 0 0-1.8 1z" fill="#EB9922"/>',
+    // clapperboard
+    '<path d="M2 15h32v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#fff"/><path d="M2.6 8.2 32 2.4l1.3 6.4L3.9 14.6z" fill="#EB9922"/><path d="M9 7l4.6 5.7 5-1L14 6zM19 5l4.6 5.7 5-1L24 4z" fill="#fff"/><path d="M8 21h20M8 27h13" stroke="#16362C" stroke-width="2.4" stroke-linecap="round"/>',
+    // microphone
+    '<rect x="11.5" y="1.5" width="13" height="20" rx="6.5" fill="#fff"/><path d="M15 8.5h6M15 12.5h6" stroke="#EB9922" stroke-width="2.2" stroke-linecap="round"/><path d="M6.500 16a11.500 11.500 0 0 0 23 0M18 27.500V33M11.500 33.500h13" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/>',
+    // film strip
+    '<rect x="1" y="5" width="34" height="26" rx="3.5" fill="#fff"/><rect x="9" y="8.500" width="18" height="19" rx="1.500" fill="#EB9922"/><path d="M3.700 9h2.800v3.200H3.700zM3.700 16.400h2.800v3.200H3.700zM3.700 23.800h2.800V27H3.700zM29.500 9h2.800v3.200h-2.800zM29.500 16.400h2.800v3.200h-2.800zM29.500 23.800h2.800V27h-2.800z" fill="#16362C"/>',
+    // video camera
+    '<circle cx="8.500" cy="7.500" r="5.500" fill="#EB9922"/><circle cx="19.500" cy="6.500" r="6" fill="#EB9922"/><circle cx="8.500" cy="7.500" r="1.900" fill="#16362C"/><circle cx="19.500" cy="6.500" r="2.100" fill="#16362C"/><rect x="1" y="13.500" width="24" height="18.500" rx="4" fill="#fff"/><path d="M27 20.500l6.400-4a1.100 1.100 0 0 1 1.600 1v10.500a1.100 1.100 0 0 1-1.600 1L27 25z" fill="#fff"/>',
+    // photo camera
+    '<path d="M12.500 4h11l2.500 4.500h5A4 4 0 0 1 35 12.500V28a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V12.500a4 4 0 0 1 4-4h5z" fill="#fff"/><circle cx="18" cy="20" r="8.800" fill="#16362C"/><circle cx="18" cy="20" r="5.400" fill="#EB9922"/><circle cx="16.200" cy="18.200" r="1.500" fill="#fff"/><circle cx="30" cy="13.500" r="1.600" fill="#EB9922"/>',
+    // lens, with its aperture blades
+    '<circle cx="18" cy="18" r="17" fill="#fff"/><circle cx="18" cy="18" r="13.200" fill="#16362C"/><path d="M18 4.800 24 14.500M29.400 11.400 23.900 21.500M29.400 24.600H18M18 31.200 12 21.500M6.600 24.600 12.100 14.500M6.600 11.400H18" stroke="#fff" stroke-width="1.700"/><path d="M14.100 11.400h7.800l3.900 6.600-3.900 6.600h-7.800L10.200 18z" fill="#EB9922"/><circle cx="15.600" cy="15.400" r="1.700" fill="#fff"/>'
   ];
-  function iconSVG(grid) {
-    var s = '';
-    grid.forEach(function (row, y) {
-      for (var x = 0; x < 9; x++) { var c = row.charAt(x); if (c !== '.' && PAL[c]) s += '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02" fill="' + PAL[c] + '"/>'; }
-    });
-    return s;
-  }
 
   /* ---------- the hero headline: icons turn into letters ---------- */
   var TEXT = 'beyond the obvious.', N = TEXT.length, BREAK = TEXT.lastIndexOf(' '), rows = $('hrow').children, row = 0;   // the last word has a line of its own
   var iconsEl = $('icons'), flier = $('flier'), hl = $('hl');
   var icons = ICONS.map(function (g) {
     var s = D.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('viewBox', '0 0 9 9'); s.setAttribute('class', 'icon'); s.innerHTML = iconSVG(g); iconsEl.appendChild(s); return s;
+    s.setAttribute('viewBox', '0 0 36 36'); s.setAttribute('class', 'icon'); s.innerHTML = g; iconsEl.appendChild(s); return s;
   });
-  flier.innerHTML = iconSVG(ICONS[0]);
+  flier.innerHTML = ICONS[0];
   var chars = [], shown = 0;
   function showLetter(animate) {
     var c = TEXT.charAt(shown), sp = c === ' ';
@@ -588,7 +578,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     while (iconsLeft.length > want) { consumed = iconsLeft.shift(); consumed.style.display = 'none'; }
     if (consumed && lr) { // the consumed icon squashes into a white stroke where it stood
       var g = D.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      g.setAttribute('viewBox', '0 0 9 9'); g.setAttribute('class', 'ghost'); g.innerHTML = consumed.innerHTML;
+      g.setAttribute('viewBox', '0 0 36 36'); g.setAttribute('class', 'ghost'); g.innerHTML = consumed.innerHTML;
       g.style.cssText = 'left:' + (lr.left - hr.left) + 'px;top:' + (lr.top - hr.top) + 'px;width:' + lr.width + 'px;height:' + lr.height + 'px';
       hl.appendChild(g);
       var a = g.animate([
@@ -692,9 +682,9 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1) * .19;   // the story now ends once the card wheel has settled
     if (rm) p = 0;
 
-    // the hero headline waits while the cards come up, then lifts a little and fades before the picture turns white
-    var out = rm ? 0 : seg(p, .027, .045), fade = 1 - out;
-    $('hrow').style.transform = out ? 'translateY(calc(-50% - ' + (out * H * .07).toFixed(1) + 'px))' : '';
+    // the hero headline drifts up and away with the scroll, slowly, over the whole time the cards are coming up
+    var out = rm ? 0 : seg(p, .002, .052), fade = 1 - out * out;
+    $('hrow').style.transform = out ? 'translateY(calc(-50% - ' + (out * H * .1).toFixed(1) + 'px)) scale(' + (1 - out * .1).toFixed(4) + ')' : '';
     $('hrow').style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
 
     // ---- cards, each with its own inertia ----

@@ -567,7 +567,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   }
 
   /* ---------- the hero headline: icons turn into letters ---------- */
-  var TEXT = 'Beyond the obvious.', N = TEXT.length, BREAK = TEXT.indexOf(' ');   // "Beyond" on the first line, "the obvious." on the second
+  var TEXT = 'Beyond the obvious.', N = TEXT.length, BREAK = TEXT.lastIndexOf(' ');   // "Beyond the" on the first line, "obvious." on the second
   var lettersEl = $('letters'), iconsEl = $('icons'), flier = $('flier'), hl = $('hl');
   var icons = ICONS.map(function (g) {
     var s = D.createElementNS('http://www.w3.org/2000/svg', 'svg');

@@ -638,23 +638,24 @@ Structure</span></span></button>
     var slot = (((i + rot) % 12) + 12) % 12 - 5.5, ang = slot * step_(Rr), lim = 62 * Math.PI / 180;
     return P(cx + Rr * Math.sin(ang), cy - Rr * Math.cos(ang), ang * 180 / Math.PI, 1, clamp((lim - Math.abs(ang)) / (6 * Math.PI / 180), 0, 1));
   }
+  // the opening view is the picture and headline only: cards wait below the screen until the page is scrolled
+  function hiddenPose(i) { var f = fanPose(i); return P(f.x, H + cw * 1.4, f.r, 1, f.o); }
   function targetPose(i, p) {
-    if (p < .004) return fanPose(i);
-    if (p < .085) return mix(fanPose(i), scatterPose(i), eInOut((p - .004) / .081));
+    if (rm) return fanPose(i);
+    if (p < .002) return hiddenPose(i);
+    if (p < .03) return mix(hiddenPose(i), fanPose(i), eOut((p - .002) / .028));
+    if (p < .085) return mix(fanPose(i), scatterPose(i), eInOut((p - .03) / .055));
     if (p < .21) return scatterPose(i);
     if (p < .31) { var q = eInOut((p - .21) / .10), pl = pilePose(i); if (i > 5) { var st = waitPose(); return mix(st, pl, q); } return mix(scatterPose(i), pl, q); }
     if (p < .41) return mix(pilePose(i), wheelPose(i, 0), eGlide((p - .31) / .10));
     return wheelPose(i, -3 * eInOut(seg(p, .41, .57)));
   }
-  var INTRO = [[5, .53], [2, .60], [0, .63], [1, .70], [3, .80], [4, .86]], introT = {};
-  INTRO.forEach(function (a) { introT[a[0]] = a[1]; });
 
   /* ---------- state ---------- */
   var T0 = performance.now(), last = T0, sy = scrollY, ty = scrollY, lastWheel = -1e9;
   var processIn = false, wheelRest = false;
   var plane = null, planeDone = false, popped = [], nextStep = 0, headlineDone = false;
   var processEl = $('process'), heroBg = $('herobg');
-  var introEnd = 1.9 + 0.22 * N + .6;
 
   // the wedge's flight: (t, x% of W, y% of H), landing on the first icon slot
   var PATH = [[.33, -3, 73], [.45, 4, 71], [.60, 13, 65], [.70, 22, 55], [.80, 31, 44], [.87, 32.5, 47.5], [.93, 26, 48], [1.00, 21.5, 45], [1.07, 22.5, 51.5], [1.15, 27, 52]];
@@ -670,17 +671,6 @@ Structure</span></span></button>
     var a = plane[Math.max(k - 1, 0)], b = plane[k], c = plane[k + 1], d = plane[Math.min(k + 2, plane.length - 1)];
     var u = clamp((t - b.t) / (c.t - b.t), 0, 1);
     return { x: crom(a.x, b.x, c.x, d.x, u), y: crom(a.y, b.y, c.y, d.y, u) };
-  }
-
-  function layoutPose(c, t, p) {
-    var tg = targetPose(c.i, p);
-    var intro = !rm && p < .0005 && introT[c.i] !== undefined && t < introEnd;
-    if (intro) {
-      var f = fanPose(c.i), st = P(f.x, H + cw * 1.2, f.r + 8, 1, 1), pr = clamp((t - introT[c.i]) / .7, 0, 1);
-      if (t < introT[c.i]) return P(f.x, H + cw * 1.2, f.r + 8, 1, 0);
-      var m = mix(st, f, back(pr)); m.o = clamp(pr * 4, 0, 1); return m;
-    }
-    return tg;
   }
 
   function frame(now) {
@@ -724,8 +714,8 @@ Structure</span></span></button>
     var settled = true;
     cards.forEach(function (c) {
       c.i = c.i === undefined ? cards.indexOf(c) : c.i;
-      var tg = layoutPose(c, t, p);
-      if (!c.d || rm || p < .0005 && introT[c.i] !== undefined && t < introEnd) c.d = P(tg.x, tg.y, tg.r, tg.s, tg.o);
+      var tg = targetPose(c.i, p);
+      if (!c.d || rm) c.d = P(tg.x, tg.y, tg.r, tg.s, tg.o);
       else {
         var w = .055 + (c.i % 4) * .008, k = 1 - Math.pow(1 - w, dt / 16.67);
         c.d = P(lerp(c.d.x, tg.x, k), lerp(c.d.y, tg.y, k), lerp(c.d.r, tg.r, k), lerp(c.d.s, tg.s, k), lerp(c.d.o, tg.o, k));
@@ -773,7 +763,7 @@ Structure</span></span></button>
   // anchor and keyboard jumps re-sync on their own after 250ms of no wheel
   if (history.scrollRestoration) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
-  // phones and tablets open on the finished hero (headline typed, cards fanned); the scroll takes it from there
+  // phones and tablets open on the finished hero (headline typed); the scroll takes it from there
   var skipIntro = matchMedia('(hover: none) and (pointer: coarse) and (max-width: 1100px)').matches;
   if (skipIntro && !rm) { finishHeadline(); nextStep = N; for (var q = 0; q < 7; q++) popped[q] = 1; icons.forEach(function (i) { i.style.display = 'none'; }); }
   requestAnimationFrame(function (n) { T0 = skipIntro ? n - 10000 : n; last = n; requestAnimationFrame(frame); });

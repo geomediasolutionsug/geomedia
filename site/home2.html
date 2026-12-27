@@ -67,7 +67,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 /* the hero picture; the script fades it to white as the next headline arrives */
 .herobg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#2E2627;pointer-events:none}
 /* photography doodles drawn over the picture; they start below the top bar and fade away with the picture */
-.herodoodles{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.15;background:url(assets/img/hero-doodles-2.png) 50% 50%/max(82vw,146vh) auto repeat;-webkit-mask-image:linear-gradient(transparent 76px,#000 150px);mask-image:linear-gradient(transparent 76px,#000 150px)}
+.herodoodles{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.05;background:url(assets/img/hero-doodles-2.png) 50% 50%/max(82vw,146vh) auto repeat;-webkit-mask-image:linear-gradient(transparent 76px,#000 150px);mask-image:linear-gradient(transparent 76px,#000 150px)}
 @media (max-width:819px) and (orientation:portrait){.herodoodles{background:url(assets/img/hero-doodles-2.png) 50% 64px/auto 34% no-repeat,url(assets/img/hero-doodles-2.png) 50% 100%/auto 38% no-repeat;-webkit-mask-image:linear-gradient(transparent 70px,#000 120px,#000 31%,transparent 40%,transparent 63%,#000 74%);mask-image:linear-gradient(transparent 70px,#000 120px,#000 31%,transparent 40%,transparent 63%,#000 74%)}}
 .process{position:absolute;z-index:4;left:0;right:0;top:20%;padding:0 16px;text-align:center;opacity:0;pointer-events:none}
 .process.on{pointer-events:auto}
@@ -104,7 +104,7 @@ body.rm .hero{position:relative;height:auto;padding:130px 0 20px}
 body.rm .hero{min-height:100svh;background:#2E2627}
 body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hero-beyond-dark.jpg) 50% 50%/cover}
 body.rm .herobg,body.rm .herodoodles{display:none}
-body.rm .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.15;background:url(assets/img/hero-doodles-2.png) 50% 50%/max(82vw,146vh) auto repeat;-webkit-mask-image:linear-gradient(transparent 76px,#000 150px);mask-image:linear-gradient(transparent 76px,#000 150px)}
+body.rm .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.05;background:url(assets/img/hero-doodles-2.png) 50% 50%/max(82vw,146vh) auto repeat;-webkit-mask-image:linear-gradient(transparent 76px,#000 150px);mask-image:linear-gradient(transparent 76px,#000 150px)}
 body.rm .hl{position:relative;top:auto;height:auto;padding:0 16px}
 body.rm .hrow{position:relative;transform:none;white-space:normal;flex-wrap:wrap}
 body.rm .stage{position:relative;height:auto;min-height:100svh;padding:20px 0 60px}
@@ -743,7 +743,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     // ---- the process headline ----
     if (!rm) {
       heroBg.style.opacity = (1 - seg(p, .025, .06)).toFixed(3);
-      doodles.style.opacity = (.15 * (1 - seg(p, .02, .045))).toFixed(3);
+      doodles.style.opacity = (.05 * (1 - seg(p, .02, .045))).toFixed(3);
       var po = clamp((p - .05) / .025, 0, 1);
       processEl.style.opacity = po; processEl.classList.toggle('on', po > .5);
       if (p > .078 && !processIn) { processIn = true; processEl.classList.add('in'); }

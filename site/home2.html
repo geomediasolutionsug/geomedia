@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home 2 · Geo Media Solutions</title>
-<meta name="description" content="Seen is believed. Photography, film, livestreams and design from one crew in Kampala.">
+<title>Geo Media Solutions · Brand, film, photography and digital in Kampala</title>
+<meta name="description" content="Beyond the obvious. Brand, film, photography and digital from one crew in Kampala.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#F4F4F4">
 <meta property="og:title" content="Geo Media Solutions">
-<meta property="og:description" content="Seen is believed. Photography, film, livestreams and design from Kampala.">
+<meta property="og:description" content="Beyond the obvious. Brand, film, photography and digital from one crew in Kampala.">
 <meta property="og:image" content="share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,6 +68,14 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .ghost{position:absolute;pointer-events:none}
 .flier{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform;z-index:2}
 
+/* what we do and where to look next, along the dark foot of the picture; the script fades it as the cards come up */
+.hfoot{position:absolute;left:max(20px,6vw);right:max(20px,6vw);bottom:clamp(24px,5vh,48px);max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px 32px;color:#FFFFFF}
+.hfoot p{margin:0;max-width:34ch;font-size:clamp(17px,1.4vw,20px);line-height:1.4;text-wrap:balance}
+.go{display:inline-flex;align-items:center;flex:none;height:52px;padding:0 26px;border-radius:99px;background:#EB9922;color:#232323;font:600 16px/1 var(--display);letter-spacing:-.01em;pointer-events:auto;transition:transform .16s var(--ease),background-color .2s}
+.go:active{transform:scale(.97)}
+@media (hover:hover){.go:hover{background:#FFFFFF}}
+@media (max-width:620px){.hfoot{flex-direction:column;align-items:flex-start}.hfoot::before{content:"";position:absolute;z-index:-1;left:calc(-1*max(20px,6vw));right:calc(-1*max(20px,6vw));top:-90px;bottom:calc(-1*clamp(24px,5vh,48px));background:linear-gradient(transparent,rgba(1,16,15,.86) 42%,#01100F)}}
+
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;z-index:1}
 /* the hero picture; the script fades it to white as the next headline arrives */
 .herobg{position:absolute;left:0;top:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#04142E;pointer-events:none}
@@ -108,24 +116,18 @@ body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background
 body.rm .herobg{display:none}
 body.rm .hl{position:relative;top:auto;height:auto;padding:0 16px}
 body.rm .hrow{position:relative;transform:none;white-space:normal;flex-wrap:wrap}
-body.rm .stage{position:relative;height:auto;min-height:100svh;padding:20px 0 60px}
+body.rm .stage{position:relative;height:auto;padding:20px 0 60px}
 body.rm .process{position:relative;top:auto;opacity:1;padding-top:40px}
-body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
+body.rm .cards{position:relative;inset:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-width:1180px;margin:48px auto 0;padding:0 20px}
+body.rm .card{position:relative;width:auto;height:auto;aspect-ratio:25/33;margin:0;transform:none!important;opacity:1!important}
+body.rm .card:nth-child(n+7){display:none}
+@media (max-width:760px){body.rm .cards{grid-template-columns:repeat(3,1fr)}}
 /* ---------- feature band ---------- */
-.band{position:relative;padding:72px max(20px,6vw) 64px;
-  background:radial-gradient(80% 120% at 50% 0%,#16362C,#16362C 45%,#16362C);
-  }
-.band::before{content:"";position:absolute;inset:0;opacity:.28;pointer-events:none;mix-blend-mode:soft-light;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .05' numOctaves='3' seed='7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.panel{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-radius:34px;overflow:hidden;
-  background:linear-gradient(160deg,#16362C,#16362C 60%,#16362C);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 34px 60px -30px rgba(0,0,0,.55)}
-.panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:radial-gradient(60% 90% at 12% -10%,rgba(255,255,255,.12),transparent 60%),radial-gradient(50% 80% at 38% 110%,rgba(255,255,255,.06),transparent 60%),radial-gradient(55% 90% at 64% -20%,rgba(255,255,255,.09),transparent 60%),radial-gradient(50% 80% at 90% 110%,rgba(255,255,255,.06),transparent 60%)}
-.feat{position:relative;padding:44px 30px 40px;text-align:center}
-.feat + .feat::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:linear-gradient(transparent,rgba(244,244,244,.22),transparent)}
-.feat svg{width:56px;height:56px;margin:0 auto 18px;stroke:#F4F4F4;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
-.feat h3{margin:0 0 10px;font-weight:600;font-size:17px;color:#F4F4F4}
-.feat p{margin:0 auto;max-width:26ch;font-size:13.5px;line-height:1.6;color:rgba(244,244,244,.72)}
+.band{padding:clamp(48px,7vh,72px) max(20px,6vw);background:#16362C;color:#F4F4F4}
+.panel{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:36px clamp(24px,3.4vw,48px)}
+.feat svg{width:44px;height:44px;margin:0 0 18px -4px;stroke:#EB9922;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{margin:0 0 6px;font:600 20px/1.25 var(--display);letter-spacing:-.02em}
+.feat p{margin:0;max-width:28ch;font-size:16px;line-height:1.5;color:rgba(244,244,244,.82)}
 
 /* ---------- services: a plain list, name on the left and what it covers on the right ---------- */
 .svc{padding:clamp(64px,11vh,120px) max(20px,6vw);background:#FFFFFF;color:var(--ink)}
@@ -142,9 +144,8 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 .t-photo{padding:0;min-height:250px} .t-photo img,.t-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .t-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(22,54,44,.55))}
 .t-photo span{position:absolute;left:22px;bottom:18px;z-index:1;font-weight:600;font-size:15px;color:#FFFFFF}
-.feat h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
-@media (max-width:980px){.panel{grid-template-columns:1fr 1fr}.feat:nth-child(3)::before{display:none}}
-@media (max-width:620px){.panel{grid-template-columns:1fr}.feat + .feat::before{left:18%;right:18%;top:0;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,transparent,rgba(244,244,244,.22),transparent)}}
+@media (max-width:980px){.panel{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.panel{grid-template-columns:1fr;gap:26px}.feat{display:grid;grid-template-columns:44px 1fr;column-gap:18px}.feat svg{grid-row:span 2;margin:0}}
 
 
 /* ---------- featured projects: editorial coverflow ---------- */
@@ -178,10 +179,16 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 .cf-line i{display:block;height:100%;background:rgba(255,255,255,.9);transform-origin:left;transition:transform var(--dur,560ms) cubic-bezier(.22,1,.36,1)}
 @media (max-width:680px){.cflow{min-height:480px}.cf-arrow{width:45px;height:45px}.cf-text{left:20px;right:20px;bottom:20px}.cf-count{bottom:18px}}
 @media (prefers-reduced-motion:reduce){.cf-card,.cf-card img,.cf-text,.cf-line i{transition-duration:1ms!important}}
-/* light theme: off-white stage with a green wash and an orange glow */
-.cflow{background:radial-gradient(circle at 50% 38%,rgba(235,153,34,.14),transparent 55%),linear-gradient(180deg,#FFFFFF,#F4F4F4 60%,#E9EFEC)}
-.cflow::before{opacity:.6;background-image:linear-gradient(rgba(22,54,44,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(22,54,44,.05) 1px,transparent 1px)}
+/* the light stage, and the heading above it */
+.cf-head{background:#FFFFFF;padding:0 max(20px,6vw)}
+.cf-head div{max-width:1180px;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px 32px}
+.cf-head h2{margin:0;font:600 clamp(32px,3.6vw,52px)/1.05 var(--display);letter-spacing:-.035em;color:#16362C}
+.cf-head a{padding:8px 0;font:500 17px/1.3 var(--display);color:#16362C;text-decoration:underline;text-decoration-color:#EB9922;text-decoration-thickness:2px;text-underline-offset:6px}
+.cflow{height:clamp(520px,74vh,640px);min-height:0;background:linear-gradient(180deg,#FFFFFF,#F4F4F4)}
+.cflow::before{display:none}
 .cflow::after{background:rgba(22,54,44,.28);filter:blur(34px)}
+.cf-title{font-size:clamp(30px,3.6vw,46px);line-height:1;letter-spacing:-.035em;text-transform:none}
+.cf-more{display:block;margin-top:8px;font:400 16px/1.4 var(--text)}
 .cf-card{background:#DCE5E0}
 .cf-card.on{box-shadow:0 30px 70px rgba(22,54,44,.28),0 10px 24px rgba(22,54,44,.16)}
 .cf-card.side{box-shadow:0 16px 40px rgba(22,54,44,.18)}
@@ -190,11 +197,11 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 .cf-card:focus-visible{outline-color:#EB9922}
 .cf-arrow{background:#16362C;color:#fff;border-color:rgba(22,54,44,.2);box-shadow:0 12px 28px rgba(22,54,44,.28)}
 .cf-arrow:hover{background:#EB9922;color:#232323}
-.cf-count{color:rgba(22,54,44,.7)}
+.cf-count{color:#16362C;font-size:14px;letter-spacing:0;font-variant-numeric:tabular-nums}
 .cf-line{background:rgba(22,54,44,.18)}
 .cf-line i{background:#EB9922}
 /* phones and tablets: a snug stage instead of a full screen of empty space around the cards */
-@media (hover:none) and (pointer:coarse) and (max-width:1100px){.cflow{height:clamp(340px,62vw,450px);min-height:0;max-height:none}.cflow::after{bottom:34px}}
+@media (hover:none) and (pointer:coarse) and (max-width:1100px){.cflow{height:clamp(360px,62vw,450px);min-height:0;max-height:none}.cflow::after{bottom:34px}}
 .about{padding:96px max(20px,6vw);background:linear-gradient(180deg,#F4F4F4,#F4F4F4);color:#000000}
 .about .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,90px);align-items:center}
 .ab-stack{position:relative;height:clamp(380px,42vw,540px)}
@@ -203,24 +210,23 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 .ab-stack figure:nth-child(1){left:0;top:0;width:62%;height:82%;transform:rotate(-4deg)}
 .ab-stack figure:nth-child(2){right:0;bottom:0;width:52%;height:62%;transform:rotate(5deg);border:8px solid #F4F4F4}
 .ab-stack .seal{position:absolute;left:52%;top:6%;z-index:2;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:14px;
-  background:linear-gradient(160deg,#16362C,#16362C);color:#F4F4F4;font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
-.about .k{margin:0 0 14px;font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:#232323}
+  background:linear-gradient(160deg,#16362C,#16362C);color:#F4F4F4;font:500 15px/1.25 var(--display);letter-spacing:-.01em;box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
 .about h2{margin:0;font-weight:600;font-size:clamp(34px,3.8vw,56px);line-height:1.04;letter-spacing:-.02em;color:#000000}
-.about p{margin:20px 0 0;max-width:46ch;font-size:16px;line-height:1.75;color:rgba(0,0,0,.78)}
-.vals{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 34px}
-.vals span{padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid rgba(35,35,35,.25);font-size:13px;font-weight:400;color:#000000}
+.about p{margin:20px 0 0;max-width:46ch;font-size:17px;line-height:1.6;color:rgba(35,35,35,.86)}
+.vals{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;max-width:46ch;margin:28px 0 34px;padding:0}
+.vals li{padding:12px 0;border-top:1px solid rgba(35,35,35,.16);font:500 16px/1.4 var(--display);letter-spacing:-.01em;color:#16362C}
 .btn--dark{color:#F4F4F4;background:linear-gradient(180deg,#16362C,var(--g3));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 22px -10px rgba(22,54,44,.7)}
-.about h2{font-family:var(--display);font-weight:700;letter-spacing:-.03em}
+.about h2{font-family:var(--display);font-weight:600;letter-spacing:-.035em;color:#16362C}
 .about .btn--big{height:54px;padding:0 34px;font-size:15px}
 .about .btn--dark{background:#16362C;color:#F4F4F4;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 22px -10px rgba(22,54,44,.7)}
 @media (max-width:980px){.about .in{grid-template-columns:1fr}}
-@media (max-width:620px){.ab-stack{height:360px}.ab-stack .seal{width:92px;height:92px;font-size:10px}}
+@media (max-width:620px){.ab-stack{height:360px}.ab-stack .seal{width:96px;height:96px;font-size:14px}}
 
 /* ---------- from first call to final cut: five pinned notes on a ruled board ---------- */
-.proc{position:relative;overflow:hidden;background:#000;color:#F4F4F4;padding:clamp(48px,6vw,88px) clamp(20px,4vw,64px)}
+.proc{position:relative;overflow:hidden;background:#000;color:#F4F4F4;padding:clamp(56px,7vw,100px) max(20px,6vw)}
 .proc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.09;background-image:linear-gradient(#F4F4F4 1px,transparent 1px);background-size:100% 32px;background-position:0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
-.proc-in{position:relative;max-width:1280px;margin:0 auto}
-.proc h2{margin:0 0 clamp(20px,2.5vw,36px);font:700 clamp(38px,5.4vw,80px)/1 var(--display);letter-spacing:-.035em}
+.proc-in{position:relative;max-width:1180px;margin:0 auto}
+.proc h2{margin:0 0 clamp(20px,2.5vw,36px);font:600 clamp(34px,4.4vw,64px)/1.05 var(--display);letter-spacing:-.035em}
 .pr-board{position:relative;max-width:1000px;height:930px;margin:0 auto}
 .pr-notes{margin:0;padding:0;list-style:none}
 .pr-route{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
@@ -234,14 +240,14 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 .pr-note:nth-of-type(5){left:15%;top:625px;--rot:8deg}
 @media (hover:hover){.pr-note:hover{--s:1.05;z-index:3}}
 .pr-card{padding:8px;border-radius:25px;background:#16362C;border:1px solid rgba(244,244,244,.14)}
-.pr-pin{display:block;width:32px;height:32px;margin:6px auto 24px;color:var(--ink)}
+.pr-pin{display:block;width:32px;height:32px;margin:4px auto 14px;color:var(--ink)}
 .pr-panel{border-radius:15px;padding:15px;background:var(--bg);border:1px solid var(--line)}
 .pr-num{display:block;margin:0 0 20px;font:700 40px/1 var(--display);color:var(--ink)}
 .pr-note h3{margin:0 0 10px;font:700 24px/1.05 var(--display);letter-spacing:-.035em}
-.pr-note p{margin:0;font-size:14px;line-height:20px;color:rgba(244,244,244,.74)}
+.pr-note p{margin:0;font-size:16px;line-height:1.45;color:rgba(244,244,244,.74)}
 .pr-note.gold,.pr-note.clay{--bg:rgba(235,153,34,.1);--line:rgba(235,153,34,.24);--ink:#EB9922}
 .pr-note.sage{--bg:rgba(22,54,44,.1);--line:rgba(22,54,44,.22);--ink:#F4F4F4}
-@media (max-width:900px){.pr-board{height:auto}.pr-notes{display:flex;flex-direction:column;gap:18px}.pr-route{display:none}.pr-note{position:static;width:100%;transform:none}}
+@media (max-width:900px){.pr-board{height:auto}.pr-notes{display:flex;flex-direction:column;gap:18px}.pr-route{display:none}.pr-note{position:relative;inset:auto!important;width:100%;transform:none}.pr-card{padding:6px}.pr-pin{position:absolute;top:18px;right:18px;width:28px;height:28px;margin:0}.pr-num{margin-bottom:10px;font-size:32px}}
 @media (prefers-reduced-motion:reduce){.pr-route path{animation:none}}
 
 /* ---------- testimonials and the close, from Home 1 ---------- */
@@ -252,14 +258,11 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
 .quote5{margin:0;display:flex;flex-direction:column;gap:28px;padding:30px;border-radius:24px;background:#16362C}
 .quote5 blockquote{margin:0;font:500 clamp(19px,1.6vw,23px)/1.4 var(--display);letter-spacing:-.02em}
 .quote5 figcaption{margin-top:auto;padding-top:18px;border-top:1px solid #EB9922;font:400 10.5px/1.5 var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,244,244,.74)}
-.close5wrap{background:#000;padding:0 clamp(20px,4vw,64px) clamp(20px,4vw,64px)}
-.close5{padding:clamp(64px,10vw,140px) clamp(20px,4vw,64px);border-radius:32px;background:#16362C;color:#F4F4F4;text-align:center}
-.close5 h2{margin:0 auto;max-width:14ch;font:700 clamp(40px,6vw,92px)/1 var(--display);letter-spacing:-.04em;text-wrap:balance}
+/* the close brings the hero's sunset back and runs into the black footer */
+.close5{padding:clamp(88px,15vh,150px) max(20px,6vw) clamp(300px,34vw,520px);background:linear-gradient(transparent 82%,#000),#01100F url(assets/img/hero-portal-sunset.jpg) 50% 100%/cover;color:#FFFFFF;text-align:center}
+.close5 h2{margin:0 auto;max-width:17ch;font:600 clamp(36px,5vw,72px)/1.05 var(--display);letter-spacing:-.035em;text-wrap:balance}
 .close5 h2 em{font-style:normal;color:#EB9922}
 .close5 .acts{display:flex;justify-content:center;gap:12px;margin-top:40px;flex-wrap:wrap}
-.close5 .b5{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:99px;background:#F4F4F4;color:#16362C;font:400 16px var(--text);transition:transform .25s var(--ease)}
-.close5 .b5:hover{transform:translateY(-2px)} .close5 .b5 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.close5 .b5.g{background:transparent;color:#F4F4F4;border:1px solid rgba(244,244,244,.3)}
 @media (max-width:900px){.quotes5{grid-template-columns:1fr}}
 
 /* ---------- footer ---------- */
@@ -321,6 +324,7 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
     <h1 class="hl" id="hl" aria-label="Beyond the obvious.">
       <div class="hrow" id="hrow" aria-hidden="true"><div class="hline"><div class="letters" id="letters"></div><div class="icons" id="icons"></div></div><div class="hline"><div class="letters" id="letters2"></div></div></div>
     </h1>
+    <div class="hfoot" id="hfoot"><p>Brand, film, photography and digital from one crew in Kampala.</p><a class="go" href="work.html">See our work</a></div>
     <svg class="flier" id="flier" viewBox="0 0 36 36" aria-hidden="true"></svg>
   </header>
 
@@ -386,28 +390,19 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
   </section>
 
 
-<section class="cflow" id="cflow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects">
+<div class="cf-head"><div><h2>Our work</h2><a href="work.html">See all work</a></div></div>
+<section class="cflow" id="cflow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Our work, by type">
   <div class="cf-stage">
-    <button type="button" class="cf-card" data-i="0" aria-label="Show Silent Geometry"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1600&q=88" alt="Minimal contemporary house" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 01</span><span class="cf-title">Silent
-Geometry</span></span></button>
-    <button type="button" class="cf-card" data-i="1" aria-label="Show Blue Interval"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=88" alt="Modern glass building against the sky" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 02</span><span class="cf-title">Blue
-Interval</span></span></button>
-    <button type="button" class="cf-card" data-i="2" aria-label="Show Warm Horizons"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=88" alt="Warm contemporary residence" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 03</span><span class="cf-title">Warm
-Horizons</span></span></button>
-    <button type="button" class="cf-card" data-i="3" aria-label="Show Living Grid"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=88" alt="Open modern workspace" draggable="false" decoding="async"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 04</span><span class="cf-title">Living
-Grid</span></span></button>
-    <button type="button" class="cf-card" data-i="4" aria-label="Show Concrete Rhythm"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1600&q=88" alt="Geometric concrete building" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 05</span><span class="cf-title">Concrete
-Rhythm</span></span></button>
-    <button type="button" class="cf-card" data-i="5" aria-label="Show Parallel Light"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=88" alt="Repeating architectural facade" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 06</span><span class="cf-title">Parallel
-Light</span></span></button>
-    <button type="button" class="cf-card" data-i="6" aria-label="Show Open Circuit"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=88" alt="Modern high-rise architecture" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 07</span><span class="cf-title">Open
-Circuit</span></span></button>
-    <button type="button" class="cf-card" data-i="7" aria-label="Show Night Structure"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1600&q=88" alt="City architecture at night" draggable="false" decoding="async" loading="lazy"><span class="cf-sheen"></span><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-label">Spatial Journal 08</span><span class="cf-title">Night
-Structure</span></span></button>
+    <a class="cf-card" data-i="0" href="work-weddings.html" draggable="false" aria-label="Weddings: see the work"><img src="assets/img/geo-bride-700.webp" style="object-position:50% 22%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Weddings</span><span class="cf-more">See the work</span></span></a>
+    <a class="cf-card" data-i="1" href="work-video.html" draggable="false" aria-label="Video: see the work"><img src="assets/img/photo-f64430123-1280.webp" style="object-position:62% 50%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Video</span><span class="cf-more">See the work</span></span></a>
+    <a class="cf-card" data-i="2" href="work-photography.html" draggable="false" aria-label="Photography: see the work"><img src="assets/img/geo-frame-700.webp" style="object-position:50% 42%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Photography</span><span class="cf-more">See the work</span></span></a>
+    <a class="cf-card" data-i="3" href="work-livestream.html" draggable="false" aria-label="Livestream: see the work"><img src="assets/img/photo-f147886481-960.webp" style="object-position:40% 50%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Livestream</span><span class="cf-more">See the work</span></span></a>
+    <a class="cf-card" data-i="4" href="work-brand.html" draggable="false" aria-label="Brand: see the work"><img src="assets/img/geo-poster-700.webp" style="object-position:50% 34%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Brand</span><span class="cf-more">See the work</span></span></a>
+    <a class="cf-card" data-i="5" href="work-content.html" draggable="false" aria-label="Content: see the work"><img src="assets/img/photo-v-filming-960.webp" style="object-position:50% 58%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Content</span><span class="cf-more">See the work</span></span></a>
   </div>
-  <button type="button" class="cf-arrow l" id="cfPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
-  <button type="button" class="cf-arrow r" id="cfNext" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-  <div class="cf-count" aria-hidden="true"><span id="cfNow">01</span><span class="cf-line"><i id="cfBar"></i></span><span>08</span></div>
+  <button type="button" class="cf-arrow l" id="cfPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
+  <button type="button" class="cf-arrow r" id="cfNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div class="cf-count" aria-hidden="true"><span id="cfNow">1</span><span class="cf-line"><i id="cfBar"></i></span><span>6</span></div>
 </section>
 
   <section class="about" aria-labelledby="about-h">
@@ -418,10 +413,9 @@ Structure</span></span></button>
         <div class="seal">One crew<br>Kampala</div>
       </div>
       <div>
-        <p class="k">About Geo Media</p>
         <h2 id="about-h">One crew. Every frame.</h2>
         <p>Most good organisations are badly photographed. We plan, shoot, stream and design under one roof, so nothing gets lost between suppliers and every piece looks like it came from the same idea.</p>
-        <div class="vals"><span>Planned first</span><span>Consent always</span><span>Backup kit, always</span><span>Delivered that week</span></div>
+        <ul class="vals"><li>Planned first</li><li>Consent always</li><li>Backup kit, always</li><li>Delivered that week</li></ul>
         <a class="btn btn--big btn--dark" href="studio.html">Meet the studio</a>
       </div>
     </div>
@@ -442,8 +436,8 @@ Structure</span></span></button>
   </div>
 </section>
 
-<!-- TESTIMONIALS: placeholders. Replace with real clients' words, used with their permission. -->
-<section class="voices5" data-tone="dark" aria-labelledby="v5-h">
+<!-- TESTIMONIALS: placeholders, hidden until there are real clients' words, used with their permission. Take "hidden" off to show them. -->
+<section hidden class="voices5" data-tone="dark" aria-labelledby="v5-h">
   <div class="vin">
     <h2 id="v5-h">Don&rsquo;t take our word for it</h2>
     <div class="quotes5">
@@ -454,19 +448,16 @@ Structure</span></span></button>
   </div>
 </section>
 
-<div class="close5wrap">
   <section class="close5" data-tone="dark" aria-labelledby="close5-h">
     <h2 id="close5-h">The best ideas turn up in the <em>first</em> conversation</h2>
-    <div class="acts"><a class="b5" href="studio.html#start">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b5 g" href="studio.html">See the studio</a></div>
+    <div class="acts"><a class="go" href="contact.html">Contact us</a></div>
   </section>
-</div>
 </main>
 
 <footer class="sf" data-tone="dark">
   <div class="sf-in">
     <div class="sf-top">
       <h2>Seen is <span>believed.</span></h2>
-      <a class="sf-cta" href="studio.html#start">Book a shoot<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="sf-cols">
       <div class="sf-brand">
@@ -647,7 +638,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   var T0 = performance.now(), last = T0, sy = scrollY, ty = scrollY, lastWheel = -1e9;
   var processIn = false, wheelRest = false;
   var plane = null, planeDone = false, popped = [], nextStep = 0, headlineDone = false;
-  var processEl = $('process'), heroBg = $('herobg');
+  var processEl = $('process'), hfoot = $('hfoot'), heroBg = $('herobg');
 
   // the wedge's flight: (t, x% of W, y% of H), landing on the first icon slot
   var PATH = [[.33, -3, 73], [.45, 4, 71], [.60, 13, 65], [.70, 22, 55], [.80, 31, 44], [.87, 32.5, 47.5], [.93, 26, 48], [1.00, 21.5, 45], [1.07, 22.5, 51.5], [1.15, 27, 52]];
@@ -699,7 +690,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     // the hero headline drifts up and away with the scroll, slowly, over the whole time the cards are coming up
     var out = rm ? 0 : seg(p, .002, .052), fade = 1 - out * out;
     $('hrow').style.transform = out ? 'translateY(calc(-50% - ' + (out * H * .1).toFixed(1) + 'px)) scale(' + (1 - out * .1).toFixed(4) + ')' : '';
-    hl.style.opacity = fade; flier.style.display = fade <= 0 ? 'none' : '';
+    hl.style.opacity = fade; var hf = 1 - seg(p, .001, .012); hfoot.style.opacity = hf; hfoot.style.visibility = hf ? '' : 'hidden'; flier.style.display = fade <= 0 ? 'none' : '';
 
     // ---- cards, each with its own inertia ----
     var settled = true;
@@ -766,7 +757,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
 (function () {
   var root = document.getElementById('cflow'); if (!root) return;
   var cards = [].slice.call(root.querySelectorAll('.cf-card')), N = cards.length;
-  var DUR = 560, DELAY = 2400, pos = 0, active = 0, W = 1100, paused = false, offscreen = false, startX = null, noClick = false, prevRel = [];
+  var DUR = 560, DELAY = 5000, touched = false, pos = 0, active = 0, W = 1100, paused = false, offscreen = false, startX = null, noClick = false, prevRel = [];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var now = document.getElementById('cfNow'), bar = document.getElementById('cfBar');
   root.style.setProperty('--dur', DUR + 'ms');
@@ -785,40 +776,41 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
       if (jump) c.style.transition = 'none';
       c.style.width = (on ? aw : sw) + 'px'; c.style.height = (on ? ah : sh) + 'px';
       c.style.borderRadius = (on ? 24 : 17) + 'px';
-      c.style.opacity = d <= range - .5 ? 1 : d <= range ? .35 : 0;
+      c.style.opacity = d <= range ? 1 : 0;
       c.style.zIndex = Math.round(100 - d * 10);
       c.style.filter = on ? 'brightness(1) saturate(1)' : 'brightness(' + Math.max(.53, .76 - d * .055) + ') saturate(.72)';
       c.style.transform = 'translate(-50%,-50%) translate3d(' + x + 'px,0,0)';
       c.style.pointerEvents = d <= range ? 'auto' : 'none'; c.tabIndex = d <= range ? 0 : -1;
-      c.style.cursor = on ? 'default' : 'pointer';
+      c.style.cursor = 'pointer';
       c.classList.toggle('on', on); c.classList.toggle('side', !on);
       if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
       if (jump) { void c.offsetWidth; c.style.transition = ''; }
       prevRel[i] = rel;
     });
-    now.textContent = String(active + 1).padStart(2, '0'); bar.style.transform = 'scaleX(' + (active + 1) / N + ')';
+    now.textContent = String(active + 1); bar.style.transform = 'scaleX(' + (active + 1) / N + ')';
   }
   function go(step) { pos += step; active = wrap(pos); layout(); }
   function toIndex(i) {
     if (i === active || noClick) return;
     var d = i - active; if (d > N / 2) d -= N; if (d < -N / 2) d += N; go(d);
   }
-  cards.forEach(function (c, i) { c.addEventListener('click', function () { toIndex(i); }); });
-  document.getElementById('cfPrev').addEventListener('click', function (e) { e.stopPropagation(); go(-1); });
-  document.getElementById('cfNext').addEventListener('click', function (e) { e.stopPropagation(); go(1); });
+  // the front card opens its page; a side card comes to the front first
+  cards.forEach(function (c, i) { c.addEventListener('click', function (e) { if (i === active && !noClick) return; e.preventDefault(); touched = true; toIndex(i); }); });
+  document.getElementById('cfPrev').addEventListener('click', function (e) { e.stopPropagation(); touched = true; go(-1); });
+  document.getElementById('cfNext').addEventListener('click', function (e) { e.stopPropagation(); touched = true; go(1); });
   root.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); touched = true; go(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); touched = true; go(1); }
   });
   root.addEventListener('pointerdown', function (e) { if (e.target.closest('.cf-arrow')) return; startX = e.clientX; });
   root.addEventListener('pointerup', function (e) {
     if (startX === null) return; var dx = e.clientX - startX; startX = null;
-    if (Math.abs(dx) < 48) return; noClick = true; go(dx < 0 ? 1 : -1); setTimeout(function () { noClick = false; }, 120);
+    if (Math.abs(dx) < 48) return; noClick = true; touched = true; go(dx < 0 ? 1 : -1); setTimeout(function () { noClick = false; }, 120);
   });
   root.addEventListener('pointercancel', function () { startX = null; });
   root.addEventListener('mouseenter', function () { paused = true; }); root.addEventListener('mouseleave', function () { paused = false; });
   root.addEventListener('focusin', function () { paused = true; }); root.addEventListener('focusout', function () { paused = false; });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { offscreen = !e[0].isIntersecting; }).observe(root);
-  setInterval(function () { if (!reduce && !paused && !offscreen && !document.hidden) go(1); }, DELAY);
+  setInterval(function () { if (!reduce && !touched && !paused && !offscreen && !document.hidden) go(1); }, DELAY);
   function measure() { W = root.getBoundingClientRect().width; layout(); }
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(root); else addEventListener('resize', measure);
   measure();

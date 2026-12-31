@@ -168,6 +168,9 @@ body.rm .card:nth-child(n+7){display:none}
 .cf-card.side{box-shadow:0 18px 50px rgba(0,0,0,.46),inset 0 0 0 1px rgba(255,255,255,.06)}
 .cf-card img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;transform:scale(1.035);transition:transform 850ms cubic-bezier(.22,1,.36,1)}
 .cf-card.on img{transform:scale(1)}
+/* the film on the Video card: silent, looping; the still picture shows until it is playing */
+.cf-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .5s}
+.cf-film.play{opacity:1}
 .cf-sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.18),transparent 22%,transparent 68%,rgba(255,255,255,.035));mix-blend-mode:screen;opacity:.36}
 .cf-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:rgba(0,0,0,.18);transition:opacity var(--dur,560ms) ease}
 .cf-card.on .cf-shade{opacity:0}
@@ -416,8 +419,8 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
 <div class="cf-head"><div><h2>Our work</h2><a href="work.html">See all work</a></div></div>
 <section class="cflow" id="cflow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Our work, by type">
   <div class="cf-stage">
-    <a data-under="dark" class="cf-card" data-i="0" href="work-weddings.html" draggable="false" aria-label="Weddings: see the work"><img src="assets/img/geo-bride-700.webp" style="object-position:50% 22%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Weddings</span><span class="cf-more">See the work</span></span></a>
-    <a class="cf-card" data-i="1" href="work-video.html" draggable="false" aria-label="Video: see the work"><img src="assets/img/photo-f64430123-1280.webp" style="object-position:62% 50%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Video</span><span class="cf-more">See the work</span></span></a>
+    <a class="cf-card" data-i="0" href="work-video.html" draggable="false" aria-label="Video: see the work"><img src="assets/img/work-film-960.webp" alt="" draggable="false" decoding="async" loading="lazy"><video class="cf-film" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-src="assets/video/work-film.mp4"></video><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Video</span><span class="cf-more">See the work</span></span></a>
+    <a data-under="dark" class="cf-card" data-i="1" href="work-weddings.html" draggable="false" aria-label="Weddings: see the work"><img src="assets/img/geo-bride-700.webp" style="object-position:50% 22%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Weddings</span><span class="cf-more">See the work</span></span></a>
     <a class="cf-card" data-i="2" href="work-photography.html" draggable="false" aria-label="Photography: see the work"><img src="assets/img/geo-frame-700.webp" style="object-position:50% 42%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Photography</span><span class="cf-more">See the work</span></span></a>
     <a class="cf-card" data-i="3" href="work-livestream.html" draggable="false" aria-label="Livestream: see the work"><img src="assets/img/photo-f147886481-960.webp" style="object-position:40% 50%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Livestream</span><span class="cf-more">See the work</span></span></a>
     <a data-under="dark" class="cf-card" data-i="4" href="work-brand.html" draggable="false" aria-label="Brand: see the work"><img src="assets/img/geo-poster-700.webp" style="object-position:50% 34%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Brand</span><span class="cf-more">See the work</span></span></a>
@@ -783,7 +786,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
 (function () {
   var root = document.getElementById('cflow'); if (!root) return;
   var cards = [].slice.call(root.querySelectorAll('.cf-card')), N = cards.length;
-  var DUR = 560, DELAY = 5000, touched = false, pos = 0, active = 0, W = 1100, paused = false, offscreen = false, startX = null, noClick = false, prevRel = [];
+  var DUR = 560, DELAY = 5000, touched = false, pos = 0, active = 0, W = 1100, paused = false, offscreen = "IntersectionObserver" in window, startX = null, noClick = false, prevRel = [];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var now = document.getElementById('cfNow'), bar = document.getElementById('cfBar');
   root.style.setProperty('--dur', DUR + 'ms');
@@ -815,7 +818,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     });
     now.textContent = String(active + 1); bar.style.transform = 'scaleX(' + (active + 1) / N + ')';
   }
-  function go(step) { pos += step; active = wrap(pos); layout(); }
+  function go(step) { pos += step; active = wrap(pos); layout(); runFilm(); }
   function toIndex(i) {
     if (i === active || noClick) return;
     var d = i - active; if (d > N / 2) d -= N; if (d < -N / 2) d += N; go(d);
@@ -835,11 +838,23 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   root.addEventListener('pointercancel', function () { startX = null; });
   root.addEventListener('mouseenter', function () { paused = true; }); root.addEventListener('mouseleave', function () { paused = false; });
   root.addEventListener('focusin', function () { paused = true; }); root.addEventListener('focusout', function () { paused = false; });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { offscreen = !e[0].isIntersecting; }).observe(root);
-  setInterval(function () { if (!reduce && !touched && !paused && !offscreen && !document.hidden) go(1); }, DELAY);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { offscreen = !e[e.length - 1].isIntersecting; runFilm(); }).observe(root);
+  // the film plays, silent and looping, only while its card is in front and on screen; it is not downloaded before that
+  var film = root.querySelector(".cf-film"), filmCard = film && film.closest(".cf-card"), filmOn = false, shownAt = Date.now(), HOLD = 20000;
+  if (film) film.addEventListener("playing", function () { film.classList.add("play"); });
+  function runFilm() {
+    if (!film) return;
+    var want = !reduce && !offscreen && !document.hidden && cards[active] === filmCard;
+    if (want === filmOn) return; filmOn = want;
+    if (!want) { film.pause(); return; }
+    shownAt = Date.now(); film.muted = true; if (!film.src) film.src = film.dataset.src;
+    var pr = film.play(); if (pr) pr.catch(function () {});
+  }
+  document.addEventListener("visibilitychange", runFilm);
+  setInterval(function () { if (!reduce && !touched && !paused && !offscreen && !document.hidden && !(filmOn && Date.now() - shownAt < HOLD)) go(1); }, DELAY);
   function measure() { W = root.getBoundingClientRect().width; layout(); }
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(root); else addEventListener('resize', measure);
-  measure();
+  measure(); runFilm();
 })();
 </script>
 <script>

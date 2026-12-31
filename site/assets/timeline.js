@@ -4,7 +4,7 @@
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var box = root.querySelector('.tl-box'), slots = [].slice.call(root.querySelectorAll('.tl-slot'));
   var clips = slots.map(function (s) { return s.querySelector('.tl-clip'); });
-  var gaps = [].slice.call(root.querySelectorAll('.tl-gap')), say = root.querySelector('.tl-h');
+  var say = root.querySelector('.tl-h');
   var videos = [].slice.call(root.querySelectorAll('video'));
   var head = root.querySelector('.tl-head'), tc = root.querySelector('.tl-tc'), pauseBtn = root.querySelector('.tl-pause');
 
@@ -43,7 +43,7 @@
   var loaded = false;
   function loadVideos() {
     if (loaded || RM) return; loaded = true;
-    videos.forEach(function (v) { v.src = v.getAttribute('data-src'); v.load(); });
+    videos.forEach(function (v) { if (v.getAttribute('data-gm-src')) return; v.src = v.getAttribute('data-src'); v.load(); });   // a clip chosen in the website editor is already in place
   }
   new IntersectionObserver(function (es) {
     visible = es[0].isIntersecting;
@@ -55,7 +55,9 @@
   var state = clips.map(function () { return { x: 0, y: 0, s: 1, r: 0 }; });
   var where = 'track', anim = null;
   function targets() {
+    var gaps = say.querySelectorAll('.tl-gap');   // read each time: the website editor may have rewritten the sentence
     return slots.map(function (sl, i) {
+      if (!gaps[i]) return { x: 0, y: 0, s: 1 };
       var a = sl.getBoundingClientRect(), b = gaps[i].getBoundingClientRect();
       return { x: b.left - a.left + (b.width - a.width) / 2, y: b.top - a.top + (b.height - a.height) / 2, s: b.width / a.width };
     });
@@ -111,6 +113,7 @@
   var lastW = innerWidth;
   addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; anim = null; sizeTiles(); setNow(); } });
   sizeTiles(); setNow();
+  D.addEventListener('gm:applied', function () { anim = null; setNow(); });
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { if (!anim) setNow(); });
 
   /* ---------- loop ---------- */

@@ -1,0 +1,73 @@
+/* About us. Shared pieces (menu, footer, reveal) come from site.css; everything here is this page only. */
+.ab h1,.ab h2,.ab h3{font-weight:600;text-wrap:balance}
+.ab-in{max-width:1180px;margin:0 auto}
+.ab-side{padding-left:max(20px,6vw);padding-right:max(20px,6vw)}
+
+/* opening: the line, then the crew photo, which opens to the full width of the screen as you scroll */
+.ab-open{padding-top:clamp(120px,19vh,190px);background:var(--bg)}
+.ab-open .ab-in{display:grid;grid-template-columns:1fr clamp(240px,24vw,300px);gap:28px clamp(28px,5vw,80px);align-items:end}
+.ab-open h1{font-size:clamp(50px,8.6vw,136px);line-height:.94;letter-spacing:-.05em;color:var(--green)}
+.ab-open h1 em{display:block;font-style:normal;color:var(--orange)}
+.ab-open p{margin:0 0 .6em;font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:rgba(35,35,35,.82)}
+.ab-shot{--o:0;--gx:max(20px,6vw,(100vw - 1180px)/2);margin:clamp(36px,6vh,64px) 0 0;height:min(100vh,62vw);height:min(100svh,62vw);min-height:420px;overflow:hidden;
+  clip-path:inset(0 calc((1 - var(--o))*var(--gx)) round calc((1 - var(--o))*28px))}
+.ab-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+
+/* who we are */
+.ab-who{padding-top:clamp(80px,14vh,150px);padding-bottom:clamp(80px,14vh,150px);background:#fff}
+.ab-who .ab-in{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,6vw,96px);align-items:start}
+.ab-who h2{font-size:clamp(34px,4.4vw,64px);line-height:1.04;letter-spacing:-.04em;color:var(--green)}
+.ab-who p{margin:0 0 20px;max-width:52ch;font-size:17px;line-height:1.62;color:rgba(35,35,35,.82)}
+.ab-who p:first-child{font-size:clamp(20px,1.6vw,24px);line-height:1.42;color:var(--ink)}
+.ab-who p:last-child{margin-bottom:0}
+
+/* four promises: the photo stays put and changes as each promise is read */
+.ab-keep{padding-top:clamp(80px,13vh,140px);padding-bottom:clamp(80px,13vh,140px);background:var(--green);color:#F4F4F4}
+.ab-keep h2{font-size:clamp(34px,4.4vw,64px);line-height:1.04;letter-spacing:-.04em}
+.ab-list{display:grid;grid-template-columns:5fr 6fr;column-gap:clamp(36px,7vw,110px);margin-top:clamp(32px,6vh,64px)}
+.ab-list article{display:contents}
+.ab-list figure{position:sticky;top:12vh;grid-column:1;grid-row:1/5;align-self:start;margin:0;height:76vh;max-height:680px;border-radius:24px;overflow:hidden;background:#0f2a21}
+.js .ab-list figure{opacity:0;transition:opacity .5s ease}
+.js .ab-list figure.on{opacity:1}
+.ab-list img{width:100%;height:100%;object-fit:cover}
+.ab-list .tx{grid-column:2;min-height:58vh;display:flex;flex-direction:column;justify-content:center}
+.ab-list h3{font-size:clamp(28px,3.2vw,46px);line-height:1.08;letter-spacing:-.035em}
+.ab-list p{margin:16px 0 0;max-width:40ch;font-size:clamp(17px,1.3vw,19px);line-height:1.55;color:rgba(244,244,244,.82)}
+
+/* where we work */
+.ab-place{position:relative;display:flex;align-items:flex-end;min-height:min(100vh,64vw);min-height:min(100svh,64vw);padding-top:180px;padding-bottom:clamp(44px,8vh,88px);background:#0b1a15;color:#fff;overflow:hidden}
+.ab-place>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ab-place::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,22,17,.42),rgba(6,22,17,.05) 32%,rgba(6,22,17,.86) 88%)}
+.ab-place .ab-in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1.15fr 1fr;gap:20px clamp(28px,6vw,96px);align-items:end}
+.ab-place h2{font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.04em}
+.ab-place p{margin:0;max-width:46ch;font-size:clamp(17px,1.3vw,19px);line-height:1.55}
+
+/* what we do */
+.ab-do{padding-top:clamp(80px,14vh,150px);padding-bottom:clamp(80px,14vh,150px);background:var(--bg)}
+.ab-do .ab-in{display:grid;grid-template-columns:1fr 2fr;gap:32px clamp(28px,6vw,96px);align-items:start}
+.ab-do h2{font-size:clamp(28px,2.6vw,38px);line-height:1.1;letter-spacing:-.035em;color:var(--green)}
+.ab-do ul{list-style:none;margin:0;padding:0}
+.ab-do li a{display:block;padding:.2em 0;font:600 clamp(24px,3.1vw,44px)/1.22 var(--display);letter-spacing:-.04em;color:var(--green);transition:color .2s,transform .3s var(--ease)}
+@media (hover:hover){.ab-do ul:hover a{color:rgba(22,54,44,.34)}.ab-do li a:hover{color:var(--green);transform:translateX(10px)}}
+
+/* closing, the same sunset as the home page */
+.ab-end{padding:clamp(88px,15vh,150px) max(20px,6vw) clamp(300px,34vw,520px);background:linear-gradient(transparent 82%,#000),#01100F url(img/hero-portal-sunset.jpg) 50% 100%/cover;color:#fff;text-align:center}
+.ab-end h2{margin:0 auto;max-width:15ch;font-size:clamp(36px,5vw,72px);line-height:1.05;letter-spacing:-.035em}
+.ab-end h2 em{font-style:normal;color:var(--orange)}
+.ab-end p{margin:20px auto 0;max-width:46ch;font-size:18px;color:rgba(255,255,255,.86)}
+.ab-end a{display:inline-flex;align-items:center;height:52px;margin-top:34px;padding:0 26px;border-radius:99px;background:var(--orange);color:var(--ink);font:600 16px/1 var(--display);letter-spacing:-.01em;transition:transform .16s var(--ease)}
+.ab-end a:active{transform:scale(.97)}
+
+@media (max-width:860px){
+  .ab-open .ab-in,.ab-who .ab-in,.ab-place .ab-in,.ab-do .ab-in{grid-template-columns:1fr}
+  .ab-open h1{font-size:clamp(42px,14.6vw,110px)}
+  .ab-open p{max-width:34ch}
+  .ab-shot{height:auto;min-height:0;aspect-ratio:4/4.4}
+  .ab-place{min-height:88vh;min-height:88svh}
+  .ab-place>img{object-position:26% 50%}
+  .ab-list{display:grid;grid-template-columns:1fr;gap:52px}
+  .ab-list article{display:block}
+  .ab-list figure,.js .ab-list figure{position:static;height:auto;max-height:none;aspect-ratio:4/3.4;opacity:1}
+  .ab-list .tx{min-height:0;padding-top:22px}
+  .ab-list p{margin-top:8px}
+}

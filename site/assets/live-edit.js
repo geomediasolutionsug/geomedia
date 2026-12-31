@@ -119,7 +119,7 @@
       o.sources = pic ? Array.prototype.slice.call(pic.querySelectorAll("source")) : [];
     }
     if (kind === "video") {
-      o.src = el.getAttribute("src"); o.poster = el.getAttribute("poster");
+      o.src = el.getAttribute("src") || el.getAttribute("data-src"); o.poster = el.getAttribute("poster");
       o.sources = Array.prototype.slice.call(el.querySelectorAll("source"));
       if (!o.src && o.sources[0]) o.src = o.sources[0].getAttribute("src");
     }
@@ -181,8 +181,9 @@
     if (o.kind === "video") {
       if (typeof f.src === "string" && okMedia(f.src)) {
         o.sources.forEach(function (s) { if (s.parentNode) s.parentNode.removeChild(s); });
+        var going = !el.paused;
         el.setAttribute("src", f.src); el.setAttribute("data-gm-src", "1"); el.load();
-        if (el.autoplay) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+        if (el.autoplay || going) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
       }
       if (typeof f.poster === "string" && (f.poster === "" || okMedia(f.poster))) setAttr(el, "poster", f.poster || null);
     }
@@ -328,7 +329,7 @@
     Object.keys(own).forEach(function (k) { fields[k] = own[k]; });
     var meta = fields.meta; delete fields.meta;
     applyMeta(meta);
-    var seen = {};
+    var seen = {}, changed = false;
     Array.prototype.forEach.call(document.querySelectorAll("[data-e]"), function (el) {
       var id = el.getAttribute("data-e"), f = fields[id], key = f ? JSON.stringify(f) : "";
       seen[id] = 1;
@@ -336,9 +337,12 @@
       if ((lastFields[id] || "") === key && orig.has(el)) return;
       if (!f && !orig.has(el)) { lastFields[id] = ""; return; }
       try { applyEl(el, f); } catch (e) {}
+      if ((lastFields[id] || "") !== key) changed = true;
       lastFields[id] = key;
     });
     try { applyTheme(pages.theme); } catch (e) {}
+    // Tell scripts that measure the page (the home page headline, the timeline) that words or pictures changed.
+    if (changed) document.dispatchEvent(new Event("gm:applied"));
   }
 
   function readCache() { try { return JSON.parse(localStorage.getItem(CACHE) || "null"); } catch (e) { return null; } }

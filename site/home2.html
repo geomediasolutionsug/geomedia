@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="assets/live-edit.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geo Media Solutions · Brand, film, photography and digital in Kampala</title>
 <meta name="description" content="Beyond the obvious. Brand, film, photography and digital from one crew in Kampala.">
@@ -303,45 +304,46 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
 <body>
 
 <header class="nav">
-  <a class="logo" href="#top" aria-label="Geo Media Solutions, home"><img class="lg" src="assets/brand/logo-compact-green.svg" alt="" height="34"><img class="lw" src="assets/brand/logo-compact-white.svg" alt="" height="34"></a>
-  <nav class="links" aria-label="Main"><a href="home2.html" aria-current="page">Home</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="about.html">About us</a></nav>
-  <a class="pillbtn" href="contact.html">Contact us<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  <a class="logo" href="#top" aria-label="Geo Media Solutions, home" data-e="@nav.a1"><img class="lg" src="assets/brand/logo-compact-green.svg" alt="" height="34" data-e="@nav.img1"><img class="lw" src="assets/brand/logo-compact-white.svg" alt="" height="34" data-e="@nav.img2"></a>
+  <nav class="links" aria-label="Main"><a href="home2.html" aria-current="page" data-e="@nav.a2">Home</a><a href="work.html" data-e="@nav.a4">Work</a><a href="services.html" data-e="@nav.a5">Services</a><a href="about.html" data-e="@nav.a3">About us</a></nav>
+  <a class="pillbtn" href="contact.html" data-e="@nav.a7">Contact us<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   <button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Menu"><span></span><span></span></button>
 </header>
-<div class="mpanel" id="mpanel"><a href="home2.html" aria-current="page">Home</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="about.html">About us</a><a href="contact.html">Contact us</a><div class="mp-sub"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
+<div class="mpanel" id="mpanel"><a href="home2.html" aria-current="page" data-e="@menu.a1">Home</a><a href="work.html" data-e="@menu.a3">Work</a><a href="services.html" data-e="@menu.a4">Services</a><a href="about.html" data-e="@menu.a2">About us</a><a href="contact.html" data-e="@menu.a5">Contact us</a><div class="mp-sub"><a href="privacy.html" data-e="@menu.a6">Privacy</a><a href="terms.html" data-e="@menu.a7">Terms</a></div></div>
 
 <main id="top">
 <section id="story" aria-label="Geo Media Solutions">
   <header class="hero" id="hero">
-    <h1 class="hl" id="hl" aria-label="Beyond the obvious.">
+    <h1 class="hl" id="hl">
+      <span class="sr" id="hw1" data-e="hero.t1">Beyond the</span> <span class="sr" id="hw2" data-e="hero.t2">obvious.</span>
       <div class="hrow" id="hrow" aria-hidden="true"><div class="hline"><div class="letters" id="letters"></div><div class="icons" id="icons"></div></div><div class="hline"><div class="letters" id="letters2"></div></div></div>
     </h1>
-    <div class="hfoot" id="hfoot"><p>Brand, film, photography and digital from one crew in Kampala.</p><a class="go" href="work.html">See our work</a></div>
+    <div class="hfoot" id="hfoot"><p data-e="story.p1">Brand, film, photography and digital from one crew in Kampala.</p><a class="go" href="work.html" data-e="story.a1">See our work</a></div>
     <svg class="flier" id="flier" viewBox="0 0 36 36" aria-hidden="true"></svg>
   </header>
 
   <div class="stage" id="stage" data-under="dark">
-    <img class="herobg" id="herobg" src="assets/img/hero-portal-sunset.jpg" width="1280" height="721" alt="" fetchpriority="high" decoding="async">
+    <img class="herobg" id="herobg" data-e="hero.img1" src="assets/img/hero-portal-sunset.jpg" width="1280" height="721" alt="" fetchpriority="high" decoding="async">
     <div class="process" id="process">
-      <h2 class="ph" id="ph"><span class="w" style="--i:0">The</span> <span class="w geo" style="--i:1">Geo</span> <span class="w" style="--i:2">Culture</span></h2>
+      <h2 class="ph" id="ph"><span class="w" style="--i:0" data-e="culture.t1">The</span> <span class="w geo" style="--i:1" data-e="culture.t2">Geo</span> <span class="w" style="--i:2" data-e="culture.t3">Culture</span></h2>
       <div class="culture">
-        <p>At Geo Media, we believe that great work begins with the way we see things. We believe every idea has potential, every story has meaning and every experience offers a new perspective. Our strength lies in bringing different minds, talents and ways of thinking together to explore possibilities beyond the obvious. <strong>This is our thinking. This is our culture. This is #TheGeoCulture.</strong></p>
+        <p data-e="story.p2">At Geo Media, we believe that great work begins with the way we see things. We believe every idea has potential, every story has meaning and every experience offers a new perspective. Our strength lies in bringing different minds, talents and ways of thinking together to explore possibilities beyond the obvious. <strong>This is our thinking. This is our culture. This is #TheGeoCulture.</strong></p>
       </div>
     </div>
 
     <div class="cards" id="cards" aria-hidden="true">
-      <div class="card"><img src="assets/hero-cards/geo-frame.webp" alt="A smiling woman framing the camera with her fingers" decoding="async"></div>
-      <div class="card"><img src="assets/hero-cards/geo-bride-700.webp" alt="A bride in a vintage car" decoding="async"></div>
-      <div class="card"><img src="assets/hero-cards/portrait-glasses.jpg" alt="A young man in round glasses lit by a golden spotlight" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-f107307775-500.webp" alt="A lake shore at Kampala" decoding="async"></div>
-      <div class="card"><img src="assets/img/geo-poster-700.webp" alt="A poster of a family portrait session" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-f182219186-500.webp" alt="Dancers in orange at an outdoor event" decoding="async"></div>
-      <div class="card"><img src="assets/hero-cards/photo-v-filming-500.webp" alt="A camera monitor on set" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-f147886481-500.webp" alt="An operator filming a crowd" decoding="async"></div>
-      <div class="card"><img src="assets/hero-cards/geo-vision.webp" alt="A poster: Your vision, our creativity" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-v-photographer-500.webp" alt="A photographer at work" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-f64430123-500.webp" alt="Two videographers filming outdoors" decoding="async"></div>
-      <div class="card"><img src="assets/img/photo-f63286416-500.webp" alt="A stage event in a marquee" decoding="async"></div>
+      <div class="card"><img data-e="cards.img1" src="assets/hero-cards/geo-frame.webp" alt="A smiling woman framing the camera with her fingers" decoding="async"></div>
+      <div class="card"><img data-e="cards.img2" src="assets/hero-cards/geo-bride-700.webp" alt="A bride in a vintage car" decoding="async"></div>
+      <div class="card"><img data-e="cards.img3" src="assets/hero-cards/portrait-glasses.jpg" alt="A young man in round glasses lit by a golden spotlight" decoding="async"></div>
+      <div class="card"><img data-e="cards.img4" src="assets/img/photo-f107307775-500.webp" alt="A lake shore at Kampala" decoding="async"></div>
+      <div class="card"><img data-e="cards.img5" src="assets/img/geo-poster-700.webp" alt="A poster of a family portrait session" decoding="async"></div>
+      <div class="card"><img data-e="cards.img6" src="assets/img/photo-f182219186-500.webp" alt="Dancers in orange at an outdoor event" decoding="async"></div>
+      <div class="card"><img data-e="cards.img7" src="assets/hero-cards/photo-v-filming-500.webp" alt="A camera monitor on set" decoding="async"></div>
+      <div class="card"><img data-e="cards.img8" src="assets/img/photo-f147886481-500.webp" alt="An operator filming a crowd" decoding="async"></div>
+      <div class="card"><img data-e="cards.img9" src="assets/hero-cards/geo-vision.webp" alt="A poster: Your vision, our creativity" decoding="async"></div>
+      <div class="card"><img data-e="cards.img10" src="assets/img/photo-v-photographer-500.webp" alt="A photographer at work" decoding="async"></div>
+      <div class="card"><img data-e="cards.img11" src="assets/img/photo-f64430123-500.webp" alt="Two videographers filming outdoors" decoding="async"></div>
+      <div class="card"><img data-e="cards.img12" src="assets/img/photo-f63286416-500.webp" alt="A stage event in a marquee" decoding="async"></div>
     </div>
 
   </div>
@@ -352,48 +354,48 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
     <div class="panel">
       <div class="feat">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="5"/><path d="M44 20l10-10M50 10h4v4"/></svg>
-        <h3>Planned</h3><p>A call, a shot list and a quote in one working day.</p>
+        <h3 data-e="how-we-work.h1">Planned</h3><p data-e="how-we-work.p1">A call, a shot list and a quote in one working day.</p>
       </div>
       <div class="feat">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="22" width="36" height="26" rx="4"/><path d="M46 30l10-6v20l-10-6"/><circle cx="22" cy="16" r="5"/><circle cx="36" cy="16" r="5"/></svg>
-        <h3>Shot</h3><p>Crew, kit and the backup kit, early. You only see the calm.</p>
+        <h3 data-e="how-we-work.h2">Shot</h3><p data-e="how-we-work.p2">Crew, kit and the backup kit, early. You only see the calm.</p>
       </div>
       <div class="feat">
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50L40 24"/><path d="M40 24l6-12 6 6-12 6z"/><path d="M14 50c-4 0-6 3-6 6 4 0 9-1 9-5"/></svg>
-        <h3>Crafted</h3><p>Edits, grades and graphics with two review rounds.</p>
+        <h3 data-e="how-we-work.h3">Crafted</h3><p data-e="how-we-work.p3">Edits, grades and graphics with two review rounds.</p>
       </div>
       <div class="feat">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M32 32V16M32 32l14 8M32 32l-14 8"/></svg>
-        <h3>Everywhere</h3><p>Sized for social, web, print and broadcast, the same week.</p>
+        <h3 data-e="how-we-work.h4">Everywhere</h3><p data-e="how-we-work.p4">Sized for social, web, print and broadcast, the same week.</p>
       </div>
     </div>
   </section>
 
   <section class="svc" aria-labelledby="svc-h">
     <div class="svc-in">
-      <h2 id="svc-h">Services</h2>
+      <h2 id="svc-h" data-e="svc.h1">Services</h2>
       <ul>
-        <li><a href="services.html#brand"><span class="svc-pic"><img src="assets/img/geo-vision.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 15.5%"></span><div class="svc-txt"><h3>Brand strategy &amp; communication</h3><p>Brand development, communication strategies and campaign development.</p></div></a></li>
-        <li><a href="services.html#filmmaking"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-film.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Film &amp; video production</h3><p>Corporate films, documentaries, commercials, music videos, interviews, event coverage and podcasting.</p></div></a></li>
-        <li><a href="services.html#livestreaming"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-live.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Livestreaming</h3><p>Multi-camera streams for launches, services and conferences.</p></div></a></li>
-        <li><a href="services.html#photography"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-photo.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Photography</h3><p>Corporate, product, events and lifestyle photography.</p></div></a></li>
-        <li><a href="services.html#content"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-marketing.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Digital marketing</h3><p>Social media management, digital campaigns, content marketing and audience development.</p></div></a></li>
-        <li><a href="services.html#design"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-digital.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Digital experiences</h3><p>Website design, development, maintenance and digital solutions.</p></div></a></li>
+        <li><a href="services.html#brand" data-e="svc.a1"><span class="svc-pic"><img src="assets/img/geo-vision.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 15.5%" data-e="svc.img1"></span><div class="svc-txt"><h3 data-e="svc.h2">Brand strategy &amp; communication</h3><p data-e="svc.p1">Brand development, communication strategies and campaign development.</p></div></a></li>
+        <li><a href="services.html#filmmaking" data-e="svc.a2"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-film.svg" alt="" width="96" height="96" loading="lazy" decoding="async" data-e="svc.img2"></span><div class="svc-txt"><h3 data-e="svc.h3">Film &amp; video production</h3><p data-e="svc.p2">Corporate films, documentaries, commercials, music videos, interviews, event coverage and podcasting.</p></div></a></li>
+        <li><a href="services.html#livestreaming" data-e="svc.a3"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-live.svg" alt="" width="96" height="96" loading="lazy" decoding="async" data-e="svc.img3"></span><div class="svc-txt"><h3 data-e="svc.h4">Livestreaming</h3><p data-e="svc.p3">Multi-camera streams for launches, services and conferences.</p></div></a></li>
+        <li><a href="services.html#photography" data-e="svc.a4"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-photo.svg" alt="" width="96" height="96" loading="lazy" decoding="async" data-e="svc.img4"></span><div class="svc-txt"><h3 data-e="svc.h5">Photography</h3><p data-e="svc.p4">Corporate, product, events and lifestyle photography.</p></div></a></li>
+        <li><a href="services.html#content" data-e="svc.a5"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-marketing.svg" alt="" width="96" height="96" loading="lazy" decoding="async" data-e="svc.img5"></span><div class="svc-txt"><h3 data-e="svc.h6">Digital marketing</h3><p data-e="svc.p5">Social media management, digital campaigns, content marketing and audience development.</p></div></a></li>
+        <li><a href="services.html#design" data-e="svc.a6"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-digital.svg" alt="" width="96" height="96" loading="lazy" decoding="async" data-e="svc.img6"></span><div class="svc-txt"><h3 data-e="svc.h7">Digital experiences</h3><p data-e="svc.p6">Website design, development, maintenance and digital solutions.</p></div></a></li>
       </ul>
     </div>
   </section>
 
 
 
-<div class="cf-head"><div><h2>Our work</h2><a href="work.html">See all work</a></div></div>
+<div class="cf-head"><div><h2 data-e="top.h1">Our work</h2><a href="work.html" data-e="top.a1">See all work</a></div></div>
 <section class="cflow" id="cflow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Our work, by type">
   <div class="cf-stage">
-    <a class="cf-card" data-i="0" href="work-video.html" draggable="false" aria-label="Video: see the work"><img src="assets/img/work-film-960.webp" alt="" draggable="false" decoding="async" loading="lazy"><video class="cf-film" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-src="assets/video/work-film.mp4"></video><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Video</span><span class="cf-more">See the work</span></span></a>
-    <a data-under="dark" class="cf-card" data-i="1" href="work-weddings.html" draggable="false" aria-label="Weddings: see the work"><img src="assets/img/geo-bride-700.webp" style="object-position:50% 22%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Weddings</span><span class="cf-more">See the work</span></span></a>
-    <a class="cf-card" data-i="2" href="work-photography.html" draggable="false" aria-label="Photography: see the work"><img src="assets/img/geo-frame-700.webp" style="object-position:50% 42%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Photography</span><span class="cf-more">See the work</span></span></a>
-    <a class="cf-card" data-i="3" href="work-livestream.html" draggable="false" aria-label="Livestream: see the work"><img src="assets/img/photo-f147886481-960.webp" style="object-position:40% 50%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Livestream</span><span class="cf-more">See the work</span></span></a>
-    <a data-under="dark" class="cf-card" data-i="4" href="work-brand.html" draggable="false" aria-label="Brand: see the work"><img src="assets/img/geo-poster-700.webp" style="object-position:50% 34%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Brand</span><span class="cf-more">See the work</span></span></a>
-    <a data-under="dark" class="cf-card" data-i="5" href="work-content.html" draggable="false" aria-label="Content: see the work"><img src="assets/img/photo-v-filming-960.webp" style="object-position:50% 58%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Content</span><span class="cf-more">See the work</span></span></a>
+    <a class="cf-card" data-e-skip data-i="0" href="work-video.html" draggable="false" aria-label="Video: see the work"><img data-e="cflow.img1" src="assets/img/work-film-960.webp" alt="" draggable="false" decoding="async" loading="lazy"><video data-e="cflow.vid1" class="cf-film" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-src="assets/video/work-film.mp4"></video><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title" data-e="cflow.t1">Video</span><span class="cf-more" data-e="cflow.t2">See the work</span></span></a>
+    <a data-under="dark" class="cf-card" data-e-skip data-i="1" href="work-weddings.html" draggable="false" aria-label="Weddings: see the work"><img data-e="cflow.img2" src="assets/img/geo-bride-700.webp" style="object-position:50% 22%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title" data-e="cflow.t3">Weddings</span><span class="cf-more" data-e="cflow.t4">See the work</span></span></a>
+    <a class="cf-card" data-e-skip data-i="2" href="work-photography.html" draggable="false" aria-label="Photography: see the work"><img data-e="cflow.img3" src="assets/img/geo-frame-700.webp" style="object-position:50% 42%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title" data-e="cflow.t5">Photography</span><span class="cf-more" data-e="cflow.t6">See the work</span></span></a>
+    <a class="cf-card" data-e-skip data-i="3" href="work-livestream.html" draggable="false" aria-label="Livestream: see the work"><img data-e="cflow.img4" src="assets/img/photo-f147886481-960.webp" style="object-position:40% 50%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title" data-e="cflow.t7">Livestream</span><span class="cf-more" data-e="cflow.t8">See the work</span></span></a>
+    <a data-under="dark" class="cf-card" data-e-skip data-i="4" href="work-brand.html" draggable="false" aria-label="Brand: see the work"><img data-e="cflow.img5" src="assets/img/geo-poster-700.webp" style="object-position:50% 34%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title" data-e="cflow.t9">Brand</span><span class="cf-more" data-e="cflow.t10">See the work</span></span></a>
+    <a data-under="dark" class="cf-card" data-e-skip data-i="5" href="work-content.html" draggable="false" aria-label="Content: see the work"><img data-e="cflow.img6" src="assets/img/photo-v-filming-960.webp" style="object-position:50% 58%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title" data-e="cflow.t11">Content</span><span class="cf-more" data-e="cflow.t12">See the work</span></span></a>
   </div>
   <button type="button" class="cf-arrow l" id="cfPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
   <button type="button" class="cf-arrow r" id="cfNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -403,15 +405,15 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
   <section class="about" aria-labelledby="about-h">
     <div class="in">
       <div class="ab-stack">
-        <figure><img src="assets/img/geo-poster-700.webp" alt="An editorial portrait poster in warm brown" loading="lazy" width="700" height="875"></figure>
-        <figure><img src="assets/img/geo-bride-700.webp" alt="A bride in a vintage car" loading="lazy" width="700" height="933"></figure>
-        <div class="seal">One crew<br>Kampala</div>
+        <figure><img src="assets/img/geo-poster-700.webp" alt="An editorial portrait poster in warm brown" loading="lazy" width="700" height="875" data-e="about.img1"></figure>
+        <figure><img src="assets/img/geo-bride-700.webp" alt="A bride in a vintage car" loading="lazy" width="700" height="933" data-e="about.img2"></figure>
+        <div class="seal" data-e="about.t1">One crew<br>Kampala</div>
       </div>
       <div>
-        <h2 id="about-h">One crew. Every frame.</h2>
-        <p>Most good organisations are badly photographed. We plan, shoot, stream and design under one roof, so nothing gets lost between suppliers and every piece looks like it came from the same idea.</p>
-        <ul class="vals"><li>Planned first</li><li>Consent always</li><li>Backup kit, always</li><li>Delivered that week</li></ul>
-        <a class="btn btn--big btn--dark" href="studio.html">Meet the studio</a>
+        <h2 id="about-h" data-e="about.h1">One crew. Every frame.</h2>
+        <p data-e="about.p1">Most good organisations are badly photographed. We plan, shoot, stream and design under one roof, so nothing gets lost between suppliers and every piece looks like it came from the same idea.</p>
+        <ul class="vals"><li data-e="about.li1">Planned first</li><li data-e="about.li2">Consent always</li><li data-e="about.li3">Backup kit, always</li><li data-e="about.li4">Delivered that week</li></ul>
+        <a class="btn btn--big btn--dark" href="studio.html" data-e="about.a1">Meet the studio</a>
       </div>
     </div>
   </section>
@@ -419,7 +421,7 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
 <!-- the edit timeline (assets/timeline.css and .js): its clips fly into the sentence below it -->
 <section class="tl" id="tl" aria-labelledby="tl-title">
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="tlSquircle" clipPathUnits="objectBoundingBox"><path id="tlSquirclePath" d=""/></clipPath></defs></svg>
-  <h2 class="tl-title" id="tl-title">From first call to final cut</h2>
+  <h2 class="tl-title" id="tl-title" data-e="tl.h1">From first call to final cut</h2>
   <div class="tl-block">
     <div class="tl-box" data-tone="dark" data-under="dark">
       <div class="tl-panel"></div>
@@ -427,16 +429,16 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
       <div class="tl-ruler" aria-hidden="true"></div>
       <div class="tl-lane tl-v1" aria-hidden="true"></div><div class="tl-lane tl-v2" aria-hidden="true"></div>
       <span class="tl-lab tl-lab1" aria-hidden="true">V1</span><span class="tl-lab tl-lab2" aria-hidden="true">V2</span>
-      <div class="tl-slot" data-i="0" style="left:9.5%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-photographer-500.webp" data-src="assets/video/v-photographer.mp4" aria-hidden="true"></video></div></div></div>
-      <div class="tl-slot" data-i="1" style="left:22.9%;top:58.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-filming-500.webp" data-src="assets/video/v-filming.mp4" aria-hidden="true"></video></div></div></div>
-      <div class="tl-slot" data-i="2" style="left:34.1%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-studio-500.webp" data-src="assets/video/v-studio.mp4" aria-hidden="true"></video></div></div></div>
-      <div class="tl-slot" data-i="3" style="left:50.6%;top:58.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-lens-500.webp" data-src="assets/video/v-lens.mp4" aria-hidden="true"></video></div></div></div>
-      <div class="tl-slot" data-i="4" style="left:66.2%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video muted loop playsinline preload="none" poster="assets/img/photo-v-shapes-500.webp" data-src="assets/video/v-shapes.mp4" aria-hidden="true"></video></div></div></div>
+      <div class="tl-slot" data-i="0" style="left:9.5%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video data-e="tl.vid1" muted loop playsinline preload="none" poster="assets/img/photo-v-photographer-500.webp" data-src="assets/video/v-photographer.mp4" aria-hidden="true"></video></div></div></div>
+      <div class="tl-slot" data-i="1" style="left:22.9%;top:58.5%"><div class="tl-clip"><div class="tl-tile"><video data-e="tl.vid2" muted loop playsinline preload="none" poster="assets/img/photo-v-filming-500.webp" data-src="assets/video/v-filming.mp4" aria-hidden="true"></video></div></div></div>
+      <div class="tl-slot" data-i="2" style="left:34.1%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video data-e="tl.vid3" muted loop playsinline preload="none" poster="assets/img/photo-v-studio-500.webp" data-src="assets/video/v-studio.mp4" aria-hidden="true"></video></div></div></div>
+      <div class="tl-slot" data-i="3" style="left:50.6%;top:58.5%"><div class="tl-clip"><div class="tl-tile"><video data-e="tl.vid4" muted loop playsinline preload="none" poster="assets/img/photo-v-lens-500.webp" data-src="assets/video/v-lens.mp4" aria-hidden="true"></video></div></div></div>
+      <div class="tl-slot" data-i="4" style="left:66.2%;top:18.5%"><div class="tl-clip"><div class="tl-tile"><video data-e="tl.vid5" muted loop playsinline preload="none" poster="assets/img/photo-v-shapes-500.webp" data-src="assets/video/v-shapes.mp4" aria-hidden="true"></video></div></div></div>
       <div class="tl-head" aria-hidden="true"><span class="tl-tc">00:02.40</span></div>
     </div>
   </div>
   <div class="tl-say">
-    <p class="tl-h" id="tl-h">We make <span class="tl-gap"></span> the photos, films <span class="tl-gap"></span> and livestreams <span class="tl-gap"></span> that get you <span class="tl-gap"></span> <em>chosen</em> before <span class="tl-gap"></span> anyone reads a word.</p>
+    <p class="tl-h" id="tl-h" data-e="tl.p1">We make <span class="tl-gap"></span> the photos, films <span class="tl-gap"></span> and livestreams <span class="tl-gap"></span> that get you <span class="tl-gap"></span> <em>chosen</em> before <span class="tl-gap"></span> anyone reads a word.</p>
   </div>
 </section>
 
@@ -444,38 +446,38 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
 <section class="says" aria-labelledby="says-h">
   <div class="says-in">
     <div class="says-top">
-      <h2 id="says-h">What clients say</h2>
-      <div class="says-nav"><button type="button" id="sayPrev" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="sayNext" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><span id="sayNo" aria-live="polite">1 of 3</span></div>
+      <h2 id="says-h" data-e="says.h1">What clients say</h2>
+      <div class="says-nav"><button type="button" id="sayPrev" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="sayNext" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><span data-e-skip id="sayNo" aria-live="polite">1 of 3</span></div>
     </div>
     <div class="says-stack" id="says">
-      <figure class="say" style="--n:0"><blockquote>[First client quote goes here, in their own words. One to three sentences.]</blockquote><figcaption><b>[Client name]</b>[Role, organisation]</figcaption></figure>
-      <figure class="say" style="--n:1"><blockquote>[Second client quote. One to three sentences.]</blockquote><figcaption><b>[Client name]</b>[Role, organisation]</figcaption></figure>
-      <figure class="say" style="--n:2"><blockquote>[Third client quote. One to three sentences.]</blockquote><figcaption><b>[Client name]</b>[Role, organisation]</figcaption></figure>
+      <figure class="say" style="--n:0"><blockquote data-e="says.q1">[First client quote goes here, in their own words. One to three sentences.]</blockquote><figcaption data-e="says.c1"><b>[Client name]</b>[Role, organisation]</figcaption></figure>
+      <figure class="say" style="--n:1"><blockquote data-e="says.q2">[Second client quote. One to three sentences.]</blockquote><figcaption data-e="says.c2"><b>[Client name]</b>[Role, organisation]</figcaption></figure>
+      <figure class="say" style="--n:2"><blockquote data-e="says.q3">[Third client quote. One to three sentences.]</blockquote><figcaption data-e="says.c3"><b>[Client name]</b>[Role, organisation]</figcaption></figure>
     </div>
   </div>
 </section>
 
   <section class="close5" data-tone="dark" aria-labelledby="close5-h">
-    <h2 id="close5-h">The best ideas turn up in the <em>first</em> conversation</h2>
-    <div class="acts"><a class="go" href="contact.html">Contact us</a></div>
+    <h2 id="close5-h" data-e="close5.h1">The best ideas turn up in the <em>first</em> conversation</h2>
+    <div class="acts"><a class="go" href="contact.html" data-e="close5.a1">Contact us</a></div>
   </section>
 </main>
 
 <footer class="sf" data-tone="dark">
   <div class="sf-in">
     <div class="sf-top">
-      <h2>Seen is <span>believed.</span></h2>
+      <h2 data-e="@footer.h1">Seen is <span>believed.</span></h2>
     </div>
     <div class="sf-cols">
       <div class="sf-brand">
-        <img src="assets/brand/logo-stacked-white.svg" alt="Geo Media Solutions" width="84" height="84">
-        <p>Brand, film, photography and digital from one crew in Kampala.</p>
+        <img src="assets/brand/logo-stacked-white.svg" alt="Geo Media Solutions" width="84" height="84" data-e="@footer.img1">
+        <p data-e="@footer.p1">Brand, film, photography and digital from one crew in Kampala.</p>
       </div>
-      <nav aria-label="Studio"><h3>Studio</h3><ul><li><a href="studio.html">About the studio</a></li><li><a href="studio.html#work">Work</a></li><li><a href="studio.html#on-air">On air</a></li><li><a href="credits.html">Credits</a></li></ul></nav>
-      <nav aria-label="Services"><h3>Services</h3><ul><li><a href="services.html#brand">Brand strategy &amp; communication</a></li><li><a href="services.html#filmmaking">Film &amp; video production</a></li><li><a href="services.html#photography">Photography</a></li><li><a href="services.html#content">Digital marketing</a></li><li><a href="services.html#design">Digital experiences</a></li></ul></nav>
-      <div><h3>Contact</h3><address><a href="mailto:hello@geomedia.example">hello@geomedia.example</a><span>Kampala, Uganda</span><a href="studio.html#start">Start a project</a></address></div>
+      <nav aria-label="Studio"><h3 data-e="@footer.h2">Studio</h3><ul><li><a href="about.html" data-e="@footer.a2">About</a></li><li><a href="work.html" data-e="@footer.a3">Work</a></li><li><a href="services.html" data-e="@footer.a4">Services</a></li><li><a href="contact.html" data-e="@footer.a5">Contact</a></li><li><a href="credits.html" data-e="@footer.a6">Photo credits</a></li></ul></nav>
+      <nav aria-label="Services"><h3 data-e="@footer.h3">Services</h3><ul><li><a href="services.html#brand" data-e="@footer.a10">Brand strategy &amp; communication</a></li><li><a href="services.html#filmmaking" data-e="@footer.a8">Film &amp; video production</a></li><li><a href="services.html#photography" data-e="@footer.a7">Photography</a></li><li><a href="services.html#content" data-e="@footer.a9">Digital marketing</a></li><li><a href="services.html#design" data-e="@footer.a11">Digital experiences</a></li></ul></nav>
+      <div><h3 data-e="@footer.h4">Contact</h3><address><a href="mailto:hello@geomedia.example" data-e="@footer.a12">hello@geomedia.example</a><span data-e="@footer.t1">Kampala, Uganda</span><a href="contact.html" data-e="@footer.a13">Start a project</a></address></div>
     </div>
-    <div class="sf-base"><span>&copy; 2026 Geo Media Solutions, Kampala</span><a href="#top">Back to top</a></div>
+    <div class="sf-base"><span data-e="@footer.t2">&copy; 2026 Geo Media Solutions, Kampala</span><span class="sf-legal"><a href="privacy.html" data-e="@footer.a14">Privacy</a> &nbsp;·&nbsp; <a href="terms.html" data-e="@footer.a15">Terms</a> &nbsp;·&nbsp; <a href="#top" data-e="@footer.a16">Back to top</a></span></div>
   </div>
 </footer>
 
@@ -506,6 +508,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     var n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
     var u = Math.min(W / 1440, H / 800);
     var hfs = mobile ? Math.min(W * .165, H * .1) : Math.min(W * .081, H * .144);
+    hfs *= Math.min(1, 9 / Math.max($('hw1').textContent.trim().length * .8, $('hw2').textContent.trim().length, 1));   // longer words from the editor still fit
     cw = mobile ? Math.min(W * .30, H * .2) : Math.min(W / 1440, H / 780) * 218;
     var s = R.style;
     s.setProperty('--u', u + 'px'); s.setProperty('--n', n);
@@ -561,7 +564,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   ];
 
   /* ---------- the hero headline: icons turn into letters ---------- */
-  var TEXT = 'beyond the obvious.', N = TEXT.length, BREAK = TEXT.lastIndexOf(' '), rows = $('hrow').children, row = 0;   // the last word has a line of its own
+  var TEXT, N, BREAK, rows = $('hrow').children, row = 0;   // the last word has a line of its own
   var iconsEl = $('icons'), flier = $('flier'), hl = $('hl');
   var icons = ICONS.map(function (g) {
     var s = D.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -569,6 +572,11 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   });
   flier.innerHTML = ICONS[0];
   var chars = [], shown = 0;
+  function readWords() {   // the words live in the h1, where the website editor can change them
+    var a = $('hw1').textContent.trim(), b = $('hw2').textContent.trim();
+    TEXT = a + ' ' + b; N = TEXT.length; BREAK = a.length;
+  }
+  readWords();
   function showLetter(animate) {
     var c = TEXT.charAt(shown), sp = c === ' ';
     var el = D.createElement('span'); el.className = 'ch' + (sp ? ' sp' : ''); el.textContent = sp ? '' : c;
@@ -608,6 +616,14 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     while (shown < N) showLetter(false);
     iconsLeft.forEach(function (i) { i.style.display = 'none'; }); iconsLeft = [];
   }
+
+  // words published from the website editor: use them, and fit the sizes to their length
+  D.addEventListener('gm:applied', function () {
+    var old = TEXT; readWords(); measure();
+    if (TEXT === old || !shown) return;
+    chars.forEach(function (c) { c.remove(); }); chars = []; shown = 0; row = 0;
+    finishHeadline(); nextStep = N;
+  });
 
   /* ---------- cards ---------- */
   var cardsEl = $('cards'), cards = [].slice.call(cardsEl.querySelectorAll('.card')).map(function (el) { return { el: el, d: null }; });

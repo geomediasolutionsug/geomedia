@@ -82,11 +82,9 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 /* The Geo Culture: a big heading and one paragraph above the photo wheel; the script sizes them to the room there */
 .process{position:absolute;z-index:4;left:0;right:0;top:12%;padding:0 clamp(20px,6vw,96px);opacity:0;pointer-events:none}
 .process.on{pointer-events:auto}
-/* the green curve at the foot of the culture text: rises as the text grows and runs into the green strip below */
-.swoop{position:absolute;z-index:3;left:0;bottom:-1px;width:100%;height:26vh;height:26svh;pointer-events:none;transform:translateY(102%)}
-.swoop path{fill:#16362C;pointer-events:fill}
-@media (max-width:760px){.swoop{height:15vh;height:15svh}}
-body.rm .swoop{transform:none;height:180px}
+/* the green wave: lies over the foot of the culture screen and runs into the green strip */
+.wave{display:block;position:relative;z-index:2;width:100%;height:min(22vh,23vw);height:min(22svh,23vw);margin:max(-22vh,-23vw) 0 -1px;margin-top:max(-22svh,-23vw);pointer-events:none}
+.wave path{fill:#16362C;pointer-events:fill}
 .ph{margin:0;font:640 var(--pfs)/1 var(--display);letter-spacing:-.04em;color:#16362C;text-align:center;white-space:nowrap}
 .ph .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .55s cubic-bezier(.215,.61,.355,1),transform .55s cubic-bezier(.215,.61,.355,1),filter .55s cubic-bezier(.215,.61,.355,1);transition-delay:calc(var(--i)*.11s)}
 .process.in .ph .w{opacity:1;transform:none;filter:none}
@@ -121,7 +119,7 @@ body.rm .hero::before{content:"";position:absolute;inset:0;z-index:-1;background
 body.rm .herobg{display:none}
 body.rm .hl{position:relative;top:auto;height:auto;padding:0 16px}
 body.rm .hrow{position:relative;transform:none;white-space:normal;flex-wrap:wrap}
-body.rm .stage{position:relative;height:auto;padding:20px 0 220px}
+body.rm .stage{position:relative;height:auto;padding:20px 0 calc(60px + min(22vh,23vw))}
 body.rm .process{position:relative;top:auto;opacity:1;padding-top:40px}
 body.rm .cards{position:relative;inset:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-width:1180px;margin:48px auto 0;padding:0 20px}
 body.rm .card{position:relative;width:auto;height:auto;aspect-ratio:25/33;margin:0;transform:none!important;opacity:1!important}
@@ -351,7 +349,6 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
 
   <div class="stage" id="stage">
     <img class="herobg" id="herobg" src="assets/img/hero-portal-sunset.jpg" width="1280" height="721" alt="" fetchpriority="high" decoding="async">
-    <svg class="swoop" id="swoop" data-under="dark" viewBox="0 0 740 169" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C110 92 215 109 318 109C470 109 590 62 740 0V170H0Z"/></svg>
     <div class="process" id="process">
       <h2 class="ph" id="ph"><span class="w" style="--i:0">The</span> <span class="w" style="--i:1">Geo</span> <span class="w" style="--i:2">Culture</span></h2>
       <div class="culture">
@@ -377,6 +374,7 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
   </div>
 </section>
 
+  <svg class="wave" data-under="dark" viewBox="0 44 740 166" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C42 64 60 112 92 146C124 180 170 194 222 194C330 194 420 125 520 82C575 57 620 48 670 48C700 48 722 50 740 54V212H0Z"/></svg>
   <section class="band" data-tone="dark" aria-label="How we work">
     <div class="panel">
       <div class="feat">
@@ -543,7 +541,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     var el = $('process'), ph = $('ph'), box = D.querySelector('.culture'), S = R.style;
     if (rm) { el.style.top = ''; return; }
     var bar = H < 480 ? 18 : W > 980 ? 88 : 68, avail = W - 2 * parseFloat(getComputedStyle(el).paddingLeft);
-    var room = H * (mobile ? .9 : .82) - cw * .66 - 22 - bar, full = H - bar - (mobile ? H * .14 : H < 480 ? 14 : 34);   // phones: keep clear of the green curve
+    var room = H * (mobile ? .9 : .82) - cw * .66 - 22 - bar, full = H - bar - Math.min(H * .22, W * .23) - 10;   // keeps the text clear of the green wave
     if (mobile) S.setProperty('--cmax', avail / GROW + 'px'); else S.removeProperty('--cmax');   // phones: leave room to grow sideways
     var fs = mobile ? 19 : clamp(W * .0165, 15, 28);
     do { S.setProperty('--cfs', fs + 'px'); } while (el.offsetHeight > room && (fs -= .5) >= 11);
@@ -665,7 +663,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   var T0 = performance.now(), last = T0, sy = scrollY, ty = scrollY, lastWheel = -1e9;
   var processIn = false, wheelRest = false;
   var plane = null, planeDone = false, popped = [], nextStep = 0, headlineDone = false;
-  var processEl = $('process'), hfoot = $('hfoot'), swoop = $('swoop'), heroBg = $('herobg');
+  var processEl = $('process'), hfoot = $('hfoot'), heroBg = $('herobg');
 
   // the wedge's flight: (t, x% of W, y% of H), landing on the first icon slot
   var PATH = [[.33, -3, 73], [.45, 4, 71], [.60, 13, 65], [.70, 22, 55], [.80, 31, 44], [.87, 32.5, 47.5], [.93, 26, 48], [1.00, 21.5, 45], [1.07, 22.5, 51.5], [1.15, 27, 52]];
@@ -739,8 +737,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
       heroBg.style.opacity = (1 - seg(p, .034, .064)).toFixed(3);
       var po = clamp((p - .05) / .025, 0, 1);
       processEl.style.opacity = po; processEl.classList.toggle('on', po > .5);
-      var gc = eInOut(seg(p, .145, .198));
-      growCulture(gc); swoop.style.transform = "translateY(" + ((1 - gc) * 102).toFixed(2) + "%)";
+      growCulture(eInOut(seg(p, .145, .198)));
       if (p > .078 && !processIn) { processIn = true; processEl.classList.add('in'); }
       if (p < .05 && processIn) { processIn = false; processEl.classList.remove('in'); }
     } else processEl.classList.add('in');

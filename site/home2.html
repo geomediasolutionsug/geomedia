@@ -82,7 +82,7 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 /* The Geo Culture: a big heading and one paragraph above the photo wheel; the script sizes them to the room there */
 .process{position:absolute;z-index:4;left:0;right:0;top:12%;padding:0 clamp(20px,6vw,96px);opacity:0;pointer-events:none}
 .process.on{pointer-events:auto}
-/* the wave: cuts the foot of the green culture screen, in the light grey of the section below */
+/* the wave: cuts the foot of the green culture screen, in light grey, between it and the green section below */
 .wave{display:block;position:relative;z-index:2;width:100%;height:min(25vh,26vw);height:min(25svh,26vw);margin:max(-25vh,-26vw) 0 -1px;margin-top:max(-25svh,-26vw);pointer-events:none}
 .wave path{fill:#F4F4F4;pointer-events:fill}
 .ph{margin:0;font:640 var(--pfs)/1 var(--display);letter-spacing:-.04em;color:#FFFFFF;text-align:center;white-space:nowrap}
@@ -127,11 +127,11 @@ body.rm .card{position:relative;width:auto;height:auto;aspect-ratio:25/33;margin
 body.rm .card:nth-child(n+7){display:none}
 @media (max-width:760px){body.rm .cards{grid-template-columns:repeat(3,1fr)}}
 /* ---------- feature band ---------- */
-.band{padding:clamp(48px,7vh,72px) max(20px,6vw);background:#F4F4F4;color:#232323}
+.band{padding:clamp(48px,7vh,72px) max(20px,6vw);background:#16362C;color:#F4F4F4}
 .panel{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:36px clamp(24px,3.4vw,48px)}
 .feat svg{width:44px;height:44px;margin:0 0 18px -4px;stroke:#EB9922;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.feat h3{margin:0 0 6px;font:600 20px/1.25 var(--display);letter-spacing:-.02em;color:#16362C}
-.feat p{margin:0;max-width:28ch;font-size:16px;line-height:1.5;color:rgba(35,35,35,.78)}
+.feat h3{margin:0 0 6px;font:600 20px/1.25 var(--display);letter-spacing:-.02em}
+.feat p{margin:0;max-width:28ch;font-size:16px;line-height:1.5;color:rgba(244,244,244,.82)}
 
 /* ---------- services: six equal picture cards ---------- */
 .svc{padding:clamp(56px,9vh,96px) max(20px,6vw) clamp(64px,11vh,120px);background:#FFFFFF;color:var(--ink)}
@@ -376,7 +376,7 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
 </section>
 
   <svg class="wave" viewBox="0 44 740 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C42 64 60 112 92 146C124 180 170 194 222 194C330 194 420 125 520 82C575 57 620 48 670 48C700 48 722 50 740 54V236H0Z"/></svg>
-  <section class="band" aria-label="How we work">
+  <section class="band" data-tone="dark" data-under="dark" aria-label="How we work">
     <div class="panel">
       <div class="feat">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="5"/><path d="M44 20l10-10M50 10h4v4"/></svg>

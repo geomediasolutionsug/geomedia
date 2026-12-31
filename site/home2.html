@@ -129,18 +129,23 @@ body.rm .card:nth-child(n+7){display:none}
 .feat h3{margin:0 0 6px;font:600 20px/1.25 var(--display);letter-spacing:-.02em}
 .feat p{margin:0;max-width:28ch;font-size:16px;line-height:1.5;color:rgba(244,244,244,.82)}
 
-/* ---------- services: a plain list, name on the left and what it covers on the right ---------- */
-.svc{padding:clamp(64px,11vh,120px) max(20px,6vw);background:#FFFFFF;color:var(--ink)}
+/* ---------- services: five picture cards, two wide on top and three below ---------- */
+.svc{padding:clamp(56px,9vh,96px) max(20px,6vw) clamp(64px,11vh,120px);background:#FFFFFF;color:var(--ink)}
 .svc-in{max-width:1180px;margin:0 auto}
-.svc h2{margin:0 0 clamp(24px,4vh,44px);font:600 clamp(32px,3.6vw,52px)/1.05 var(--display);letter-spacing:-.035em;color:#16362C}
-.svc ul{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(35,35,35,.16)}
-.svc li{border-top:1px solid rgba(35,35,35,.16)}
-.svc a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(20px,3.2vh,30px) 0}
-.svc h3{margin:0;font:500 clamp(20px,1.75vw,26px)/1.25 var(--display);letter-spacing:-.02em;color:#16362C;text-wrap:balance;transition:color .2s}
-.svc p{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:rgba(35,35,35,.74);text-wrap:pretty}
-@media (hover:hover){.svc a:hover h3{color:#B06A00}}
-.svc a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
-@media (max-width:760px){.svc a{grid-template-columns:1fr}}
+.svc h2{margin:0 0 clamp(24px,4vh,40px);font:600 clamp(32px,3.6vw,52px)/1.05 var(--display);letter-spacing:-.035em;color:#16362C}
+.svc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.svc li{grid-column:span 2}
+.svc li:nth-child(-n+2){grid-column:span 3}
+.svc a{display:flex;flex-direction:column;height:100%;border-radius:20px;overflow:hidden;background:#F4F4F4}
+.svc-pic{display:block;overflow:hidden;height:clamp(190px,17vw,240px)}
+.svc li:nth-child(-n+2) .svc-pic{height:clamp(220px,21vw,300px)}
+.svc-pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.svc-txt{display:block;padding:22px 24px 26px}
+.svc h3{margin:0 0 8px;font:600 clamp(20px,1.6vw,23px)/1.25 var(--display);letter-spacing:-.02em;color:#16362C}
+.svc p{margin:0;max-width:46ch;font-size:16px;line-height:1.5;color:rgba(35,35,35,.78);text-wrap:pretty}
+@media (hover:hover){.svc a:hover .svc-pic img{transform:scale(1.04)}.svc a:hover h3{text-decoration:underline;text-decoration-color:#EB9922;text-decoration-thickness:2px;text-underline-offset:5px}}
+@media (max-width:900px){.svc li,.svc li:nth-child(-n+2){grid-column:span 3}.svc li:first-child{grid-column:1/-1}.svc-pic,.svc li:nth-child(-n+2) .svc-pic{height:220px}}
+@media (max-width:620px){.svc ul{gap:16px}.svc li,.svc li:nth-child(-n+2){grid-column:1/-1}.svc-pic,.svc li:nth-child(-n+2) .svc-pic{height:176px}.svc-txt{padding:18px 20px 22px}}
 .t-photo{padding:0;min-height:250px} .t-photo img,.t-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .t-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(22,54,44,.55))}
 .t-photo span{position:absolute;left:22px;bottom:18px;z-index:1;font-weight:600;font-size:15px;color:#FFFFFF}
@@ -355,6 +360,19 @@ body.rm .card:nth-child(n+7){display:none}
   </div>
 </section>
 
+  <section class="svc" aria-labelledby="svc-h">
+    <div class="svc-in">
+      <h2 id="svc-h">Services</h2>
+      <ul>
+        <li><a href="services.html#brand"><span class="svc-pic"><img src="assets/img/geo-vision.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 15.5%"></span><div class="svc-txt"><h3>Brand strategy &amp; communication</h3><p>Brand development, communication strategies and campaign development.</p></div></a></li>
+        <li><a href="services.html#filmmaking"><span class="svc-pic"><img src="assets/img/photo-v-filming-960.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 62%"></span><div class="svc-txt"><h3>Film &amp; video production</h3><p>Corporate films, documentaries, commercials, music videos, interviews, event coverage and podcasting.</p></div></a></li>
+        <li><a href="services.html#photography"><span class="svc-pic"><img src="assets/img/svc-photo.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 68%"></span><div class="svc-txt"><h3>Photography</h3><p>Corporate, product, events and lifestyle photography.</p></div></a></li>
+        <li><a href="services.html#content"><span class="svc-pic"><img src="assets/img/svc-content.jpg" alt="" loading="lazy" decoding="async" style="object-position:100% 45%"></span><div class="svc-txt"><h3>Digital marketing</h3><p>Social media management, digital campaigns, content marketing and audience development.</p></div></a></li>
+        <li><a href="services.html#design"><span class="svc-pic"><img src="assets/img/photo-f64505987-960.webp" alt="" loading="lazy" decoding="async" style="object-position:40% 40%"></span><div class="svc-txt"><h3>Digital experiences</h3><p>Website design, development, maintenance and digital solutions.</p></div></a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="band" data-tone="dark" aria-label="How we work">
     <div class="panel">
       <div class="feat">
@@ -376,18 +394,6 @@ body.rm .card:nth-child(n+7){display:none}
     </div>
   </section>
 
-  <section class="svc" aria-labelledby="svc-h">
-    <div class="svc-in">
-      <h2 id="svc-h">Services</h2>
-      <ul>
-        <li><a href="services.html#brand"><h3>Brand strategy &amp; communication</h3><p>Brand development, communication strategies and campaign development.</p></a></li>
-        <li><a href="services.html#filmmaking"><h3>Film &amp; video production</h3><p>Corporate films, documentaries, commercials, music videos, interviews, event coverage and podcasting.</p></a></li>
-        <li><a href="services.html#photography"><h3>Photography</h3><p>Corporate, product, events and lifestyle photography.</p></a></li>
-        <li><a href="services.html#content"><h3>Digital marketing</h3><p>Social media management, digital campaigns, content marketing and audience development.</p></a></li>
-        <li><a href="services.html#design"><h3>Digital experiences</h3><p>Website design, development, maintenance and digital solutions.</p></a></li>
-      </ul>
-    </div>
-  </section>
 
 
 <div class="cf-head"><div><h2>Our work</h2><a href="work.html">See all work</a></div></div>

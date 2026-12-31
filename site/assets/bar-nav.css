@@ -5,7 +5,7 @@
 @media (max-width:980px){:root{--bar:68px}}
 html{scroll-padding-top:var(--bar)}
 header.nav{
-  --nt:#232323;--halo:rgba(244,244,244,.95);
+  --nt:#232323;--halo:transparent;
   position:fixed !important;z-index:50;top:0 !important;left:0 !important;right:0;transform:none;
   width:100% !important;max-width:none !important;height:var(--bar) !important;margin:0;padding:0 clamp(20px,4vw,72px) !important;
   display:flex;align-items:center;justify-content:space-between;gap:24px;border:0;border-radius:0;white-space:nowrap;

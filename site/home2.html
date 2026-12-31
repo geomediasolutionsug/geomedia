@@ -278,6 +278,9 @@ body.rm .card:nth-child(n+7){display:none}
 .close5 h2 em{font-style:normal;color:#EB9922}
 .close5 .acts{display:flex;justify-content:center;gap:12px;margin-top:40px;flex-wrap:wrap}
 
+header.nav .on-dark{--nt:#FFFFFF}
+header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
+
 /* ---------- footer ---------- */
 .sf{background:#000;color:#F4F4F4;padding:clamp(56px,8vw,110px) clamp(20px,4vw,64px) 28px;border-top:1px solid rgba(244,244,244,.12)}
 .sf-in{max-width:1280px;margin:0 auto}
@@ -394,11 +397,11 @@ body.rm .card:nth-child(n+7){display:none}
       <h2 id="svc-h">Services</h2>
       <ul>
         <li><a href="services.html#brand"><span class="svc-pic"><img src="assets/img/geo-vision.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 15.5%"></span><div class="svc-txt"><h3>Brand strategy &amp; communication</h3><p>Brand development, communication strategies and campaign development.</p></div></a></li>
-        <li><a href="services.html#filmmaking"><span class="svc-pic svc-ico"><img src="assets/img/icon-film.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Film &amp; video production</h3><p>Corporate films, documentaries, commercials, music videos, interviews, event coverage and podcasting.</p></div></a></li>
-        <li><a href="services.html#livestreaming"><span class="svc-pic svc-ico"><img src="assets/img/icon-live.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Livestreaming</h3><p>Multi-camera streams for launches, services and conferences.</p></div></a></li>
-        <li><a href="services.html#photography"><span class="svc-pic svc-ico"><img src="assets/img/icon-photo.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Photography</h3><p>Corporate, product, events and lifestyle photography.</p></div></a></li>
-        <li><a href="services.html#content"><span class="svc-pic svc-ico"><img src="assets/img/icon-marketing.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Digital marketing</h3><p>Social media management, digital campaigns, content marketing and audience development.</p></div></a></li>
-        <li><a href="services.html#design"><span class="svc-pic svc-ico"><img src="assets/img/icon-digital.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Digital experiences</h3><p>Website design, development, maintenance and digital solutions.</p></div></a></li>
+        <li><a href="services.html#filmmaking"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-film.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Film &amp; video production</h3><p>Corporate films, documentaries, commercials, music videos, interviews, event coverage and podcasting.</p></div></a></li>
+        <li><a href="services.html#livestreaming"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-live.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Livestreaming</h3><p>Multi-camera streams for launches, services and conferences.</p></div></a></li>
+        <li><a href="services.html#photography"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-photo.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Photography</h3><p>Corporate, product, events and lifestyle photography.</p></div></a></li>
+        <li><a href="services.html#content"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-marketing.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Digital marketing</h3><p>Social media management, digital campaigns, content marketing and audience development.</p></div></a></li>
+        <li><a href="services.html#design"><span class="svc-pic svc-ico" data-under="dark"><img src="assets/img/icon-digital.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Digital experiences</h3><p>Website design, development, maintenance and digital solutions.</p></div></a></li>
       </ul>
     </div>
   </section>
@@ -408,12 +411,12 @@ body.rm .card:nth-child(n+7){display:none}
 <div class="cf-head"><div><h2>Our work</h2><a href="work.html">See all work</a></div></div>
 <section class="cflow" id="cflow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Our work, by type">
   <div class="cf-stage">
-    <a class="cf-card" data-i="0" href="work-weddings.html" draggable="false" aria-label="Weddings: see the work"><img src="assets/img/geo-bride-700.webp" style="object-position:50% 22%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Weddings</span><span class="cf-more">See the work</span></span></a>
+    <a data-under="dark" class="cf-card" data-i="0" href="work-weddings.html" draggable="false" aria-label="Weddings: see the work"><img src="assets/img/geo-bride-700.webp" style="object-position:50% 22%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Weddings</span><span class="cf-more">See the work</span></span></a>
     <a class="cf-card" data-i="1" href="work-video.html" draggable="false" aria-label="Video: see the work"><img src="assets/img/photo-f64430123-1280.webp" style="object-position:62% 50%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Video</span><span class="cf-more">See the work</span></span></a>
     <a class="cf-card" data-i="2" href="work-photography.html" draggable="false" aria-label="Photography: see the work"><img src="assets/img/geo-frame-700.webp" style="object-position:50% 42%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Photography</span><span class="cf-more">See the work</span></span></a>
     <a class="cf-card" data-i="3" href="work-livestream.html" draggable="false" aria-label="Livestream: see the work"><img src="assets/img/photo-f147886481-960.webp" style="object-position:40% 50%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Livestream</span><span class="cf-more">See the work</span></span></a>
-    <a class="cf-card" data-i="4" href="work-brand.html" draggable="false" aria-label="Brand: see the work"><img src="assets/img/geo-poster-700.webp" style="object-position:50% 34%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Brand</span><span class="cf-more">See the work</span></span></a>
-    <a class="cf-card" data-i="5" href="work-content.html" draggable="false" aria-label="Content: see the work"><img src="assets/img/photo-v-filming-960.webp" style="object-position:50% 58%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Content</span><span class="cf-more">See the work</span></span></a>
+    <a data-under="dark" class="cf-card" data-i="4" href="work-brand.html" draggable="false" aria-label="Brand: see the work"><img src="assets/img/geo-poster-700.webp" style="object-position:50% 34%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Brand</span><span class="cf-more">See the work</span></span></a>
+    <a data-under="dark" class="cf-card" data-i="5" href="work-content.html" draggable="false" aria-label="Content: see the work"><img src="assets/img/photo-v-filming-960.webp" style="object-position:50% 58%" alt="" draggable="false" decoding="async" loading="lazy"><span class="cf-shade"></span><span class="cf-grad"></span><span class="cf-text"><span class="cf-title">Content</span><span class="cf-more">See the work</span></span></a>
   </div>
   <button type="button" class="cf-arrow l" id="cfPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
   <button type="button" class="cf-arrow r" id="cfNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -855,6 +858,21 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   box.addEventListener('touchstart',function(e){x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
   box.addEventListener('touchend',function(e){if(x===null)return;var a=e.changedTouches[0].clientX-x,b=e.changedTouches[0].clientY-y;x=null;if(Math.abs(a)>40&&Math.abs(a)>Math.abs(b))go(a<0?1:-1)},{passive:true});
   place();
+})();
+</script>
+<script>
+/* menu: with no glow behind the words, each link turns white while something dark is under it */
+(function(){
+  var nav=document.querySelector("header.nav"),items=[].slice.call(nav.querySelectorAll(".links a,.pillbtn")),wait=0;
+  function under(el){
+    var r=el.getBoundingClientRect();if(!r.width)return false;
+    var hit=document.elementsFromPoint(r.left+r.width/2,r.top+r.height/2).filter(function(e){return !nav.contains(e)})[0];
+    return !!(hit&&hit.closest("[data-under=dark]"));
+  }
+  function check(){wait=0;if(nav.classList.contains("nav-away"))return;items.forEach(function(el){el.classList.toggle("on-dark",under(el))})}
+  function soon(){if(!wait)wait=setTimeout(check,60)}
+  addEventListener("scroll",soon,{passive:true});addEventListener("resize",soon);nav.addEventListener("transitionend",check);
+  setInterval(function(){if(!document.hidden)check()},600);
 })();
 </script>
 </body>

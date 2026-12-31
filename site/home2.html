@@ -137,6 +137,8 @@ body.rm .card:nth-child(n+7){display:none}
 .svc a{display:flex;flex-direction:column;height:100%;border-radius:20px;overflow:hidden;background:#F4F4F4}
 .svc-pic{display:block;overflow:hidden;aspect-ratio:1.9;flex:none}
 .svc-pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.svc-pic.svc-ico{display:grid;place-items:center;background:#16362C}
+.svc-pic.svc-ico img{width:auto;height:46%;aspect-ratio:1;object-fit:contain}
 .svc-txt{display:block;padding:22px 24px 26px}
 .svc h3{margin:0 0 8px;font:600 clamp(20px,1.6vw,23px)/1.25 var(--display);letter-spacing:-.02em;color:#16362C}
 .svc p{margin:0;max-width:46ch;font-size:16px;line-height:1.5;color:rgba(35,35,35,.78);text-wrap:pretty}
@@ -383,11 +385,11 @@ body.rm .card:nth-child(n+7){display:none}
       <h2 id="svc-h">Services</h2>
       <ul>
         <li><a href="services.html#brand"><span class="svc-pic"><img src="assets/img/geo-vision.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 15.5%"></span><div class="svc-txt"><h3>Brand strategy &amp; communication</h3><p>Brand development, communication strategies and campaign development.</p></div></a></li>
-        <li><a href="services.html#filmmaking"><span class="svc-pic"><img src="assets/img/photo-v-filming-960.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 62%"></span><div class="svc-txt"><h3>Film &amp; video production</h3><p>Corporate films, documentaries, commercials, music videos, interviews, event coverage and podcasting.</p></div></a></li>
-        <li><a href="services.html#livestreaming"><span class="svc-pic"><img src="assets/img/photo-f147886481-960.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></span><div class="svc-txt"><h3>Livestreaming</h3><p>Multi-camera streams for launches, services and conferences.</p></div></a></li>
-        <li><a href="services.html#photography"><span class="svc-pic"><img src="assets/img/svc-photo.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 68%"></span><div class="svc-txt"><h3>Photography</h3><p>Corporate, product, events and lifestyle photography.</p></div></a></li>
-        <li><a href="services.html#content"><span class="svc-pic"><img src="assets/img/svc-content.jpg" alt="" loading="lazy" decoding="async" style="object-position:100% 45%"></span><div class="svc-txt"><h3>Digital marketing</h3><p>Social media management, digital campaigns, content marketing and audience development.</p></div></a></li>
-        <li><a href="services.html#design"><span class="svc-pic"><img src="assets/img/photo-f64505987-960.webp" alt="" loading="lazy" decoding="async" style="object-position:40% 40%"></span><div class="svc-txt"><h3>Digital experiences</h3><p>Website design, development, maintenance and digital solutions.</p></div></a></li>
+        <li><a href="services.html#filmmaking"><span class="svc-pic svc-ico"><img src="assets/img/icon-film.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Film &amp; video production</h3><p>Corporate films, documentaries, commercials, music videos, interviews, event coverage and podcasting.</p></div></a></li>
+        <li><a href="services.html#livestreaming"><span class="svc-pic svc-ico"><img src="assets/img/icon-live.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Livestreaming</h3><p>Multi-camera streams for launches, services and conferences.</p></div></a></li>
+        <li><a href="services.html#photography"><span class="svc-pic svc-ico"><img src="assets/img/icon-photo.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Photography</h3><p>Corporate, product, events and lifestyle photography.</p></div></a></li>
+        <li><a href="services.html#content"><span class="svc-pic svc-ico"><img src="assets/img/icon-marketing.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Digital marketing</h3><p>Social media management, digital campaigns, content marketing and audience development.</p></div></a></li>
+        <li><a href="services.html#design"><span class="svc-pic svc-ico"><img src="assets/img/icon-digital.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span><div class="svc-txt"><h3>Digital experiences</h3><p>Website design, development, maintenance and digital solutions.</p></div></a></li>
       </ul>
     </div>
   </section>

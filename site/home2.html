@@ -282,6 +282,11 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
 @media (max-width:900px){.sf-cols{grid-template-columns:1fr 1fr}.sf-brand{grid-column:1/-1}}
 @media (max-width:520px){.sf-cols{grid-template-columns:1fr}}
 
+/* ---------- the edit timeline: its title on this page (the rest is in assets/timeline.css) ---------- */
+.tl .tl-title{margin:0;padding:clamp(56px,7vw,110px) 20px 0;font:600 clamp(34px,4.4vw,64px)/1.05 var(--display);letter-spacing:-.035em;color:#16362C;text-align:center}
+.tl .tl-block{padding-top:clamp(32px,3.4vw,56px)}
+.tl .tl-h{text-wrap:balance}
+
 /* ---------- the hero cards: bare photos, no frame ---------- */
 .cards .card{padding:0;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .cards .card img{border-radius:0}
@@ -412,8 +417,9 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
   </section>
 
 <!-- the edit timeline, shared with Home 3 (assets/timeline.css and .js): its clips fly into the sentence below it -->
-<section class="tl" id="tl" aria-labelledby="tl-h">
+<section class="tl" id="tl" aria-labelledby="tl-title">
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="tlSquircle" clipPathUnits="objectBoundingBox"><path id="tlSquirclePath" d=""/></clipPath></defs></svg>
+  <h2 class="tl-title" id="tl-title">From first call to final cut</h2>
   <div class="tl-block">
     <div class="tl-box" data-tone="dark" data-under="dark">
       <div class="tl-panel"></div>
@@ -430,7 +436,7 @@ header.nav .links a.on-dark:not([aria-current]):not(:hover){color:#FFFFFF}
     </div>
   </div>
   <div class="tl-say">
-    <h2 class="tl-h" id="tl-h">We make <span class="tl-gap"></span> the photos, films <span class="tl-gap"></span> and livestreams <span class="tl-gap"></span> that get you <span class="tl-gap"></span> <em>chosen</em> before <span class="tl-gap"></span> anyone reads a word.</h2>
+    <p class="tl-h" id="tl-h">We make <span class="tl-gap"></span> the photos, films <span class="tl-gap"></span> and livestreams <span class="tl-gap"></span> that get you <span class="tl-gap"></span> <em>chosen</em> before <span class="tl-gap"></span> anyone reads a word.</p>
   </div>
 </section>
 

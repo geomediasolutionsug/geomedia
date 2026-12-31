@@ -19,6 +19,9 @@
   if (!form) return;
   var status = form.querySelector('[data-status]');
   var qs = new URLSearchParams(location.search), pre = qs.get('service');
+  // links written before the services were renamed still pick the right one
+  var renamed = { 'filmmaking': 'Film & video production', 'livestreaming': 'Film & video production', 'content creation': 'Digital marketing', 'web & graphic design': 'Digital experiences' };
+  if (pre) pre = renamed[pre.toLowerCase()] || pre;
   if (pre) { var sel = form.elements.service; if (sel) [].slice.call(sel.options).some(function (o) { if (o.value.toLowerCase() === pre.toLowerCase()) { sel.value = o.value; return true; } }); }
 
   var rules = {

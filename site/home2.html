@@ -77,10 +77,9 @@ body.dark-nav .pillbtn{background:var(--white);color:var(--black)}
 .ph{margin:0;font:640 var(--pfs)/1 var(--display);letter-spacing:-.04em;color:#16362C;text-align:center;white-space:nowrap}
 .ph .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .55s cubic-bezier(.215,.61,.355,1),transform .55s cubic-bezier(.215,.61,.355,1),filter .55s cubic-bezier(.215,.61,.355,1);transition-delay:calc(var(--i)*.11s)}
 .process.in .ph .w{opacity:1;transform:none;filter:none}
-/* each word is wrapped in .m so the script can glide it from the small layout to the one that fills the screen */
-.process .m{display:inline-block;transform-origin:0 0}
-.process.full{padding:0 clamp(20px,4vw,72px)}
-.culture{max-width:var(--cw-em,44em);margin:calc(var(--pfs)*.3) auto 0;font-size:var(--cfs,20px);line-height:1.4;text-align:center;color:rgba(35,35,35,.82)}
+/* the script grows both from their top centre once the photos have left */
+.ph,.culture{transform-origin:50% 0}
+.culture{max-width:var(--cmax,44em);margin:calc(var(--pfs)*.3) auto 0;font-size:var(--cfs,20px);line-height:1.4;text-align:center;color:rgba(35,35,35,.82)}
 .culture p{margin:0;text-wrap:balance;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;transition-delay:.35s}
 .culture strong{display:block;margin-top:.45em;font:600 .96em/1.4 var(--display);letter-spacing:-.01em;color:#16362C}
 .process.in .culture p{opacity:1;transform:none}
@@ -342,7 +341,7 @@ body.rm .cards{position:relative;height:min(60vh,420px);margin-top:40px}
   <div class="stage" id="stage">
     <img class="herobg" id="herobg" src="assets/img/hero-portal-sunset.jpg" width="1280" height="721" alt="" fetchpriority="high" decoding="async">
     <div class="process" id="process">
-      <h2 class="ph" id="ph"><span class="m"><span class="w" style="--i:0">The</span></span> <span class="m"><span class="w" style="--i:1">Geo</span></span> <span class="m"><span class="w" style="--i:2">Culture</span></span></h2>
+      <h2 class="ph" id="ph"><span class="w" style="--i:0">The</span> <span class="w" style="--i:1">Geo</span> <span class="w" style="--i:2">Culture</span></h2>
       <div class="culture">
         <p>At Geo Media, we believe that great work begins with the way we see things. We believe every idea has potential, every story has meaning and every experience offers a new perspective. Our strength lies in bringing different minds, talents and ways of thinking together to explore possibilities beyond the obvious. <strong>This is our thinking. This is our culture. This is #TheGeoCulture.</strong></p>
       </div>
@@ -532,59 +531,30 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     s.setProperty('--cw', cw);
     fitCulture();
   }
-  // the culture text has two sizes: small, between the top bar and the photo wheel, and large, filling the screen.
-  // Both are measured here with the same line breaks, then the scroll grows every word from one to the other.
+  // the culture text starts between the top bar and the photo wheel, then grows by GROW in the middle of the screen
+  var GROW = 1.25, grow = null, grown = -1;
   function fitCulture() {
-    var el = $('process'), ph = $('ph'), box = D.querySelector('.culture'), last = box.querySelector('strong'), S = R.style;
+    var el = $('process'), ph = $('ph'), box = D.querySelector('.culture'), S = R.style;
     if (rm) { el.style.top = ''; return; }
-    var bar = H < 480 ? 18 : W > 980 ? 88 : 68, pfs = parseFloat(S.getPropertyValue('--pfs'));
-    var room = H * (mobile ? .9 : .82) - cw * .66 - 22 - bar, full = H - bar - (H < 480 ? 14 : mobile ? 34 : 44);
-    var set = function (size, em) { S.setProperty('--cfs', size + 'px'); if (em) S.setProperty('--cw-em', em + 'em'); };
-    // large
-    el.classList.add('full');
-    var wide = pfs * .5; [].forEach.call(ph.children, function (m) { wide += m.offsetWidth; });
-    var avail = W - 2 * parseFloat(getComputedStyle(el).paddingLeft), big = Math.min(pfs * avail / wide, H * .27), bf = mobile ? 44 : Math.min(W * .05, 96);
-    el.style.setProperty('--pfs', big + 'px');
-    do { set(bf, avail / bf); } while ((el.offsetHeight > full || (!mobile && last.offsetHeight > bf * 2)) && (bf -= .5) > 11);
-    var topB = Math.round(bar + Math.max(0, (full - el.offsetHeight) / 2)), large = places();
-    el.classList.remove('full'); el.style.removeProperty('--pfs');
-    // small
-    var fs = Math.min(bf, mobile ? 19 : clamp(W * .0165, 15, 28));
-    do { set(fs); } while (el.offsetHeight > room && (fs -= .5) >= 11);
-    var top = Math.round(bar + Math.max(0, (room - el.offsetHeight) / 2)), small = places();
+    var bar = H < 480 ? 18 : W > 980 ? 88 : 68, avail = W - 2 * parseFloat(getComputedStyle(el).paddingLeft);
+    var room = H * (mobile ? .9 : .82) - cw * .66 - 22 - bar, full = H - bar - (H < 480 ? 14 : 34);
+    if (mobile) S.setProperty('--cmax', avail / GROW + 'px'); else S.removeProperty('--cmax');   // phones: leave room to grow sideways
+    var fs = mobile ? 19 : clamp(W * .0165, 15, 28);
+    do { S.setProperty('--cfs', fs + 'px'); } while (el.offsetHeight > room && (fs -= .5) >= 11);
+    var h = el.offsetHeight, top = Math.round(bar + Math.max(0, (room - h) / 2));
     el.style.top = top + 'px';
-    glide = words.map(function (m, i) {
-      return { x: large[i].x - small[i].x, y: large[i].y + topB - small[i].y - top, s: (ph.contains(m) ? big / pfs : bf / fs) - 1 };
-    });
+    var wide = parseFloat(S.getPropertyValue('--pfs')) * .5; [].forEach.call(ph.children, function (w) { wide += w.offsetWidth; });
+    var b = Math.max(1, Math.min(GROW, full / h)), a = Math.max(1, Math.min(b, avail / wide)), head = h - box.offsetHeight;   // head: the heading and the gap under it
+    var y = bar + Math.max(0, (full - head * a - box.offsetHeight * b) / 2) - top;
+    grow = { a: a, b: b, y: y, y2: y + head * (a - 1) };
     grown = -1;
   }
+  function growCulture(g) {   // 0: small, above the photos; 1: grown, on its own
+    if (g === grown || !grow) return; grown = g;
+    $('ph').style.transform = 'translateY(' + (grow.y * g).toFixed(2) + 'px) scale(' + (1 + (grow.a - 1) * g).toFixed(4) + ')';
+    D.querySelector('.culture').style.transform = 'translateY(' + (grow.y2 * g).toFixed(2) + 'px) scale(' + (1 + (grow.b - 1) * g).toFixed(4) + ')';
+  }
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { fitCulture(); });
-  // split the paragraph into words; the heading's are already wrapped
-  (function split(n) {
-    [].slice.call(n.childNodes).forEach(function (c) {
-      if (c.nodeType === 1) return split(c);
-      var f = D.createDocumentFragment();
-      c.nodeValue.split(/(\s+)/).forEach(function (w) {
-        if (!w.trim()) { f.appendChild(D.createTextNode(w)); return; }
-        var m = D.createElement('span'); m.className = 'm'; m.textContent = w; f.appendChild(m);
-      });
-      n.replaceChild(f, c);
-    });
-  })(D.querySelector('.culture p'));
-  var words = [].slice.call($('process').querySelectorAll('.m')), glide = [], grown = -1;
-  function places() {
-    return words.map(function (m) {
-      var x = 0, y = 0, e = m; while (e && e !== $('process')) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
-      return { x: x, y: y };
-    });
-  }
-  function growCulture(g) {   // 0: small, above the photos; 1: filling the screen
-    if (g === grown) return; grown = g;
-    words.forEach(function (m, i) {
-      var d = glide[i];
-      m.style.transform = g ? 'translate(' + (d.x * g).toFixed(2) + 'px,' + (d.y * g).toFixed(2) + 'px) scale(' + (1 + d.s * g).toFixed(4) + ')' : '';
-    });
-  }
 
   // media kit, thin outlines on a 36 x 36 grid (class o is the orange detail); the ones at the end stay longest and turn into "OBVIOUS."
   var ICONS = [
@@ -735,7 +705,7 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
     }
 
     // ---- progress ----
-    var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1) * .212;   // the story ends once the photos have left and the culture text fills the screen
+    var top = story.getBoundingClientRect().top + scrollY, p = clamp((sy - top) / (story.offsetHeight - H), 0, 1) * .212;   // the story ends once the photos have left and the culture text has grown
     if (rm) p = 0;
 
     // the hero headline drifts up and away with the scroll, slowly, over the whole time the cards are coming up

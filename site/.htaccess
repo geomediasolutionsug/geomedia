@@ -1,6 +1,11 @@
 # Geo Media Solutions: custom 404 page
 ErrorDocument 404 /404.html
 
+# Home 3 was removed: old links and bookmarks go to Home 2
+<IfModule mod_alias.c>
+  Redirect 301 /home3.html /home2.html
+</IfModule>
+
 
 # Website editor subdomain (editor.<domain>): same folder as the main site, so the editor and
 # the pages it previews share one address. Its front page opens the editor, and search engines

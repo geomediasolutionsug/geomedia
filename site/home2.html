@@ -255,19 +255,28 @@ body.rm .card:nth-child(n+7){display:none}
 @media (prefers-reduced-motion:reduce){.pr-route path{animation:none}}
 
 /* ---------- testimonials and the close, from Home 1 ---------- */
-.voices5{background:#000;color:#F4F4F4;padding:0 clamp(20px,4vw,64px) clamp(72px,11vw,150px)}
-.voices5 .vin{max-width:1280px;margin:0 auto}
-.voices5 h2{margin:0 0 clamp(32px,4vw,56px);font:700 clamp(38px,5.4vw,80px)/1 var(--display);letter-spacing:-.035em}
-.quotes5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.quote5{margin:0;display:flex;flex-direction:column;gap:28px;padding:30px;border-radius:24px;background:#16362C}
-.quote5 blockquote{margin:0;font:500 clamp(19px,1.6vw,23px)/1.4 var(--display);letter-spacing:-.02em}
-.quote5 figcaption{margin-top:auto;padding-top:18px;border-top:1px solid #EB9922;font:400 10.5px/1.5 var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,244,244,.74)}
+.says{background:#F4F4F4;color:#232323;padding:clamp(64px,11vh,120px) max(20px,6vw);overflow:hidden}
+.says-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(0,640px);gap:40px clamp(40px,6vw,90px);align-items:center}
+.says h2{margin:0;font:600 clamp(32px,3.6vw,52px)/1.05 var(--display);letter-spacing:-.035em;color:#16362C}
+.says-nav{display:flex;align-items:center;gap:10px;margin-top:28px}
+.says-nav button{width:46px;height:46px;display:grid;place-items:center;padding:0;border:1.5px solid #16362C;border-radius:50%;background:transparent;color:#16362C;cursor:pointer;transition:background .2s,color .2s}
+.says-nav button:focus-visible{outline:2px solid #EB9922;outline-offset:3px}
+@media (hover:hover){.says-nav button:hover{background:#16362C;color:#FFFFFF}}
+.says-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.says-nav span{margin-left:8px;font-size:16px;color:rgba(35,35,35,.78)}
+.says-stack{display:grid;padding-bottom:40px}
+.say{grid-area:1/1;margin:0;min-height:clamp(260px,24vw,320px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(26px,3vw,42px);border-radius:20px;background:#FFFFFF;box-shadow:0 10px 30px rgba(22,54,44,.10);transform-origin:50% 100%;transform:translateY(calc(var(--n)*20px)) scale(calc(1 - var(--n)*.06));z-index:calc(9 - var(--n));transition:transform .4s var(--ease),opacity .25s}
+.say.out{transform:translateX(-60px) rotate(-3deg);opacity:0;transition-duration:.22s}
+.say blockquote{margin:0;font:500 clamp(20px,1.9vw,27px)/1.38 var(--display);letter-spacing:-.02em;text-wrap:pretty}
+.say figcaption{font-size:16px;line-height:1.45;color:rgba(35,35,35,.78)}
+.say figcaption b{display:block;font:600 17px/1.4 var(--display);color:#16362C}
+@media (max-width:900px){.says-in{grid-template-columns:1fr;gap:32px}.says-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.says-nav{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.say,.say.out{transition:none}}
 /* the close brings the hero's sunset back and runs into the black footer */
 .close5{padding:clamp(88px,15vh,150px) max(20px,6vw) clamp(300px,34vw,520px);background:linear-gradient(transparent 82%,#000),#01100F url(assets/img/hero-portal-sunset.jpg) 50% 100%/cover;color:#FFFFFF;text-align:center}
 .close5 h2{margin:0 auto;max-width:17ch;font:600 clamp(36px,5vw,72px)/1.05 var(--display);letter-spacing:-.035em;text-wrap:balance}
 .close5 h2 em{font-style:normal;color:#EB9922}
 .close5 .acts{display:flex;justify-content:center;gap:12px;margin-top:40px;flex-wrap:wrap}
-@media (max-width:900px){.quotes5{grid-template-columns:1fr}}
 
 /* ---------- footer ---------- */
 .sf{background:#000;color:#F4F4F4;padding:clamp(56px,8vw,110px) clamp(20px,4vw,64px) 28px;border-top:1px solid rgba(244,244,244,.12)}
@@ -442,14 +451,17 @@ body.rm .card:nth-child(n+7){display:none}
   </div>
 </section>
 
-<!-- TESTIMONIALS: placeholders, hidden until there are real clients' words, used with their permission. Take "hidden" off to show them. -->
-<section hidden class="voices5" data-tone="dark" aria-labelledby="v5-h">
-  <div class="vin">
-    <h2 id="v5-h">Don&rsquo;t take our word for it</h2>
-    <div class="quotes5">
-      <figure class="quote5"><blockquote>The stream ran for two days without a single drop.</blockquote><figcaption>Client name &middot; Livestream</figcaption></figure>
-      <figure class="quote5"><blockquote>They listened to our people first and filmed second.</blockquote><figcaption>Client name &middot; Filmmaking</figcaption></figure>
-      <figure class="quote5"><blockquote>Every piece looked like it belonged to the same campaign.</blockquote><figcaption>Client name &middot; Content</figcaption></figure>
+<!-- TESTIMONIALS: the text in [brackets] is a blank to replace with real clients' words, used with their permission. -->
+<section class="says" aria-labelledby="says-h">
+  <div class="says-in">
+    <div class="says-top">
+      <h2 id="says-h">What clients say</h2>
+      <div class="says-nav"><button type="button" id="sayPrev" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="sayNext" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><span id="sayNo" aria-live="polite">1 of 3</span></div>
+    </div>
+    <div class="says-stack" id="says">
+      <figure class="say" style="--n:0"><blockquote>[First client quote goes here, in their own words. One to three sentences.]</blockquote><figcaption><b>[Client name]</b>[Role, organisation]</figcaption></figure>
+      <figure class="say" style="--n:1"><blockquote>[Second client quote. One to three sentences.]</blockquote><figcaption><b>[Client name]</b>[Role, organisation]</figcaption></figure>
+      <figure class="say" style="--n:2"><blockquote>[Third client quote. One to three sentences.]</blockquote><figcaption><b>[Client name]</b>[Role, organisation]</figcaption></figure>
     </div>
   </div>
 </section>
@@ -820,6 +832,29 @@ window.gmOwnNav = true;   // this page sets the nav state in its own loop
   function measure() { W = root.getBoundingClientRect().width; layout(); }
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(root); else addEventListener('resize', measure);
   measure();
+})();
+</script>
+<script>
+/* testimonials: a simple stack; the arrows or a swipe bring the next card to the front */
+(function(){
+  var box=document.getElementById('says');if(!box)return;
+  var c=[].slice.call(box.children),t=c.length,at=0,busy=false,no=document.getElementById('sayNo');
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function place(){c.forEach(function(el,i){var n=(i-at+t)%t;el.style.setProperty('--n',n);el.setAttribute('aria-hidden',n?'true':'false')});no.textContent=(at+1)+' of '+t}
+  function go(d){
+    if(busy)return;
+    var el=c[d>0?at:(at-1+t)%t];
+    function turn(){at=(at+d+t)%t;place()}
+    if(still){turn();return}
+    busy=true;el.classList.add('out');
+    setTimeout(function(){turn();el.classList.remove('out');busy=false},220);
+  }
+  document.getElementById('sayPrev').onclick=function(){go(-1)};
+  document.getElementById('sayNext').onclick=function(){go(1)};
+  var x=null,y=0;
+  box.addEventListener('touchstart',function(e){x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+  box.addEventListener('touchend',function(e){if(x===null)return;var a=e.changedTouches[0].clientX-x,b=e.changedTouches[0].clientY-y;x=null;if(Math.abs(a)>40&&Math.abs(a)>Math.abs(b))go(a<0?1:-1)},{passive:true});
+  place();
 })();
 </script>
 </body>
